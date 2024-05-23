@@ -3,8 +3,8 @@
 This document aims to provide detailed instructions on setting up and running the **reNgine**.
 
 
-!!! info "Attention"
-    If you wish to run reNgine on any debian Linux (like Ubuntu), there is a installation script that will ease your docker installation and does required setup for you. Consider using it. [Quick Installation](#quick-installation) You can skip prerequisites **if you are running Ubuntu**
+> [!TIP]
+> If you wish to run reNgine on any debian Linux (like Ubuntu), there is a installation script that will ease your docker installation and does required setup for you. Consider using it. [Quick Installation](#quick-installation) You can skip prerequisites **if you are running Ubuntu**
 
 This document is further divided into 3 parts:
 
@@ -24,8 +24,8 @@ Docker provides very good documentation on how to install docker based on your O
 
 #### Docker installation on Ubuntu/Linux Distributions
 
-!!! warning
-    The installation steps have been directly taken from [Docker Guide](https://docs.docker.com/engine/install/ubuntu/) with no modification.
+> [!WARNING]
+> The installation steps have been directly taken from [Docker Guide](https://docs.docker.com/engine/install/ubuntu/) with no modification.
 
 * Update the `apt` package index and install the below packages
 
@@ -109,8 +109,8 @@ sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 docker-compose --version
 ```
 
-!!! info
-    If `curl` is not working, there are [alternate installation steps](https://docs.docker.com/compose/install/#alternative-install-options) as well. You can use `pip` or install as a container. Follow the [alternate installation steps](https://docs.docker.com/compose/install/#alternative-install-options).
+> [!TIP]
+> If `curl` is not working, there are [alternate installation steps](https://docs.docker.com/compose/install/#alternative-install-options) as well. You can use `pip` or install as a container. Follow the [alternate installation steps](https://docs.docker.com/compose/install/#alternative-install-options).
 
 ### make
 
@@ -221,8 +221,8 @@ reNgine runs on https unless otherwise used for development purpose. Using https
 sudo make certs
 ```
 
-!!! danger ""
-    Please note, while running any `make` command, you must be inside the rengine/ directory.
+> [!CAUTION]
+> Please note, while running any `make` command, you must be inside the rengine/ directory.
 
 ### Build reNgine
 
@@ -234,8 +234,8 @@ sudo make build
 
 The build process is a lengthy process and expected to take some time.
 
-!!! info ""
-    Thanks to [Baptiste MOINE](https://github.com/Creased) for sending the PR that made build process so much simpler.
+> [!TIP]
+> Thanks to [Baptiste MOINE](https://github.com/Creased) for sending the PR that made build process so much simpler.
 
 ### Run reNgine
 
@@ -269,8 +269,8 @@ If you need to observe the logs, it can be done so by running the commmand
 sudo make logs
 ```
 
-!!! note
-    If you encounter any issues while setup or scan, we advice you to [raise an issue in Github](https://github.com/Security-Tools-Alliance/rengine-ng/issues) and attach the log. While raising any new issues on Github, it is also adviced that you to look for any open issues on Github as well.
+> [!NOTE]
+> If you encounter any issues while setup or scan, we advice you to [raise an issue in Github](https://github.com/Security-Tools-Alliance/rengine-ng/issues) and attach the log. While raising any new issues on Github, it is also adviced that you to look for any open issues on Github as well.
 
 ### Stopping reNgine
 
@@ -292,8 +292,8 @@ sudo make restart
 
 If you wish to delete all your recon data, it can be done using
 
-!!! danger
-    This is a irreversible process and once pruned, you may never get back your recon data.
+> [!CAUTION]
+> This is a irreversible process and once pruned, you may never get back your recon data.
     Use with caution.
 
 ```

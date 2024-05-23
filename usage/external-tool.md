@@ -26,24 +26,24 @@ Click on `Add New Tool` button.
 
     `go install -v github.com/tool@latest`
 
-    !!! danger
-        Please note that, `go get` command is no longer supported by go. Instead you should use go install. [Learn why!](https://go.dev/doc/go-get-install-deprecation)
+    > [!CAUTION]
+    > Please note that, `go get` command is no longer supported by go. Instead you should use go install. [Learn why!](https://go.dev/doc/go-get-install-deprecation)
 
 - **Update Command:** Update command for the tool.
 
-      If the tool was installed using git clone, it is recommended to use <code>git pull</code> for updating.
+    If the tool was installed using git clone, it is recommended to use <code>git pull</code> for updating.
 
-      If the tool was installed using go, it is recommended to use the same command as go install.
+    If the tool was installed using go, it is recommended to use the same command as go install.
 
-      If the tool has any other update command, you can also use them here.
+    If the tool has any other update command, you can also use them here.
 
 - **Version Lookup Command:** This will be used for determining the current version and compare with the latest version and to notify if any tool update is available.
 
-      Examples include
+    Examples include
 
-      - `python3 tool.py -v`
-      - `tool -v`
-      - `tool --version`
+    - `python3 tool.py -v`
+    - `tool -v`
+    - `tool --version`
 
 - **Version Match Regex:**
 

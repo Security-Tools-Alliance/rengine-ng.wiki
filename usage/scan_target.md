@@ -45,26 +45,28 @@ With the recent upgrade, you can schedule the scan in the future. The two types 
 reNgine provides the ability to periodically schedule the scan like, "I want to scan example.com every 10 minutes" or "I want to schedule the scan every 10 days".
 
 
-!!! info "Periodic scan will allow you to schedule the scan every X"
-    * Minutes
-    * Hours
-    * Days
-    * Weeks
-    * Months
+> [!TIP]
+> "Periodic scan will allow you to schedule the scan every X"
+> * Minutes
+> * Hours
+> * Days
+> * Weeks
+> * Months
 
 #### Clocked Scan
 
 Clocked scan are different than Periodic Scan. In clocked scan, you can schedule the scan at a specific time. Like, "I want to schedule the scan at 3 pm 26th August 2021."
 
-!!! warning ""
-    **Clocked Scan are one time task.**
+> [!WARNING]
+> **Clocked Scan are one time task.**
 
 ### Scan Status
 reNgine has 5 different scan status.
 
-!!! tip "Scan Status"
-    * **Successful**: The target is successfully scanned.
-    * **Scanning**: The target is being currently scanned.
-    * **Pending**: The target is currently on pending mode. reNgine can scans targets in parallel, suppose when there are more than 4 targets being scanned at a time, the 5th target goes into pending mode. Once the scan is completed, the 5th scan automatically goes into **Scanning** mode.
-    * **Aborted**: The scan has been force stopped by the user.
-    * **Failed**: The scan has been failed.
+> [!TIP]
+>  "Scan Status"
+> * **Successful**: The target is successfully scanned.
+> * **Scanning**: The target is being currently scanned.
+> * **Pending**: The target is currently on pending mode. reNgine can scans targets in parallel, suppose when there are more than 4 targets being scanned at a time, the 5th target goes into pending mode. Once the scan is completed, the 5th scan automatically goes into **Scanning** mode.
+> * **Aborted**: The scan has been force stopped by the user.
+> * **Failed**: The scan has been failed.

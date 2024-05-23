@@ -5,8 +5,8 @@ Roles and Permissions! Begining reNgine 2.0, we've taken your web application re
 ## Adding Multiple Users
 You can add multiple users from **Admin Settings** menu.
 
-!!! danger "Attention"
-    Please note that, the admin settings menu is only accesible to Sys Admin or root user!
+> [!CAUTION]
+> Please note that, the admin settings menu is only accesible to Sys Admin or root user!
 
 ![](/static/user/user-list.png)
 

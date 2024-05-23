@@ -8,32 +8,32 @@ Please ensure backwards compatibility before updating reNgine.
 
 | Version                                                      | Backwards Compatible        |
 |--------------------------------------------------------------|-----------------------------|
-| 2.0.6                                                        | ✔️ Compatible               |
-| 2.0.5                                                        | ✔️ Compatible               |
-| 2.0.4                                                        | ✔️ Compatible               |
-| 2.0.3                                                        | ✔️ Compatible               |
-| 2.0.2                                                        | ✔️ Compatible               |
-| 2.0.1                                                        | ✔️ Compatible               |
+| 2.0.6                                                        | ✅ Compatible               |
+| 2.0.5                                                        | ✅ Compatible               |
+| 2.0.4                                                        | ✅ Compatible               |
+| 2.0.3                                                        | ✅ Compatible               |
+| 2.0.2                                                        | ✅ Compatible               |
+| 2.0.1                                                        | ✅ Compatible               |
 | 2.0.0                                                        | ❌ Not Compatible           |
-| 1.3.6                                                        | ✔️ Compatible               |
-| 1.3.5                                                        | ✔️ Compatible               |
-| 1.3.4                                                        | ✔️ Compatible               |
-| 1.3.3                                                        | ✔️ Compatible               |
-| 1.3.2                                                        | ✔️ Compatible               |
-| 1.3.1                                                        | ✔️ Compatible               |
-| 1.3.0                                                        | ✔️ Compatible               |
-| 1.2.0                                                        | ✔️ Compatible               |
+| 1.3.6                                                        | ✅ Compatible               |
+| 1.3.5                                                        | ✅ Compatible               |
+| 1.3.4                                                        | ✅ Compatible               |
+| 1.3.3                                                        | ✅ Compatible               |
+| 1.3.2                                                        | ✅ Compatible               |
+| 1.3.1                                                        | ✅ Compatible               |
+| 1.3.0                                                        | ✅ Compatible               |
+| 1.2.0                                                        | ✅ Compatible               |
 | 1.1                                                          | ❌ Not Compatible           |
-| 1.0.1                                                        | ✔️ Compatible upto 1.0      |
+| 1.0.1                                                        | ✅ Compatible upto 1.0      |
 | 1.0                                                          | ❌ Not Compatible           |
-| 0.5.3                                                        | ✔️ Compatible               |
-| 0.5.2                                                        | ✔️ Compatible               |
-| 0.5.1                                                        | ✔️ Compatible               |
-| 0.5                                                          | ✔️ Compatible               |
-| 0.4                                                          | ✔️ Compatible               |
-| 0.3                                                          | ✔️ Compatible               |
-| 0.2                                                          | ✔️ Compatible               |
-| 0.1                                                          | ✔️ Compatible               |
+| 0.5.3                                                        | ✅ Compatible               |
+| 0.5.2                                                        | ✅ Compatible               |
+| 0.5.1                                                        | ✅ Compatible               |
+| 0.5                                                          | ✅ Compatible               |
+| 0.4                                                          | ✅ Compatible               |
+| 0.3                                                          | ✅ Compatible               |
+| 0.2                                                          | ✅ Compatible               |
+| 0.1                                                          | ✅ Compatible               |
 
 ## 2.0.6
 
@@ -448,7 +448,8 @@ After several months of work, I am excited to announce reNgine 1.0. In a nutshel
 
     Recon data filtering was one of the most important features in reNgine, recon data is huge, and we do not want you to get lost, or spend a lot of time looking for the right recon data. So, presenting you, recon data filtering with autosuggestions. You will now be able to see a search bar in Subdomains Table, URLs, Vulnerabilities Table which will auto-suggest the col names. You can combine multiple queries using &, |, etc.
 
-    !!! Example
+    > [!NOTE]
+> 
           `gf_patterns=lfi&http_status=200&content_length>0`
 
     The possibilities are endless...

@@ -24,9 +24,9 @@ This allows you to add single Individual targets.
 
 ## What is team handle?
 
-!!! danger "What is team_handle?"
-    Team handle is used to automatically report vulnerability to a program on hackerone. This is the identifier of the program.
-    Also can be identified by the URL hackerone.com/team_handle, **Use this only if you want to report the vulnerability to Hackerone.** [More information on how to use automatic vulnerability reporting can be found here.](hackerone.md)
+> [!CAUTION]
+> Team handle is used to automatically report vulnerability to a program on hackerone. This is the identifier of the program.
+> Also can be identified by the URL hackerone.com/team_handle, **Use this only if you want to report the vulnerability to Hackerone.** [More information on how to use automatic vulnerability reporting can be found here.](hackerone.md)
 
 
 ## Resolve Domains from IP or CIDRs
@@ -52,28 +52,30 @@ This feature allows you to add multiple targets at once. But remember that the d
 
 reNgine provides the ability to import multiple targets.
 
-!!! info "File extension support"
-    reNgine currently supports importing targets only from **.txt** and **.csv** files.
+> [!TIP]
+> "File extension support"
+> reNgine currently supports importing targets only from **.txt** and **.csv** files.
 
 ### Importing Targets from txt file
 
 Please note that the txt file must only contain domain names or subdomain names. Any other format will be rejected by rengine.
 
-!!! check "Supported txt Format"
+> [!NOTE]
+> "Supported txt Format"
+> ```
+> hackerone.com
+> docs.hackerone.com
+> example.com
+> ```
 
-    ```
-    hackerone.com
-    docs.hackerone.com
-    example.com
-    ```
-
-!!! danger "UnSupported txt Format"
-
-    ```
-    https://hackerone.com
-    https://docs.hackerone.com
-    example.com/docs
-    ```
+> [!CAUTION]
+> "UnSupported txt Format"
+> 
+> ```
+> https://hackerone.com
+> https://docs.hackerone.com
+> example.com/docs
+> ```
 
 ### Importing Targets from csv file
 
@@ -81,20 +83,20 @@ reNgine also provides an option to import targets from a csv file. The csv file 
 
 **domain/subdomain_name,Description**
 
-!!! info ""
-Having description is optional in csv format.
+> [!TIP]
+> Having description is optional in csv format.
 
-!!! check "Supported CSV Format"
+> [!NOTE]
+>  "Supported CSV Format"
+> ```
+> hackerone.com
+> docs.hackerone.com, Hackerone Docs
+> nepal.gov.np, Nepal Government Bug Bounty
+> ```
 
-    ```
-    hackerone.com
-    docs.hackerone.com, Hackerone Docs
-    nepal.gov.np, Nepal Government Bug Bounty
-    ```
-
-!!! danger "UnSupported CSV Format"
-
-    ```
-    https://hackerone.com, Hackerone, Target
-    https://docs.hackerone.com
-    ```
+> [!CAUTION]
+>  "UnSupported CSV Format"
+> ```
+> https://hackerone.com, Hackerone, Target
+> https://docs.hackerone.com
+> ```

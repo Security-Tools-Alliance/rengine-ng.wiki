@@ -5,50 +5,59 @@
 
 reNgine provides the ability to customize scan engines via YAML based configuration. This configuration can be used to select the tools, choose the options provided by the tools etc.
 
-!!! danger "Attention"
-    reNgine 2.0 has new scan engine configuration. Configurations from reNgine < 2.0.0 will not work in >= 2.0.0
+> [!CAUTION]
+>  reNgine 2.0 has new scan engine configuration. Configurations from reNgine < 2.0.0 will not work in >= 2.0.0
 
 
-!!! danger "Attention"
-    reNgine 2.0 does not provide switches to enable or disable tasks. The YAML configuration decides which tasks to use. Any `task: {}` that is in YAML config will run, rest will not.
+> [!CAUTION]
+>  reNgine 2.0 does not provide switches to enable or disable tasks. The YAML configuration decides which tasks to use. Any `task: {}` that is in YAML config will run, rest will not.
 
 Currently YAML config is supported for
 
-!!! example "YAML Support for"
-    * Subdomain Discovery as `subdomain_discovery`
-    * HTTP Crawling as `http_crawl`
-    * Screenshot Gathering as `screenshot`
-    * OSINT as `osint`
-    * Port Scan as `port_scan`
-    * Directory and File Fuzzing as `dir_file_fuzz`
-    * Endpoint Gathering as `fetch_url`
-    * Vulnerability Scan as `vulnerability_scan`
+> [!NOTE]
+> * Subdomain Discovery as `subdomain_discovery`
+> * HTTP Crawling as `http_crawl`
+> * Screenshot Gathering as `screenshot`
+> * OSINT as `osint`
+> * Port Scan as `port_scan`
+> * Directory and File Fuzzing as `dir_file_fuzz`
+> * Endpoint Gathering as `fetch_url`
+> * Vulnerability Scan as `vulnerability_scan`
 
 ![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 ## Default YAML Config
 
 ``` yaml
+# Global vars for all tools
+#
+# custom_header: 'Cookie: Test'     # FFUF, Nuclei, Dalfox, CRL Fuzz, HTTP Crawl, Fetch URL
+# user_agent: ''                    # Dalfox only
+# enable_http_crawl: true           # All tools
+# timeout: 10                       # Subdomain discovery, Screenshot, Port scan, FFUF, Nuclei                       
+# threads: 30                       # All tools
+# rate_limit: 150                   # Port scan, FFUF, Nuclei
+# intensity: 'normal'               # Screenshot (grab only the root endpoints of each subdomain), Nuclei (reduce number of endpoints to scan), OSINT (not implemented yet)
+# retries: 1                        # Nuclei
+
 subdomain_discovery: {
-  'uses_tools': [
-    'subfinder',
-    'ctfr',
-    'sublist3r',
-    'tlsx',
-    'oneforall',
-    'netlas'
-  ],
+  'uses_tools': ['subfinder', 'ctfr', 'sublist3r', 'tlsx', 'oneforall', 'netlas'],  # amass-passive, amass-active, All
   'enable_http_crawl': true,
   'threads': 30,
   'timeout': 5,
-  'use_amass_config': false,
-  'use_subfinder_config': false,
+  # 'use_subfinder_config': false,
+  # 'use_amass_config': false,
+  # 'amass_wordlist': 'deepmagic.com-prefixes-top50000'
 }
-http_crawl: {}
+http_crawl: {
+  # 'custom_header': 'Cookie: Test',
+  # 'threads': 30,
+  # 'follow_redirect': true
+}
 port_scan: {
   'enable_http_crawl': true,
   'timeout': 5,
   # 'exclude_ports': [],
-  # 'exclude_subdomains': true,
+  # 'exclude_subdomains': [],
   'ports': ['top-100'],
   'rate_limit': 150,
   'threads': 30,
@@ -81,16 +90,7 @@ osint: {
     'db_files',
     'git_exposed'
   ],
-  'custom_dorks': [
-    {
-      'lookup_site': 'google.com',
-      'lookup_keywords': '/home/'
-    },
-    {
-      'lookup_site': '_target_',
-      'lookup_extensions': 'jpg,png'
-    }
-  ],
+  # 'custom_dorks': [],
   'intensity': 'normal',
   'documents_limit': 50
 }
@@ -109,28 +109,20 @@ dir_file_fuzz: {
   'wordlist_name': 'dicc'
 }
 fetch_url: {
-  'uses_tools': [
-    'gospider',
-    'hakrawler',
-    'waybackurls',
-    'gospider',
-    'katana'
-  ],
+  'uses_tools': ['gospider', 'hakrawler', 'waybackurls', 'katana', 'gau'],
   'remove_duplicate_endpoints': true,
-  'duplicate_fields': [
-    'content_length',
-    'page_title'
-  ],
+  'duplicate_fields': ['content_length', 'page_title'],
   'enable_http_crawl': true,
   'gf_patterns': ['debug_logic', 'idor', 'interestingEXT', 'interestingparams', 'interestingsubs', 'lfi', 'rce', 'redirect', 'sqli', 'ssrf', 'ssti', 'xss'],
-  'ignore_file_extensions': ['png', 'jpg', 'jpeg', 'gif', 'mp4', 'mpeg', 'mp3']
-  # 'exclude_subdomains': true
+  'ignore_file_extensions': ['png', 'jpg', 'jpeg', 'gif', 'mp4', 'mpeg', 'mp3'],
+  'threads': 30,
+  # 'exclude_subdomains': false
 }
 vulnerability_scan: {
-  'run_nuclei': false,
+  'run_nuclei': true,
   'run_dalfox': false,
   'run_crlfuzz': false,
-  'run_s3scanner': true,
+  'run_s3scanner': false,
   'enable_http_crawl': true,
   'concurrency': 50,
   'intensity': 'normal',
@@ -139,43 +131,31 @@ vulnerability_scan: {
   'timeout': 5,
   'fetch_gpt_report': true,
   'nuclei': {
-    'use_conf': false,
-    'severities': [
-      'unknown',
-      'info',
-      'low',
-      'medium',
-      'high',
-      'critical'
-    ],
-    # 'tags': [],
-    # 'templates': [],
-    # 'custom_templates': [],
-  },
-  's3scanner': {
-    'threads': 100,
-    'providers': [
-      'aws',
-      'gcp',
-      'digitalocean',
-      'dreamhost',
-      'linode'
-    ]
+    'use_nuclei_config': false,
+    'severities': ['unknown', 'info', 'low', 'medium', 'high', 'critical'],
+    # 'tags': [],                 # Nuclei tags (https://github.com/projectdiscovery/nuclei-templates)
+    # 'templates': [],            # Nuclei templates (https://github.com/projectdiscovery/nuclei-templates)
+    # 'custom_templates': []      # Nuclei custom templates uploaded in reNgine
   }
 }
-waf_detection: {}
+waf_detection: {
+  'enable_http_crawl': true
+}
 screenshot: {
   'enable_http_crawl': true,
+  'intensity': 'normal',
   'timeout': 10,
   'threads': 40
 }
 ```
 
-!!! info
-    While the above YAML config is **good enough** to run the scan against the targets, modifying the configurations may give better scan results.
+> [!TIP]
+> While the above YAML config is **good enough** to run the scan against the targets, modifying the configurations may give better scan results.
 
-!!! danger ""
-    Before you make any modifications to the YAML Configuration, please note that, wrong configuration may crash the scans. It is adviced that you [learn about YAML](https://rollout.io/blog/yaml-tutorial-everything-you-need-get-started/) before you make any modifications.
+> [!CAUTION]
+> Before you make any modifications to the YAML Configuration, please note that, wrong configuration may crash the scans. 
+> 
+> It is advised that you [learn about YAML](https://rollout.io/blog/yaml-tutorial-everything-you-need-get-started/) before you make any modifications.
 
 ![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
@@ -189,16 +169,16 @@ This document will discuss about the available options, possibilities and differ
 ### subdomain_discovery
 
 - `uses_tools`: *(list)* A list of subdomain discovery tools to use, such as 'subfinder', 'ctfr', 'sublist3r', etc. Available tools for subdomain_discovery are:
-    - `all` (will use all default and custom subdomain enum tools)
-    - `subfinder`
-    - `ctfr`
-    - `sublist3r`
-    - `tlsx`
-    - `oneforall`
-    - `netlas`
-    - `amass-passive`
-    - `amass-active`
-    - *custom_tool: You can also install custom subdomain enum tool and use it here.*
+  - `all` (will use all default and custom subdomain enum tools)
+  - `subfinder`
+  - `ctfr`
+  - `sublist3r`
+  - `tlsx`
+  - `oneforall`
+  - `netlas`
+  - `amass-passive`
+  - `amass-active`
+  - *custom_tool: You can also install custom subdomain enum tool and use it here.*
 
 You can use one or more combination of these tools to improve the results.
 
@@ -212,16 +192,17 @@ You can use one or more combination of these tools to improve the results.
 
 Please follow the guide on [uploading your own wordlist](/usage/wordlist). You need to enter the wordlist short_name here.
 
-!!! info "Default Wordlist"
-    If `default` wordlist is choosed then [Deepmagic top 50,000 prefix wordlist](https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/deepmagic.com-prefixes-top50000.txt) will be used.
+> [!TIP]
+> "Default Wordlist"
+> If `default` wordlist is choosed then [Deepmagic top 50,000 prefix wordlist](https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/deepmagic.com-prefixes-top50000.txt) will be used.
 
-!!! danger ""
-    reNgine currently does not support multiple wordlists. This feature maybe available in future updates.
+> [!CAUTION]
+> reNgine currently does not support multiple wordlists. This feature maybe available in future updates.
 
 #### Using Custom Subdomain Enum Tool
 
-!!! tip "TIP on using custom tools!"
-    reNgine supports custom tools. Instruction on installing custom tool can be [found here](/usage/external-tool). You can use the name of the tool that was entered earlier.
+> [!TIP]
+> reNgine supports custom tools. Instruction on installing custom tool can be [found here](/usage/external-tool). You can use the name of the tool that was entered earlier.
 
     If your subdomain gathering tool was names as Turbo, you can use as
 
@@ -310,11 +291,12 @@ This configuration will be used in Directory and file fuzzing. Currently support
 
     Please follow the guide on [uploading your own wordlist](/usage/wordlist). You need to enter the wordlist short_name here.
 
-    !!! info "Default Wordlist"
-        If `default` wordlist is choosed then [default dicc.txt](https://github.com/maurosoria/dirsearch/blob/master/db/dicc.txt) will be used.
+> [!TIP]
+> "Default Wordlist"
+> If `default` wordlist is choosed then [default dicc.txt](https://github.com/maurosoria/dirsearch/blob/master/db/dicc.txt) will be used.
 
-    !!! danger ""
-        reNgine currently does not support multiple wordlists. This feature maybe available in future updates.
+> [!CAUTION]
+> reNgine currently does not support multiple wordlists. This feature maybe available in future updates.
 
 ## fetch_url
 
@@ -356,8 +338,8 @@ This configuration will be used in Directory and file fuzzing. Currently support
 
     Use the combination of GF patterns as: `['xss', 'lfi', 'rce']`
 
-    !!! tip "Custom GF Pattern"
-         You can also upload custom gf patterns, and use filename here, without extension.
+> [!TIP]
+> You can also upload custom gf patterns, and use filename here, without extension.
 
 - `ignore_file_extensions`: *(list)* This option will allow you to ignore certain file extensions while gathering URLs. You can use one or more combination of extensions to exclude. For example `['png', 'jpg', 'jpeg', 'gif', 'mp4', 'mpeg', 'mp3']`
 - `exclude_subdomains`: *(boolean)* If set to true, URLs will not be fetched for subdomains that are chosen to be ignored while initiating scan.
@@ -388,7 +370,8 @@ This configuration will be used in Directory and file fuzzing. Currently support
         - `tags`: *(list)* List of nuclei tags, refer to Nuclei's documentation.
         - `templates`: *(list)* Please refer to [nuclei's documentation](https://github.com/projectdiscovery/nuclei) to check which templates are supported. Nuclei may release any new templates which may not be possible to update here in the documentation, so it is adviced that you refer to [Nuclei's documentation](https://github.com/projectdiscovery/nuclei). For example `['files', 'cve']`
         - `custom_templates`: *(list)*
-            !!! tip "Custom Nuclei Templates"
+            > [!TIP]
+>  "Custom Nuclei Templates"
                  You can also upload custom Nuclei Templates from Tool Settings, and use filename here, without extension.
 
     - `s3scanner`: s3scanner specific configurations

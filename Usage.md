@@ -27,14 +27,14 @@ This section is divided into several parts based on modules/features/FAQ in reNg
     - [What is team handle?](/usage/hackerone/#what-is-team_handle)
 - [Adding External Tools](/usage/external-tool)
 - [Generating PDF Report](/usage/report)
-- Settings
-      - [Proxy Settings](/usage/proxy/)
-          - [How to add and use proxies?](/usage/proxy/#adding-proxies)
-      - Tool Settings
-          - [How to upload GF and Nuclei templates?](/usage/tool_conf/#uploading-custom-gf-patterns-and-nuclei-templates)
-          - [How to edit tool specific settings/configuration for subfinder, nuclei, amass and naabu](/usage/tool_conf/#editing-tool-configurations)
-      - [Notification Settings (Customizing Notifications)](/usage/notification/)
-      - [reNgine Settings (Cleaning the Scan Data and Screenshots)](/usage/settings/)
+- [Settings](/usage/settings)
+    - [Proxy Settings](/usage/proxy/)
+        - [How to add and use proxies?](/usage/proxy/#adding-proxies)
+    - Tool Settings
+        - [How to upload GF and Nuclei templates?](/usage/tool_conf/#uploading-custom-gf-patterns-and-nuclei-templates)
+        - [How to edit tool specific settings/configuration for subfinder, nuclei, amass and naabu](/usage/tool_conf/#editing-tool-configurations)
+    - [Notification Settings (Customizing Notifications)](/usage/notification/)
+    - [reNgine Settings (Cleaning the Scan Data and Screenshots)](/usage/settings/)
 - [Updating reNgine ](../update/index.md)
 - [Uninstalling reNgine ](../uninstall/index.md)
 - [How to report Security Issues in reNgine](../security/index.md)

@@ -6,8 +6,8 @@
     git clone https://github.com/Security-Tools-Alliance/rengine-ng && cd rengine
     ```
 
-    !!! danger "Attention"
-        **please make sure to change the password for postgresql POSTGRES_PASSWORD !**
+> [!CAUTION]
+> **please make sure to change the password for postgresql POSTGRES_PASSWORD !**
 
 2. Edit the dotenv file using `nano .env` or `vi .env` or `vim .env`.
 

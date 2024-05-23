@@ -22,4 +22,5 @@
 
 ## How do I submit my Blog or Videos?
 
-If you have written a blog or publised a usage video on reNgine, please let me know. I'd be more than happy to include here. Send a pull request to [reNgine Documentation](https://github.com/Security-Tools-Alliance/rengine-ngDocumentation).
+If you have written a blog or publised a usage video on reNgine, please let me know. I'd be more than happy to include here. Send a pull request to [reNgine Documentation]
+(https://github.com/Security-Tools-Alliance/rengine-ng/wiki)

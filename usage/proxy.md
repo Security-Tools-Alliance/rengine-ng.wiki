@@ -20,5 +20,5 @@ Click on 'Use Proxy' checkbox and the textarea should be visible. Enter as many 
 ![](/static/usage/proxy.png)
 
 
-!!! danger
-    Please make sure your proxies are working, otherwise reNgine will not be able to perform scan.
+> [!CAUTION]
+> Please make sure your proxies are working, otherwise reNgine will not be able to perform scan.

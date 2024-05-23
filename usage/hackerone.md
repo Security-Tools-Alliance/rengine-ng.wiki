@@ -26,8 +26,8 @@ You need to add the team_handle to your target when you add, you can also update
 
 [How to add team_handle to your target?](/usage/targets/#what-is-team-handle)
 
-!!! danger
-    team_handle must be provided to the targets for reNgine to automatically report vulnerability.
+> [!CAUTION]
+> team_handle must be provided to the targets for reNgine to automatically report vulnerability.
 
 ## Testing yout hackerone api token
 

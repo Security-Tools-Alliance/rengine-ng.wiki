@@ -13,8 +13,9 @@ GF supports json templates while nuclei allows only YAML to be uploaded.
 ![](/static/usage/tool.png)
 
 
-!!! danger "Visit Scan Engine Section"
-    Once you have uploaded custom patterns or templates, please visit [Scan Engine](/usage/scan_engine) section on how to use custom patterns and templates.
+> [!CAUTION]
+>  "Visit Scan Engine Section"
+> Once you have uploaded custom patterns or templates, please visit [Scan Engine](/usage/scan_engine) section on how to use custom patterns and templates.
 
 ## Editing tool configurations
 

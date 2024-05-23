@@ -7,8 +7,8 @@ Click on Settings menu on top navigation bar and click on reNgine settings menu.
 ![](/static/usage/rengine_settings.png)
 
 
-!!! danger
-    Please note that these actions are irreversible.
+> [!CAUTION]
+> Please note that these actions are irreversible.
 
 You have two options here,
 

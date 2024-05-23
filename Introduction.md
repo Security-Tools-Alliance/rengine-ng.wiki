@@ -104,17 +104,17 @@ reNgine is not an ordinary reconnaissance suite; it's a game-changer! With the 2
 
 ## 🚀 Getting Started
 
-* If this is your first time visiting reNgine, here is a guide on [🚀 Getting Started ](getting-started.md).
+* If this is your first time visiting reNgine, here is a guide on [🚀 Getting Started ](Installation.md).
 
-* If are already using reNgine and wish to Update/Upgrade, head to [🔥 Update ](update/index.md).
+* If are already using reNgine and wish to Update/Upgrade, head to [🔥 Update ](Installation#updating-rengine).
 
 ## ⚡ Usage Guide
 
-If have already installed reNgine, and want to learn how to use, head to [⚡ Usage](usage/index.md).
+If have already installed reNgine, and want to learn how to use, head to [⚡ Usage](Usage.md).
 
 ## 💻 Developer's Guide
 
-If you wish to add new features or want to contribute to reNgine, head to [Developer's Guide](developer/index.html)
+If you wish to add new features or want to contribute to reNgine, head to [Developer's Guide](Contributing)
 
 ## 🙋 Need Help
 
@@ -126,10 +126,10 @@ Community may have published blogs/videos on your own language. Please check the
 
 ## 🛡️ Reporting Security Issues
 
-If you have found any security issues on reNgine, we recommend reporting them immediately.
+If you have found any security issues on reNgine, we recommend reporting them immediately on Discord by joining an admin.
 
-!!! danger
-    Please do not disclose any security vulnerabilities on Github issues.
+> [!CAUTION]
+> Please do not disclose any security vulnerabilities on Github issues.
 
 Guide on [How to report security issues](security/index.md) is available.
 
