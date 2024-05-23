@@ -72,10 +72,10 @@ MAX_CONCURRENCY=30
 - Move your CA certificate to **reNgine NG's web root directory**
 
 ```
-cd rengine/web && mv ~/Downloads/ca-certificate.crt .
+cd rengine-ng/web && mv ~/Downloads/ca-certificate.crt .
 ```
 
-- Open reNgine NG settings.py file inside rengine/web/reNgine NG
+- Open reNgine NG settings.py file inside rengine-ng/web/reNgine NG
 
 Find this line
 

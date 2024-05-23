@@ -137,7 +137,7 @@ All prerequisites are now satisfied.
 
 ### Clone reNgine NG
 ```
-git clone https://github.com/Security-Tools-Alliance/rengine-ng && cd rengine
+git clone https://github.com/Security-Tools-Alliance/rengine-ng && cd rengine-ng
 ```
 
 ### dotenv file
