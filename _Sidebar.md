@@ -1,7 +1,7 @@
 ### Contents
 ----
 #### User's manual
-* [[Introduction]] - Introduction to reNgine NG with workflows and features
+* [[Home]] - Introduction to reNgine NG with workflows and features
 * [[Installation]] - Install reNgine NG in differents ways
 * [[Dependencies]] - Information about used third-party libraries and tools
 * [[Changelog]] - Complete changelog
