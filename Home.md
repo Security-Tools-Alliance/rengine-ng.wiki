@@ -71,13 +71,13 @@ reNgine NG is not an ordinary reconnaissance suite; it's a game-changer! With th
 
 ## 🚀 Getting Started
 
-* If this is your first time visiting reNgine NG, here is a guide on [🚀 Getting Started ](Installation.md).
+* If this is your first time visiting reNgine NG, here is a guide on [🚀 Getting Started ](Installation).
 
-* If are already using reNgine NG and wish to Update/Upgrade, head to [🔥 Update ](Installation#updating-rengine).
+* If are already using reNgine NG and wish to Update/Upgrade, head to [🔥 Update ](Installation#updating-rengine-ng).
 
 ## ⚡ Usage Guide
 
-If have already installed reNgine NG, and want to learn how to use, head to [⚡ Usage](Usage.md).
+If have already installed reNgine NG, and want to learn how to use, head to [⚡ Usage](Usage).
 
 ## 💻 Developer's Guide
 
@@ -85,11 +85,11 @@ If you wish to add new features or want to contribute to reNgine NG, head to [De
 
 ## 🙋 Need Help
 
-If [⚡ Usage](usage/index.md) documentation is not sufficient, and you still need help, head to [💁 Discord](community/discord.md) section. This section contains instructions on how to join reNgine NG discord server.
+If [⚡ Usage](usage/index.md) documentation is not sufficient, and you still need help, head to [💁 Discord](Community) section. This section contains instructions on how to join reNgine NG discord server.
 
 ## 📹 Community published blogs/videos
 
-Community may have published blogs/videos on your own language. Please check the [community published blogs/videos here](community/blog-videos.md).
+Community may have published blogs/videos on your own language. Please check the [community published blogs/videos here](Presentation).
 
 ## 🛡️ Reporting Security Issues
 
@@ -98,11 +98,11 @@ If you have found any security issues on reNgine NG, we recommend reporting them
 > [!CAUTION]
 > Please do not disclose any security vulnerabilities on Github issues.
 
-Guide on [How to report security issues](security/index.md) is available.
+Guide on [How to report security issues](Security) is available.
 
 ## 🤖 Changelogs
 
-If you want to know the latest changes in reNgine NG, head to [🤖 Changelog](changelog.md).
+If you want to know the latest changes in reNgine NG, head to [🤖 Changelog](Changelog).
 
 ## License
 
