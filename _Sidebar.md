@@ -16,5 +16,4 @@
 * [[Community]] - Get help on social networks
 * [[Presentations]] - Materials regarding reNgine presented at conferences
 * [[Screenshots]] - Collection of screenshots demonstrating some of features
-* [[Third party libraries]] - Detailed information about third-party libraries and tools used by reNgine NG
 * [[License]] - Copyright information
