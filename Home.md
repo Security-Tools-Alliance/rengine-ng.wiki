@@ -1,4 +1,4 @@
-# reNgine NG NG
+# reNgine NG
 
 ![](static/banner-rengine-ng.png)
 
