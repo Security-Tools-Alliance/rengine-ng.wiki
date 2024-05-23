@@ -4,7 +4,7 @@
 
 To add the **Target**, navigate to the top navigation menu and click on **Targets**.
 
-![](/static/usage/targets.png)
+![](../static/usage/targets.png)
 
 Too add the targets click on **Add Targets** button.
 
@@ -19,7 +19,7 @@ You have 3 options to add the Targets,
 
 This allows you to add single Individual targets.
 
-![](/static/usage/addindividual.png)
+![](../static/usage/addindividual.png)
 
 
 ## What is team handle?
@@ -35,17 +35,17 @@ If you have a IP address and wish to import domain from, you can do so via Add I
 
 Enter the IP and click on Resolve IP Address button.
 
-![](/static/usage/ip_1.png)
+![](../static/usage/ip_1.png)
 
 reNgine will attempt to resolve the IP Address. Click on the checkboxes for all the domains you wish to import.
 
-![](/static/usage/ip_2.png)
+![](../static/usage/ip_2.png)
 
 ## Adding Multiple Targets
 
 This feature allows you to add multiple targets at once. But remember that the description and team_handle, if used, will be applied to all the targets.
 
-![](/static/usage/addmul.png)
+![](../static/usage/addmul.png)
 
 
 ## Importing Targets

@@ -17,7 +17,7 @@ Quick Scan can be used to perform immediate scan on the targets. Once you are on
 
 You'll now be asked to choose scan engine.
 
-![](/static/usage/quick_scan_1.png)
+![](../static/usage/quick_scan_1.png)
 
 Choose your preferred scan engine and clck Next.
 
@@ -33,7 +33,7 @@ If you wish to skip any subdomains, you can insert those subdomains here . reNgi
 
 You can paste subdomains into the **Out of Subdomains** text area.
 
-![](/static/usage/quick_scan_2.png)
+![](../static/usage/quick_scan_2.png)
 
 
 ### Schedule Scan

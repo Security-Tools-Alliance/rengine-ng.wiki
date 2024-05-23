@@ -9,7 +9,7 @@ Notifications settings can be found inside Notification Settings section under S
 * [Learn how to create Telegram Bot](https://medium.com/shibinco/create-a-telegram-bot-using-botfather-and-get-the-api-token-900ba00e0f39)
 
 
-![](/static/usage/notification.png)
+![](../static/usage/notification.png)
 
 
 You can also send list of all subdomains to discord by setting the the checkbox 'Upload Scan results' to true.

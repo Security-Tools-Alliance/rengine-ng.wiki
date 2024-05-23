@@ -10,33 +10,33 @@ Create a database cluster.
 
 - Login to your digitalocean account and click on Databases on left navigation menu.
 
-![](/static/remotedb/1.png)
+![](../static/remotedb/1.png)
 
 - Click on Create Database Cluster button.
 
-![](/static/remotedb/2.png)
+![](../static/remotedb/2.png)
 
 - Choose PostgreSQL
 
-![](/static/remotedb/3.png)
+![](../static/remotedb/3.png)
 
 
 - Click on Create Database Cluster button.
 
-![](/static/remotedb/4.png)
+![](../static/remotedb/4.png)
 
 
 - Click on Get Started.
 
-![](/static/remotedb/5.png)
+![](../static/remotedb/5.png)
 
 - Choose your inbound connection to the database cluster. This must be either VPS IP address or IP address of your local machine wherever reNgine is running.
 
-![](/static/remotedb/6.png)
+![](../static/remotedb/6.png)
 
 - Note down your credentials, you'll need to put these details in .env file. Also, if your managed database only connects via SSL, please click on Download CA certificate.
 
-![](/static/remotedb/7.png)
+![](../static/remotedb/7.png)
 
 
 - Finish the steps.

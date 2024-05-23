@@ -4,7 +4,7 @@ reNgine allows you to cleanup your scan results or just delete all the screensho
 
 Click on Settings menu on top navigation bar and click on reNgine settings menu.
 
-![](/static/usage/rengine_settings.png)
+![](../static/usage/rengine_settings.png)
 
 
 > [!CAUTION]

@@ -17,7 +17,7 @@ To add proxies, click 'Settings' on top navigation menu, and then click on 'Prox
 
 Click on 'Use Proxy' checkbox and the textarea should be visible. Enter as many proxies as possible and click on 'Save Proxies' button. You are now good to go.
 
-![](/static/usage/proxy.png)
+![](../static/usage/proxy.png)
 
 
 > [!CAUTION]

@@ -1,6 +1,6 @@
 # reNgine NG
 
-![](/static/banner-rengine-ng.png)
+![](static/banner-rengine-ng.png)
 
 ## 🥷 Introduction
 
@@ -15,7 +15,7 @@ reNgine is not an ordinary reconnaissance suite; it's a game-changer! With the 2
 
 ## 🧭 Workflow
 
-![](/static/workflow/workflow.png)
+![](static/workflow/workflow.png)
 
 ## ⭐ Features
 
