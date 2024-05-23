@@ -2,11 +2,11 @@ reNgine NG supports adding external subdomain discovery tools. Tools can be fetc
 
 Click on Settings > Tools Arsenal Section. Arsenal Section is dedicated for external tools that reNgine NG uses. You can use this section to update the tools or add any external tools.
 
-![](../static/usage/add_tool_0.png)
+![](static/usage/add_tool_0.png)
 
 Click on `Add New Tool` button.
 
-![](../static/usage/add_tool_1.png)
+![](static/usage/add_tool_1.png)
 
 ## Add tool Fields
 

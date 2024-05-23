@@ -10,7 +10,7 @@ Please visit GF Documentation and Nuclei documentation on what kind of templates
 GF supports json templates while nuclei allows only YAML to be uploaded.
 
 
-![](../static/usage/tool.png)
+![](static/usage/tool.png)
 
 
 > [!CAUTION]
@@ -25,4 +25,4 @@ On each tool section, double click the textarea, it will be available to edit th
 
 Please visit tool specific documentation on what kind of configuration is supported.
 
-![](../static/usage/tool_settings.png)
+![](static/usage/tool_settings.png)

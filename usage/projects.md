@@ -23,18 +23,18 @@ It's like having multiple instances of reNgine NG running. No scan data will be 
 
 You will be prompted with an onboarding page once reNgine NG is installed.
 
-![](../static/project/project-onboarding.png)
+![](static/project/project-onboarding.png)
 
 At least one project is required to run reNgine NG. Later, if you wish to add new projects, you can click on 'Create New Project' from top menu
 
-![](../static/project/project-list.png)
+![](static/project/project-list.png)
 
-![](../static/project/project-name.png)
+![](static/project/project-name.png)
 
 
 ## Switching Between the Projects
 
 If there are multiple projects and you wish to switch between them, lick on Projects menu, and click on the project name. You will be welcomed with the project's separate dashboard.
 
-![](../static/project/project-list-switch.png)
+![](static/project/project-list-switch.png)
 

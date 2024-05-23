@@ -6,7 +6,7 @@ Tools like [dirsearch](https://github.com/maurosoria/dirsearch) or amass uses wo
 
 To upload your Wordlists, on the top navigation menu, click on Engine and then Wordlists. Now click on "Add New Wordlist".
 
-![Adding New Wordlist](../static/usage/add_wordlist.png)
+![Adding New Wordlist](static/usage/add_wordlist.png)
 
 > [!NOTE]
 >  "Fields"

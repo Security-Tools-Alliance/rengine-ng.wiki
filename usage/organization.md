@@ -11,24 +11,24 @@ Name your organization, description is an optional parameter.
 
 Choose as many targets as you need to add to the organization.
 
-![](../static/usage/add_org.png)
+![](static/usage/add_org.png)
 
 
 ### Initiating Scan on Organization
 
 You can also initiate the scan on organization. This means, the scan will be performed on all targets tagged to the organization.
 
-![](../static/usage/start_org_scan.png)
+![](static/usage/start_org_scan.png)
 
 ### Scheduling Scan for an Organization
 
 You can also schedule the scan on organization by clicking on the **Schedule Scan** button from Action column.
 
-![](../static/usage/org_schedule.png)
+![](static/usage/org_schedule.png)
 
 
 ### Filtering Targets and Scan based on Organization
 
 On both Scan History and Targets pages, you will find a **Filter button** on top left corner of the page. You can filter scans or targets based on organization.
 
-![](../static/usage/filter_org.png)
+![](static/usage/filter_org.png)

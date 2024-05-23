@@ -257,7 +257,7 @@ sudo make username
 
 You will now be prompted with some personal details(optional), username and password. **We highly recommend that you set a strong password for reNgine NG.**
 
-![](../static/username.png)
+![](static/username.png)
 
 You may now login to the reNgine NG web portal using the username and password that you just provided.
 

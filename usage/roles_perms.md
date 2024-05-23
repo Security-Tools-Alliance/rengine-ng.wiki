@@ -8,11 +8,11 @@ You can add multiple users from **Admin Settings** menu.
 > [!CAUTION]
 > Please note that, the admin settings menu is only accesible to Sys Admin or root user!
 
-![](../static/user/user-list.png)
+![](static/user/user-list.png)
 
 Click on **+ Add User**
 
-![](../static/user/user-add.png)
+![](static/user/user-add.png)
 
 You can assign below mentioned roles.
 

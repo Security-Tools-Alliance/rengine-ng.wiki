@@ -90,7 +90,7 @@
 
 4. You will be asked to create account for reNgine NG, please choose a strong password.
 
-    ![](../static/username.png)
+    ![](static/username.png)
 
 
 **reNgine NG can now be accessed from [https://127.0.0.1](https://127.0.0.1) or if you're on the VPS https://your_vps_ip_address**
