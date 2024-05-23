@@ -1,10 +1,10 @@
-# Using Remote Database with reNgine
+# Using Remote Database with reNgine NG
 
 If you plan to use remote database please follow the instructions. An example using DigitalOcean Managed database is below:
 
-Please note that reNgine is tested and built on top of postgreSQL database. I can not guarantee if reNgine works with other database. If you gave it a try and did work, please let me know, I'll update this section.
+Please note that reNgine NG is tested and built on top of postgreSQL database. I can not guarantee if reNgine NG works with other database. If you gave it a try and did work, please let me know, I'll update this section.
 
-**Please carry out these steps before installing reNgine**
+**Please carry out these steps before installing reNgine NG**
 
 Create a database cluster.
 
@@ -30,7 +30,7 @@ Create a database cluster.
 
 ![](../static/remotedb/5.png)
 
-- Choose your inbound connection to the database cluster. This must be either VPS IP address or IP address of your local machine wherever reNgine is running.
+- Choose your inbound connection to the database cluster. This must be either VPS IP address or IP address of your local machine wherever reNgine NG is running.
 
 ![](../static/remotedb/6.png)
 
@@ -49,9 +49,9 @@ Create a database cluster.
 ```
 COMPOSE_PROJECT_NAME=rengine
 
-AUTHORITY_NAME=reNgine
+AUTHORITY_NAME=reNgine NG
 AUTHORITY_PASSWORD=nSrmNkwT
-COMPANY=reNgine
+COMPANY=reNgine NG
 DOMAIN_NAME=recon.example.com
 COUNTRY_CODE=US
 STATE=Georgia
@@ -67,15 +67,15 @@ MIN_CONCURRENCY=5
 MAX_CONCURRENCY=30
 ```
 
-**That is all you need, You should now be able to connect to the database from reNgine, But, if you databases uses SSL connection, there is an extra step to be done.**
+**That is all you need, You should now be able to connect to the database from reNgine NG, But, if you databases uses SSL connection, there is an extra step to be done.**
 
-- Move your CA certificate to **reNgine's web root directory**
+- Move your CA certificate to **reNgine NG's web root directory**
 
 ```
 cd rengine/web && mv ~/Downloads/ca-certificate.crt .
 ```
 
-- Open reNgine settings.py file inside rengine/web/reNgine
+- Open reNgine NG settings.py file inside rengine/web/reNgine NG
 
 Find this line
 

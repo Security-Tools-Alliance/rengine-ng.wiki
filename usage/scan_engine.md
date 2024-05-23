@@ -1,16 +1,16 @@
 # YAML Configuration for Scan Engine
 
-## How to write your reNgine Scan Engine YAML Configuration?
+## How to write your reNgine NG Scan Engine YAML Configuration?
 ![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
 
-reNgine provides the ability to customize scan engines via YAML based configuration. This configuration can be used to select the tools, choose the options provided by the tools etc.
+reNgine NG provides the ability to customize scan engines via YAML based configuration. This configuration can be used to select the tools, choose the options provided by the tools etc.
 
 > [!CAUTION]
->  reNgine 2.0 has new scan engine configuration. Configurations from reNgine < 2.0.0 will not work in >= 2.0.0
+>  reNgine NG 2.0 has new scan engine configuration. Configurations from reNgine NG < 2.0.0 will not work in >= 2.0.0
 
 
 > [!CAUTION]
->  reNgine 2.0 does not provide switches to enable or disable tasks. The YAML configuration decides which tasks to use. Any `task: {}` that is in YAML config will run, rest will not.
+>  reNgine NG 2.0 does not provide switches to enable or disable tasks. The YAML configuration decides which tasks to use. Any `task: {}` that is in YAML config will run, rest will not.
 
 Currently YAML config is supported for
 
@@ -135,7 +135,7 @@ vulnerability_scan: {
     'severities': ['unknown', 'info', 'low', 'medium', 'high', 'critical'],
     # 'tags': [],                 # Nuclei tags (https://github.com/projectdiscovery/nuclei-templates)
     # 'templates': [],            # Nuclei templates (https://github.com/projectdiscovery/nuclei-templates)
-    # 'custom_templates': []      # Nuclei custom templates uploaded in reNgine
+    # 'custom_templates': []      # Nuclei custom templates uploaded in reNgine NG
   }
 }
 waf_detection: {
@@ -161,7 +161,7 @@ screenshot: {
 
 ## Detailed guide on configuring Scan Engines
 
-This document will discuss about the available options, possibilities and different configurations required for reNgine Scan Engine YAML configuration.
+This document will discuss about the available options, possibilities and different configurations required for reNgine NG Scan Engine YAML configuration.
 
 
 ![-----------------------------------------------------](https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png)
@@ -184,8 +184,8 @@ You can use one or more combination of these tools to improve the results.
 
 - `threads`: *(int)* The number of threads or concurrent processes to use for subdomain discovery.
 - `timeout`: *(int)* The maximum time, in seconds, to wait for subdomain discovery to complete.
-- `use_amass_config`: *(boolean)* If set to true, reNgine will use configuration file for amass. [Find more about configuration files here.](/usage/tool_conf)
-- `use_subfinder_config`: *(boolean)* If set to true, reNgine will use configuration file for subfinder. [Find more about configuration files here.](/usage/tool_conf)
+- `use_amass_config`: *(boolean)* If set to true, reNgine NG will use configuration file for amass. [Find more about configuration files here.](/usage/tool_conf)
+- `use_subfinder_config`: *(boolean)* If set to true, reNgine NG will use configuration file for subfinder. [Find more about configuration files here.](/usage/tool_conf)
 - `amass_wordlist`: *(str)* Optional, Wordlist for `amass-active` which performs brute-force of subdomains using a the wordlists. Available Options for `amass_wordlist` are:
     * `default`
     * `short_name_for_wordlist`
@@ -197,12 +197,12 @@ Please follow the guide on [uploading your own wordlist](/usage/wordlist). You n
 > If `default` wordlist is choosed then [Deepmagic top 50,000 prefix wordlist](https://github.com/danielmiessler/SecLists/blob/master/Discovery/DNS/deepmagic.com-prefixes-top50000.txt) will be used.
 
 > [!CAUTION]
-> reNgine currently does not support multiple wordlists. This feature maybe available in future updates.
+> reNgine NG currently does not support multiple wordlists. This feature maybe available in future updates.
 
 #### Using Custom Subdomain Enum Tool
 
 > [!TIP]
-> reNgine supports custom tools. Instruction on installing custom tool can be [found here](/usage/external-tool). You can use the name of the tool that was entered earlier.
+> reNgine NG supports custom tools. Instruction on installing custom tool can be [found here](/usage/external-tool). You can use the name of the tool that was entered earlier.
 
     If your subdomain gathering tool was names as Turbo, you can use as
 
@@ -226,7 +226,7 @@ Port scan is currently being performed using [naabu](https://github.com/projectd
 - `passive`: *(boolean)* A boolean indicating whether to use passive naabu port scan.
 - `exclude_ports`: *(list)* Ports which you would like to exclude from the scan for example: `[8081, 443]`
 - `exclude_subdomains`: *(boolean)* If set to true, port scanning will not be done on subdomains that are chosen to be ignored while starting scan.
-- `use_naabu_config`: *(boolean)* If set to true, reNgine will use configuration file for naabu. [Find more about configuration files here.](/usage/tool_conf)
+- `use_naabu_config`: *(boolean)* If set to true, reNgine NG will use configuration file for naabu. [Find more about configuration files here.](/usage/tool_conf)
 - `enable_nmap`: *(boolean)* If set to true, nmap will be used for scanning vulnerabilities on discovered ports.
 - `nmap_cmd`: *(str)* Custom Nmap Command
 - `nmap_script`: *(str)* Nmap Script to use: this will be passed in to nmap's `--script` option.
@@ -260,7 +260,7 @@ Currently supported options for osint are:
     - `[{'lookup_site': 'google.com', 'lookup_keywords': '/home/'}]`
     - `[{'lookup_site': '__target__', 'lookup_extensions': 'db, php, jpg'}]`
 
-    `lookup_site` is where the information should be looked for. Example stackoverflow.com, or even the target, so the possible values for `lookup_site` could be any website or the target itself. Suppose, if you want to look for all db files in the target itself, `lookup_site` will be `__target__`. reNgine will automatically replace this with actual target. Do not put the target name here, rather `__target__`.
+    `lookup_site` is where the information should be looked for. Example stackoverflow.com, or even the target, so the possible values for `lookup_site` could be any website or the target itself. Suppose, if you want to look for all db files in the target itself, `lookup_site` will be `__target__`. reNgine NG will automatically replace this with actual target. Do not put the target name here, rather `__target__`.
 
     `lookup_keywords` or `lookup_extensions`
 
@@ -296,7 +296,7 @@ This configuration will be used in Directory and file fuzzing. Currently support
 > If `default` wordlist is choosed then [default dicc.txt](https://github.com/maurosoria/dirsearch/blob/master/db/dicc.txt) will be used.
 
 > [!CAUTION]
-> reNgine currently does not support multiple wordlists. This feature maybe available in future updates.
+> reNgine NG currently does not support multiple wordlists. This feature maybe available in future updates.
 
 ## fetch_url
 
@@ -358,7 +358,7 @@ This configuration will be used in Directory and file fuzzing. Currently support
 - `fetch_gpt_report`: *(boolean)* If set to true, GPT will be used to fetch vulnerability details such as impact and remediation. **OpenAiAPIKey is required.**
 
     - `nuclei`: Nuclei specific configurations
-        - `use_conf`: *(boolean)* If set to true, reNgine will use configuration file for nuclei. [Find more about configuration files here.](/usage/tool_conf)
+        - `use_conf`: *(boolean)* If set to true, reNgine NG will use configuration file for nuclei. [Find more about configuration files here.](/usage/tool_conf)
         - `severities`: *(list)* You can run the templates based on the specific severity of the template, single or multiple severity can be used for scan. Available options are:
             - `all`
             - `critical`

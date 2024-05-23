@@ -8,7 +8,7 @@ Once you have added the targets, you can perform the scan on the targets. Scan c
     - [Periodic Scan](#periodic-scan)
     - [Clocked Scan ](#clocked-scan)
 
-Initiating the scan in reNgine is pretty simple and straight forward process. If you've already defined the [Targets](../targets) and [Scan Engines](../scan_engine/index.md):
+Initiating the scan in reNgine NG is pretty simple and straight forward process. If you've already defined the [Targets](../targets) and [Scan Engines](../scan_engine/index.md):
 
 
 ### Quick Scan
@@ -23,13 +23,13 @@ Choose your preferred scan engine and clck Next.
 
 #### Importing Subdomains
 
-If you have your own recon methodology for gathering subdomains, you can now import them directly into reNgine.
+If you have your own recon methodology for gathering subdomains, you can now import them directly into reNgine NG.
 
 You can paste subdomains into the **Import Subdomains** text area.
 
 #### Out of Scope Subdomains
 
-If you wish to skip any subdomains, you can insert those subdomains here . reNgine will not perform any scans on those subdomains.
+If you wish to skip any subdomains, you can insert those subdomains here . reNgine NG will not perform any scans on those subdomains.
 
 You can paste subdomains into the **Out of Subdomains** text area.
 
@@ -42,7 +42,7 @@ With the recent upgrade, you can schedule the scan in the future. The two types 
 
 #### Periodic Scan
 
-reNgine provides the ability to periodically schedule the scan like, "I want to scan example.com every 10 minutes" or "I want to schedule the scan every 10 days".
+reNgine NG provides the ability to periodically schedule the scan like, "I want to scan example.com every 10 minutes" or "I want to schedule the scan every 10 days".
 
 
 > [!TIP]
@@ -61,12 +61,12 @@ Clocked scan are different than Periodic Scan. In clocked scan, you can schedule
 > **Clocked Scan are one time task.**
 
 ### Scan Status
-reNgine has 5 different scan status.
+reNgine NG has 5 different scan status.
 
 > [!TIP]
 >  "Scan Status"
 > * **Successful**: The target is successfully scanned.
 > * **Scanning**: The target is being currently scanned.
-> * **Pending**: The target is currently on pending mode. reNgine can scans targets in parallel, suppose when there are more than 4 targets being scanned at a time, the 5th target goes into pending mode. Once the scan is completed, the 5th scan automatically goes into **Scanning** mode.
+> * **Pending**: The target is currently on pending mode. reNgine NG can scans targets in parallel, suppose when there are more than 4 targets being scanned at a time, the 5th target goes into pending mode. Once the scan is completed, the 5th scan automatically goes into **Scanning** mode.
 > * **Aborted**: The scan has been force stopped by the user.
 > * **Failed**: The scan has been failed.

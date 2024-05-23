@@ -1,8 +1,8 @@
-# Using reNgine
+# Using reNgine NG
 
-Please refer to this section only after reNgine installation is successful.
+Please refer to this section only after reNgine NG installation is successful.
 
-This section is divided into several parts based on modules/features/FAQ in reNgine.
+This section is divided into several parts based on modules/features/FAQ in reNgine NG.
 
 - Projects
     - [What are projects and how to use projects?](/usage/projects)
@@ -34,7 +34,7 @@ This section is divided into several parts based on modules/features/FAQ in reNg
         - [How to upload GF and Nuclei templates?](/usage/tool_conf/#uploading-custom-gf-patterns-and-nuclei-templates)
         - [How to edit tool specific settings/configuration for subfinder, nuclei, amass and naabu](/usage/tool_conf/#editing-tool-configurations)
     - [Notification Settings (Customizing Notifications)](/usage/notification/)
-    - [reNgine Settings (Cleaning the Scan Data and Screenshots)](/usage/settings/)
-- [Updating reNgine ](../update/index.md)
-- [Uninstalling reNgine ](../uninstall/index.md)
-- [How to report Security Issues in reNgine](../security/index.md)
+    - [reNgine NG Settings (Cleaning the Scan Data and Screenshots)](/usage/settings/)
+- [Updating reNgine NG ](../update/index.md)
+- [Uninstalling reNgine NG ](../uninstall/index.md)
+- [How to report Security Issues in reNgine NG](../security/index.md)

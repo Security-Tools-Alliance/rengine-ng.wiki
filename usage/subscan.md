@@ -1,6 +1,6 @@
 # Subscan
 
-reNgine 1.1 introduced yet another game changing feature called SubScan. SubScan allows you to perform additional scans on Subdomains that are discovered.
+reNgine NG 1.1 introduced yet another game changing feature called SubScan. SubScan allows you to perform additional scans on Subdomains that are discovered.
 
 To perform SubScan you can simply select one or more subdomains and click on `⚡ Initiate Further Scan` button. Look for ⚡ button.
 

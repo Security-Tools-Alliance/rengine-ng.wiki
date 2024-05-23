@@ -1,6 +1,6 @@
-# Organization tagging on reNgine
+# Organization tagging on reNgine NG
 
-reNgine supports tagging multiple targets to an organization. This allows you to initiate the scan for all targets at once, filter the scan results etc.
+reNgine NG supports tagging multiple targets to an organization. This allows you to initiate the scan for all targets at once, filter the scan results etc.
 
 
 ### Adding Organization
