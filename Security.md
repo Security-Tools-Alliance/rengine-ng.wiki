@@ -19,7 +19,7 @@ Thank you for your interest in reporting vulnerabilities to reNgine NG! If you a
 
 ## How do I report?
 
-You can report the security vulnerabilities on [Discord](/community/discord.md) by contacting an admin.
+You can report the security vulnerabilities on [Discord](Community) by contacting an admin.
 
 
 ## Past Security Vulnerabilities

@@ -115,4 +115,4 @@ DATABASES = {
 }
 ```
 
-Now you can continue with [Quick Installation](quick-install.md) or [Detailed Installation Instructions](install-win-mac.md)
+Now you can continue with [Quick Installation](quick) or [Detailed Installation Instructions](install-win-mac)

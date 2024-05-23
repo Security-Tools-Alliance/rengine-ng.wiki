@@ -8,7 +8,7 @@ Once you have added the targets, you can perform the scan on the targets. Scan c
     - [Periodic Scan](#periodic-scan)
     - [Clocked Scan ](#clocked-scan)
 
-Initiating the scan in reNgine NG is pretty simple and straight forward process. If you've already defined the [Targets](../targets) and [Scan Engines](../scan_engine/index.md):
+Initiating the scan in reNgine NG is pretty simple and straight forward process. If you've already defined the [Targets](targets) and [Scan Engines](scan_engine):
 
 
 ### Quick Scan

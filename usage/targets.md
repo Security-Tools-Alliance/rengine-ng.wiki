@@ -26,7 +26,7 @@ This allows you to add single Individual targets.
 
 > [!CAUTION]
 > Team handle is used to automatically report vulnerability to a program on hackerone. This is the identifier of the program.
-> Also can be identified by the URL hackerone.com/team_handle, **Use this only if you want to report the vulnerability to Hackerone.** [More information on how to use automatic vulnerability reporting can be found here.](hackerone.md)
+> Also can be identified by the URL hackerone.com/team_handle, **Use this only if you want to report the vulnerability to Hackerone.** [More information on how to use automatic vulnerability reporting can be found here.](hackerone)
 
 
 ## Resolve Domains from IP or CIDRs

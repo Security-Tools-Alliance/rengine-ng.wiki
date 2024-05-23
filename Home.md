@@ -85,7 +85,7 @@ If you wish to add new features or want to contribute to reNgine NG, head to [De
 
 ## 🙋 Need Help
 
-If [⚡ Usage](usage/index.md) documentation is not sufficient, and you still need help, head to [💁 Discord](Community) section. This section contains instructions on how to join reNgine NG discord server.
+If [⚡ Usage](Usage) documentation is not sufficient, and you still need help, head to [💁 Discord](Community) section. This section contains instructions on how to join reNgine NG discord server.
 
 ## 📹 Community published blogs/videos
 
