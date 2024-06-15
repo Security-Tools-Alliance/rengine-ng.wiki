@@ -15,9 +15,9 @@
 
 ## How to join Discord
 
-[Join our discord server here.](https://discord.gg/Yxq8DR9X)
+[Join our discord server here.](https://discord.gg/KE5QGTqJpS)
 
 **Channels**
 
-* `#general` - [Join here](https://discord.gg/Yxq8DR9X)
-* `#support` - [Join here](https://discord.gg/eX632KsC)
+* `#general` - [Join here](https://discord.gg/KE5QGTqJpS)
+* `#support` - [Join here](https://discord.gg/xm9CeJuF8Y)
