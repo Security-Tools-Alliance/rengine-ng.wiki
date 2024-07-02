@@ -83,7 +83,7 @@ Uninstall script for reNgine NG is provided with project.
 Go to your reNgine NG root directory.
 
 ```
-cd script
+cd scripts
 ```
 
 ```

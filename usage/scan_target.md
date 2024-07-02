@@ -10,7 +10,6 @@ Once you have added the targets, you can perform the scan on the targets. Scan c
 
 Initiating the scan in reNgine NG is pretty simple and straight forward process. If you've already defined the [Targets](targets) and [Scan Engines](scan_engine):
 
-
 ### Quick Scan
 
 Quick Scan can be used to perform immediate scan on the targets. Once you are on the targets section, click on Quick Scan icon denoted by lightening symbol.
