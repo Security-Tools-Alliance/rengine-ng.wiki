@@ -9,11 +9,8 @@
 * [[Backup-Restore]] - Backup and restore reNgine-ng easily
 * [[Security]] - How to report a security issue
 
-<br>
-
 ----
 #### Miscellaneous
 * [[Community]] - Get help on social networks
 * [[Presentations]] - Materials regarding reNgine presented at conferences
 * [[Screenshots]] - Collection of screenshots demonstrating some of features
-* [[License]] - Copyright information

@@ -4,7 +4,6 @@ Security Researchers, welcome onboard!
 
 Thank you for your interest in reporting vulnerabilities to reNgine-ng! If you are aware of potential security vulnerabilities within reNgine-ng, we encourage you to report immediately by reading our [Security Policy](https://github.com/Security-Tools-Alliance/rengine-ng/security/policy)
 
-
 **Please do not disclose any vulnerabilities via Github Issues/Blogs/Tweets after/before reporting on huntr.dev as it is explicitly against huntr.dev and reNgine-ng disclosure policy and will not be eligible for monetary rewards.**
 
 ## Expectation from Security Researchers
