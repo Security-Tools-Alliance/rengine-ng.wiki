@@ -1,6 +1,6 @@
 ## Wordlist
 
-Tools like [dirsearch](https://github.com/maurosoria/dirsearch) or amass uses wordlist to bruteforce the directories or subdomains. reNgine NG provides the opton to upload your own wordlists.
+Tools like [dirsearch](https://github.com/maurosoria/dirsearch) or amass uses wordlist to bruteforce the directories or subdomains. reNgine-ng provides the opton to upload your own wordlists.
 
 ### Adding new Wordlist
 
@@ -25,4 +25,4 @@ Using the wordlist in **Scan Engine** will be discussed in the [Scan Engine](/us
 
 > [!TIP]
 > "Default Wordlist"
-> reNgine NG also has default wordlist called deepmagic top 5000 prefix, which can be referenced in scan engines using `wordlist: default`
+> reNgine-ng also has default wordlist called deepmagic top 5000 prefix, which can be referenced in scan engines using `wordlist: default`

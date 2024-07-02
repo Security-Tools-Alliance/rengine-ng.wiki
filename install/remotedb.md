@@ -1,10 +1,10 @@
-# Using Remote Database with reNgine NG
+# Using Remote Database with reNgine-ng
 
 If you plan to use remote database please follow the instructions. An example using DigitalOcean Managed database is below:
 
-Please note that reNgine NG is tested and built on top of postgreSQL database. I can not guarantee if reNgine NG works with other database. If you gave it a try and did work, please let me know, I'll update this section.
+Please note that reNgine-ng is tested and built on top of postgreSQL database. I can not guarantee if reNgine-ng works with other database. If you gave it a try and did work, please let me know, I'll update this section.
 
-**Please carry out these steps before installing reNgine NG**
+**Please carry out these steps before installing reNgine-ng**
 
 Create a database cluster.
 
@@ -30,7 +30,7 @@ Create a database cluster.
 
 ![](static/remotedb/5.png)
 
-- Choose your inbound connection to the database cluster. This must be either VPS IP address or IP address of your local machine wherever reNgine NG is running.
+- Choose your inbound connection to the database cluster. This must be either VPS IP address or IP address of your local machine wherever reNgine-ng is running.
 
 ![](static/remotedb/6.png)
 
@@ -49,9 +49,9 @@ Create a database cluster.
 ```
 COMPOSE_PROJECT_NAME=rengine
 
-AUTHORITY_NAME=reNgine NG
+AUTHORITY_NAME=reNgine-ng
 AUTHORITY_PASSWORD=nSrmNkwT
-COMPANY=reNgine NG
+COMPANY=reNgine-ng
 DOMAIN_NAME=recon.example.com
 COUNTRY_CODE=US
 STATE=Georgia
@@ -67,15 +67,15 @@ MIN_CONCURRENCY=5
 MAX_CONCURRENCY=30
 ```
 
-**That is all you need, You should now be able to connect to the database from reNgine NG, But, if you databases uses SSL connection, there is an extra step to be done.**
+**That is all you need, You should now be able to connect to the database from reNgine-ng, But, if you databases uses SSL connection, there is an extra step to be done.**
 
-- Move your CA certificate to **reNgine NG's web root directory**
+- Move your CA certificate to **reNgine-ng's web root directory**
 
 ```
 cd rengine-ng/web && mv ~/Downloads/ca-certificate.crt .
 ```
 
-- Open reNgine NG settings.py file inside rengine-ng/web/reNgine NG
+- Open reNgine-ng settings.py file inside rengine-ng/web/reNgine-ng
 
 Find this line
 

@@ -1,6 +1,6 @@
-# Quick Install reNgine NG on Ubuntu
+# Quick Install reNgine-ng on Ubuntu
 
-1. Clone reNgine NG
+1. Clone reNgine-ng
 
     ```
     git clone https://github.com/Security-Tools-Alliance/rengine-ng && cd rengine-ng
@@ -22,9 +22,9 @@
     #
     # SSL specific configuration
     #
-    AUTHORITY_NAME=reNgine NG
+    AUTHORITY_NAME=reNgine-ng
     AUTHORITY_PASSWORD=nSrmNkwT
-    COMPANY=reNgine NG
+    COMPANY=reNgine-ng
     DOMAIN_NAME=recon.example.com
     COUNTRY_CODE=US
     STATE=Georgia
@@ -50,12 +50,12 @@
 
     ## .env Explained
 
-    * **COMPOSE_PROJECT_NAME**: This will help reNgine NG name docker containers as rengine_web_1, rengine_celery_1 etc. <small>(Making changes is Optional)</small>
+    * **COMPOSE_PROJECT_NAME**: This will help reNgine-ng name docker containers as rengine_web_1, rengine_celery_1 etc. <small>(Making changes is Optional)</small>
 
     * **AUTHORITY_NAME**: SSL Authority Name
     * **AUTHORITY_PASSWORD**: SSL Authority Password
     * **COMPANY**: Company Name to generate SSL to
-    * **DOMAIN_NAME**: Domain where reNgine NG is going to be installed
+    * **DOMAIN_NAME**: Domain where reNgine-ng is going to be installed
     * **COUNTRY_CODE, STATE, CITY**: SSL Speciffc
 
     * **POSTGRES_DB**: DB name for Postgres <small>(Making changes is Optional)</small>
@@ -79,7 +79,7 @@
 
     Maximum number of scans is determined by various factors, your network bandwith, RAM, number of CPUs available. etc
 
-3. Run the installation script, Please keep an eye for any prompt, you will also be asked for username and password for reNgine NG UI.
+3. Run the installation script, Please keep an eye for any prompt, you will also be asked for username and password for reNgine-ng UI.
 
     ```
     sudo ./install.sh
@@ -88,9 +88,9 @@
     if `./install.sh` does not have install permission, please add executable permission, `chmod +x install.sh`
 
 
-4. You will be asked to create account for reNgine NG, please choose a strong password.
+4. You will be asked to create account for reNgine-ng, please choose a strong password.
 
     ![](static/username.png)
 
 
-**reNgine NG can now be accessed from [https://127.0.0.1](https://127.0.0.1) or if you're on the VPS https://your_vps_ip_address**
+**reNgine-ng can now be accessed from [https://127.0.0.1](https://127.0.0.1) or if you're on the VPS https://your_vps_ip_address**

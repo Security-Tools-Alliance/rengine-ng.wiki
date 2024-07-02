@@ -1,8 +1,8 @@
 # Automatic Vulnerability Reporting to Hackerone
 
-reNgine NG automatically sends vulnerability report to the Hackerone program which the target belongs to, if it finds Critical or High vulnerability.
+reNgine-ng automatically sends vulnerability report to the Hackerone program which the target belongs to, if it finds Critical or High vulnerability.
 
-In order for reNgine NG to achieve this, it needs 3 things.
+In order for reNgine-ng to achieve this, it needs 3 things.
 
 - Your HackerOne Username
 - Hackerone API Token
@@ -27,7 +27,7 @@ You need to add the team_handle to your target when you add, you can also update
 [How to add team_handle to your target?](/usage/targets/#what-is-team-handle)
 
 > [!CAUTION]
-> team_handle must be provided to the targets for reNgine NG to automatically report vulnerability.
+> team_handle must be provided to the targets for reNgine-ng to automatically report vulnerability.
 
 ## Testing yout hackerone api token
 
@@ -38,7 +38,7 @@ You can also test hackerone api token to see if it works correctly. Once you hav
 
 ## Choosing the vulnerability severity to report
 
-By default, reNgine NG will report only Critical and High severity Vulnerabilities. You can choose to select what severity to report among Critical, High and Medium Severities.
+By default, reNgine-ng will report only Critical and High severity Vulnerabilities. You can choose to select what severity to report among Critical, High and Medium Severities.
 
 
 ## Vulnerability Report Template

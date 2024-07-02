@@ -1,6 +1,6 @@
-reNgine NG supports adding external subdomain discovery tools. Tools can be fetched from either Github or Go.
+reNgine-ng supports adding external subdomain discovery tools. Tools can be fetched from either Github or Go.
 
-Click on Settings > Tools Arsenal Section. Arsenal Section is dedicated for external tools that reNgine NG uses. You can use this section to update the tools or add any external tools.
+Click on Settings > Tools Arsenal Section. Arsenal Section is dedicated for external tools that reNgine-ng uses. You can use this section to update the tools or add any external tools.
 
 ![](static/usage/add_tool_0.png)
 
@@ -47,8 +47,8 @@ Click on `Add New Tool` button.
 
 - **Version Match Regex:**
 
-    reNgine NG needs version match regex to find out if there is any update available or not. You can check how the tool displays the version number and we can generate the regex for you, or you can do that manually as well.
-    If version regex is not given, reNgine NG will not be able to check the updates automatically. However, you can still force update the tools.
+    reNgine-ng needs version match regex to find out if there is any update available or not. You can check how the tool displays the version number and we can generate the regex for you, or you can do that manually as well.
+    If version regex is not given, reNgine-ng will not be able to check the updates automatically. However, you can still force update the tools.
 
     See, how the tool names the release version. https://github.com/user/tool/releases
 
@@ -58,7 +58,7 @@ Click on `Add New Tool` button.
 
 
 - **Subdomain Gathering Command:**
-    reNgine NG needs to know how this tool accepts target and output the subdomain results.
+    reNgine-ng needs to know how this tool accepts target and output the subdomain results.
 
     Use the below syntax wherever required.
 

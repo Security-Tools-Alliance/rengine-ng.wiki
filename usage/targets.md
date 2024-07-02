@@ -1,4 +1,4 @@
-# Targets in reNgine NG
+# Targets in reNgine-ng
 
 **Target** could be a domain or a subdomain, that you wish to perform recon. Having a target is a must and a basic requirement to run any scan.
 
@@ -37,7 +37,7 @@ Enter the IP and click on Resolve IP Address button.
 
 ![](static/usage/ip_1.png)
 
-reNgine NG will attempt to resolve the IP Address. Click on the checkboxes for all the domains you wish to import.
+reNgine-ng will attempt to resolve the IP Address. Click on the checkboxes for all the domains you wish to import.
 
 ![](static/usage/ip_2.png)
 
@@ -50,11 +50,11 @@ This feature allows you to add multiple targets at once. But remember that the d
 
 ## Importing Targets
 
-reNgine NG provides the ability to import multiple targets.
+reNgine-ng provides the ability to import multiple targets.
 
 > [!TIP]
 > "File extension support"
-> reNgine NG currently supports importing targets only from **.txt** and **.csv** files.
+> reNgine-ng currently supports importing targets only from **.txt** and **.csv** files.
 
 ### Importing Targets from txt file
 
@@ -79,7 +79,7 @@ Please note that the txt file must only contain domain names or subdomain names.
 
 ### Importing Targets from csv file
 
-reNgine NG also provides an option to import targets from a csv file. The csv file contents must be in the form of
+reNgine-ng also provides an option to import targets from a csv file. The csv file contents must be in the form of
 
 **domain/subdomain_name,Description**
 

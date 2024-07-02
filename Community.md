@@ -1,17 +1,17 @@
-# reNgine NG Community
+# reNgine-ng Community
 
 ## Discord Server
 
 ### Guidelines for using Discord:
 
-* We can't answer questions like "reNgine NG is not working!" or "reNgine NG fails to scan!" unless you provide logs! Please be considerate and attach the logs when you ask questions.
+* We can't answer questions like "reNgine-ng is not working!" or "reNgine-ng fails to scan!" unless you provide logs! Please be considerate and attach the logs when you ask questions.
 
 * Please be respectful with community members.
 
 ### Channels:
 
-* `#general` - Just anything about reNgine NG
-* `#support` - Limited support on Why reNgine NG is not working!
+* `#general` - Just anything about reNgine-ng
+* `#support` - Limited support on Why reNgine-ng is not working!
 
 ## How to join Discord
 

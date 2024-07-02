@@ -1,4 +1,4 @@
-# Backup reNgine NG
+# Backup reNgine-ng
 
 ### Backup/Dump database
 
@@ -6,7 +6,7 @@
 sudo docker exec -t rengine_db_1 pg_dumpall -c -U {DB_USER} > rengine_dump_.sql
 ```
 
-You will be prompted for a database password. This is not your reNgine NG login password. Please consider checking your `.env` file.
+You will be prompted for a database password. This is not your reNgine-ng login password. Please consider checking your `.env` file.
 
 ### Backup data volumes [Optional]
 
@@ -17,9 +17,9 @@ Keep a copy of the following data volumes;
 - `rengine_tool_config/` : To keep tools config
 - `rengine_wordlist/` : To keep custom wordlists
 
-# Restore reNgine NG
+# Restore reNgine-ng
 
-After installation of reNgine NG, run the following commands;
+After installation of reNgine-ng, run the following commands;
 ```bash
 sudo docker stop rengine_web_1
 sudo docker exec -i rengine_db_1 psql -U {DB_USER} postgres -c "DROP DATABASE rengine;"
@@ -28,7 +28,7 @@ cat {/path/to/rengine_dump_.sql} | sudo docker exec -i rengine_db_1 psql -U {DB_
 ```
 
 - Replace the data volumes, if available.  
-- Finally, run the following commands from inside the reNgine NG directory;
+- Finally, run the following commands from inside the reNgine-ng directory;
 
 ```bash
 sudo make build && make up

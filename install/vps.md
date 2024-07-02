@@ -1,8 +1,8 @@
-# Installing reNgine NG on VPS
+# Installing reNgine-ng on VPS
 
-The installation steps for installing reNgine NG on any VPS should be very similar. An example using DigitalOcean is given below.
+The installation steps for installing reNgine-ng on any VPS should be very similar. An example using DigitalOcean is given below.
 
-Join DigitalOcean using my [referral link](https://m.do.co/c/e353502d19fc) your profit is **$100** and I get $25 DO credit. This will help me test reNgine NG on VPS before I release any major features.
+Join DigitalOcean using my [referral link](https://m.do.co/c/e353502d19fc) your profit is **$100** and I get $25 DO credit. This will help me test reNgine-ng on VPS before I release any major features.
 
 - Login to your DigitalOcean account.
 - Click on Create on top right corner and Click on Droplets

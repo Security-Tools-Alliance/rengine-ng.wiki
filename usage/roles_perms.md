@@ -1,6 +1,6 @@
 # Multiple Users, Roles and Permissions
 
-Roles and Permissions! Begining reNgine NG 2.0, we've taken your web application reconnaissance to a whole new level of control and security. Now, you can assign distinct roles to your team members—Sys Admin, Penetration Tester, and Auditor—each with precisely defined permissions to tailor their access and actions within the reNgine NG ecosystem.
+Roles and Permissions! Begining reNgine-ng 2.0, we've taken your web application reconnaissance to a whole new level of control and security. Now, you can assign distinct roles to your team members—Sys Admin, Penetration Tester, and Auditor—each with precisely defined permissions to tailor their access and actions within the reNgine-ng ecosystem.
 
 ## Adding Multiple Users
 You can add multiple users from **Admin Settings** menu.
@@ -27,7 +27,7 @@ You can assign below mentioned roles.
 
 ## Disable Users
 
-You can also disable users from Admin Settings page. On every user accounts, you will see an action button called **Disable User**, clicking on it will disable the user. A disabled user will not be able to access reNgine NG.
+You can also disable users from Admin Settings page. On every user accounts, you will see an action button called **Disable User**, clicking on it will disable the user. A disabled user will not be able to access reNgine-ng.
 
 
 ## Changing Password

@@ -2,14 +2,14 @@
 
 Security Researchers, welcome onboard!
 
-Thank you for your interest in reporting vulnerabilities to reNgine NG! If you are aware of potential security vulnerabilities within reNgine NG, we encourage you to report immediately by reading our [Security Policy](https://github.com/Security-Tools-Alliance/rengine-ng/security/policy)
+Thank you for your interest in reporting vulnerabilities to reNgine-ng! If you are aware of potential security vulnerabilities within reNgine-ng, we encourage you to report immediately by reading our [Security Policy](https://github.com/Security-Tools-Alliance/rengine-ng/security/policy)
 
 
-**Please do not disclose any vulnerabilities via Github Issues/Blogs/Tweets after/before reporting on huntr.dev as it is explicitly against huntr.dev and reNgine NG disclosure policy and will not be eligible for monetary rewards.**
+**Please do not disclose any vulnerabilities via Github Issues/Blogs/Tweets after/before reporting on huntr.dev as it is explicitly against huntr.dev and reNgine-ng disclosure policy and will not be eligible for monetary rewards.**
 
 ## Expectation from Security Researchers
 
-* Patience: Please note that currently we are volunteers to maintain reNgine NG and it will take sometime to validate your report. We request your patience throughout the process.
+* Patience: Please note that currently we are volunteers to maintain reNgine-ng and it will take sometime to validate your report. We request your patience throughout the process.
 * Respect Privacy and Security Reports: Please do not disclose any vulnerabilities in public (this also includes github issues) before or after reporting! That is against the disclosure policy.
 * Respect the rules
 
@@ -24,7 +24,7 @@ You can report the security vulnerabilities on [Discord](Community) by contactin
 
 ## Past Security Vulnerabilities
 
-Thanks to these individuals for reporting Security Issues in reNgine NG.
+Thanks to these individuals for reporting Security Issues in reNgine-ng.
 
 ### 2022
 
@@ -48,7 +48,7 @@ Thanks to these individuals for reporting Security Issues in reNgine NG.
 
 * [LOW] [Stored XSS](https://github.com/yogeshojha/rengine/issues/347) on Vulnerability Scan page via URL Parameter, Reported by [Arif Khan, payloadartist](https://twitter.com/payloadartist)
 
-* [LOW] Several Instances of XSS in reNgine NG 1.0 (#460, #459, #458, #457, #456, #455), Reported by [Binit Ghimire](https://github.com/TheBinitGhimire)
+* [LOW] Several Instances of XSS in reNgine-ng 1.0 (#460, #459, #458, #457, #456, #455), Reported by [Binit Ghimire](https://github.com/TheBinitGhimire)
 
 * [LOW] [Stored XSS](https://huntr.dev/bounties/ac07ae2a-1335-4dca-8d55-64adf720bafb/) on GF Pattern via filename, Reported by [nerrorsec](https://github.com/nerrorsec)
 

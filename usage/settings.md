@@ -1,8 +1,8 @@
-# reNgine NG settings
+# reNgine-ng settings
 
-reNgine NG allows you to cleanup your scan results or just delete all the screenshots. This is because, most of us run reNgine NG on VPS and are limited by storage space.
+reNgine-ng allows you to cleanup your scan results or just delete all the screenshots. This is because, most of us run reNgine-ng on VPS and are limited by storage space.
 
-Click on Settings menu on top navigation bar and click on reNgine NG settings menu.
+Click on Settings menu on top navigation bar and click on reNgine-ng settings menu.
 
 ![](static/usage/rengine_settings.png)
 

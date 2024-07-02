@@ -1,6 +1,6 @@
 # Notification Settings
 
-reNgine NG now supports Slack, Discord and Telegram as notification channels. You can now choose what kind of notification to be sent to the notification channel.
+reNgine-ng now supports Slack, Discord and Telegram as notification channels. You can now choose what kind of notification to be sent to the notification channel.
 
 Notifications settings can be found inside Notification Settings section under Settings menu in top navigation bar.
 

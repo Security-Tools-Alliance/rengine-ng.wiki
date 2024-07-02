@@ -1,4 +1,4 @@
-reNgine NG supports downloading PDF reports. You can either download `Full Scan Report` or `Reconnaissance Report` or `Vulnerability Report`.
+reNgine-ng supports downloading PDF reports. You can either download `Full Scan Report` or `Reconnaissance Report` or `Vulnerability Report`.
 
 You can also customize the vulnerability report from Settings > Report Settings.
 
