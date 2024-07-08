@@ -104,7 +104,7 @@ If [⚡ Usage](Usage) documentation is not sufficient, and you still need help, 
 
 ## 📹 Community published blogs/videos
 
-Community may have published blogs/videos on your own language. Please check the [community published blogs/videos here](Presentation).
+Community may have published blogs/videos on your own language. Please check the [community published blogs/videos here](Presentations).
 
 ## 🛡️ Reporting Security Issues
 
