@@ -142,10 +142,10 @@ git clone https://github.com/Security-Tools-Alliance/rengine-ng && cd rengine-ng
 
 ### dotenv file
 
-Edit the dotenv file using `nano .env` or `vi .env` or `vim .env`.
+Copy the .env-dist file to .env and edit the file using `nano .env` or `vi .env` or `vim .env`.
 
 
-The sample [.env](https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/.env) file can be found [here](https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/.env).
+The sample .env file can be found [here](https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/.env-dist).
 
 ```
 #
@@ -159,7 +159,7 @@ COMPOSE_PROJECT_NAME=rengine
 AUTHORITY_NAME=reNgine-ng
 AUTHORITY_PASSWORD=nSrmNkwT
 COMPANY=reNgine-ng
-DOMAIN_NAME=recon.example.com
+DOMAIN_NAME=rengine-ng.example.com
 COUNTRY_CODE=US
 STATE=Georgia
 CITY=Atlanta
@@ -169,17 +169,28 @@ CITY=Atlanta
 #
 POSTGRES_DB=rengine
 POSTGRES_USER=rengine
+PGUSER=rengine # same as above
 POSTGRES_PASSWORD=hE2a5@K&9nEY1fzgA6X
 POSTGRES_PORT=5432
 POSTGRES_HOST=db
 
 #
-# Celery CONCURRENCY Autoscaling
+# Celery Scaling Configurations
 # The number of CONCURRENCY defines how many scans will run in parallel
 # Please always keep minimum of 5
 #
 MIN_CONCURRENCY=5
 MAX_CONCURRENCY=30
+
+#
+# This section is for non-interactive install only
+#
+# Rengine install type (prebuilt or source)
+INSTALL_TYPE=prebuilt
+# Rengine web interface super user
+DJANGO_SUPERUSER_USERNAME=rengine
+DJANGO_SUPERUSER_EMAIL=rengine@example.com
+DJANGO_SUPERUSER_PASSWORD=Sm7IJG.IfHAFw9snSKv
 ```
 
 #### .env Explained
