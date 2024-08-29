@@ -318,7 +318,7 @@ This configuration will be used in Directory and file fuzzing. Currently support
   * `gospider`
   * `katana`
 
-    It can be used as `'uses_tools': ['gospider', 'hakrawler', 'waybackurls', 'gospider']`
+    It can be used as `'uses_tools': ['gospider', 'hakrawler', 'waybackurls']`
 
 * `remove_duplicate_endpoints`: *(boolean)* A boolean indicating whether to remove duplicate endpoints.
 * `duplicate_fields`: *(list)* Fields used to identify duplicate endpoints. Available options are:
