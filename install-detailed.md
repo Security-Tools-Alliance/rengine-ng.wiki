@@ -17,61 +17,22 @@ This document is further divided into 3 parts:
 
 **reNgine-ng** uses several scripts and tools, those tools or scripts rely on various tools to be installed like Go, Python, etc, and to avoid any dependency issues, we decided to use Docker. Using Docker will not only ease the dependency issues but will also ease the installation steps. As a penetration tester, you need not focus on solving the dependencies, installing required tools, etc. With few installation steps, you should be good to run **reNgine-ng**.
 
-**reNgine-ng** requires `docker`, `docker-compose` and `make` to be installed before you begin installing rengine.
+**reNgine-ng** requires `docker`, `docker compose` and `make` to be installed before you begin installing rengine.
 
 ### Docker
 Docker provides very good documentation on how to install docker based on your Operating System. You can [follow the documentation here.](https://docs.docker.com/get-docker/)
 
 #### Docker installation on Ubuntu/Linux Distributions
 
-> [!WARNING]
-> The installation steps have been directly taken from [Docker Guide](https://docs.docker.com/engine/install/ubuntu/) with no modification.
-
-* Update the `apt` package index and install the below packages
-
-```
-sudo apt-get update
-```
-
-```
-sudo apt-get install \
-    apt-transport-https \
-    ca-certificates \
-    curl \
-    gnupg-agent \
-    software-properties-common
-```
-
-* Add Docker official GPG key
-
-```
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-```
-
-* Use the following commands to setup the stable repository
-
-```
-sudo add-apt-repository \
-   "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
-   $(lsb_release -cs) \
-   stable"
-```
-
-* Finally install Docker Engine
-
-```
-sudo apt-get update && sudo apt-get install docker-ce docker-ce-cli containerd.io
-```
-
-* Test the Docker by running `docker` command on your console/terminal.
+Install docker using the [official documentation](https://docs.docker.com/engine/install/)
 
 #### Docker installation on Windows
 
-Docker requires [Docker Desktop](https://docs.docker.com/docker-for-windows/install/) to be installed on your Windows OS. Installing Docker Desktop is as easy as double clicking the `InstallDocker.msi` installer, [downloaded from here](https://hub.docker.com/editions/community/docker-ce-desktop-windows/).
+Docker requires [Docker Desktop](https://docs.docker.com/desktop/install/windows-install/) to be installed on your Windows OS. Installing Docker Desktop is as easy as double clicking the `InstallDocker.msi` installer.
 
 #### Docker installation on Mac OS
 
-Docker requires [Docker Desktop](https://docs.docker.com/docker-for-mac/install/) to be installed on your Mac OS. Follow the instruction from Docker hub to [install Docker on Mac OS](https://hub.docker.com/editions/community/docker-ce-desktop-mac/).
+Docker requires [Docker Desktop](https://docs.docker.com/desktop/install/mac-install/) to be installed on your Mac OS.
 
 #### Docker installation on Windows WSL
 
@@ -79,165 +40,25 @@ Nick Janetakis has a well written blog and a Video guide on [how to install Dock
 
 ### Docker Compose
 
-If you're running **Docker Desktop** you can skip installing `docker-compose` as `docker-compose` comes along with Docker Desktop. This applies for both Windows and Mac OS users.
+If you're running **Docker Desktop** you can skip installing `docker-compose` as `docker compose` comes along with Docker Desktop. This applies for both Windows and Mac OS users.
 
-If you're using Linux distributions or WSL, you will still need to install `docker-compose` and the [installation steps](https://docs.docker.com/compose/install) are similar.
-
-#### Installing `docker-compose` on Linux systems
-
-* Download the latest stable version of `docker-compose`
-
-```
-sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-```
-
-* Apply executable permission
-
-```
-sudo chmod +x /usr/local/bin/docker-compose
-```
-
-* Create a symbolic link
-
-```
-sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
-```
-
-* Verify your installation by running
-
-```
-docker-compose --version
-```
-
-> [!TIP]
-> If `curl` is not working, there are [alternate installation steps](https://docs.docker.com/compose/install/#alternative-install-options) as well. You can use `pip` or install as a container. Follow the [alternate installation steps](https://docs.docker.com/compose/install/#alternative-install-options).
-
-### make
-
-#### make installation on Linux Distributions
-
-Install the latest version of make using
-
-```
-sudo apt install make
-```
-
-Although it is optional, `build-essential` package can also be installed which contains `make` utility.
-
-```
-sudo apt install build-essential
-```
+If you're using Linux distributions or WSL, you will still need to install the latest `docker compose` and the [installation steps](https://docs.docker.com/compose/install/linux/#install-using-the-repository) are similar.
 
 All prerequisites are now satisfied.
-
 
 **Let's begin by cloning reNgine-ng**.
 
 ## Installation
 
-### Clone reNgine-ng
-```
-git clone https://github.com/Security-Tools-Alliance/rengine-ng && cd rengine-ng
-```
+You can follow the [Quick Install reNgine-ng guide](quick)
 
-### dotenv file
-
-Copy the .env-dist file to .env and edit the file using `nano .env` or `vi .env` or `vim .env`.
-
-
-The sample .env file can be found [here](https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/.env-dist).
-
-```
-#
-# General
-#
-COMPOSE_PROJECT_NAME=rengine
-
-#
-# SSL specific configuration
-#
-AUTHORITY_NAME=reNgine-ng
-AUTHORITY_PASSWORD=nSrmNkwT
-COMPANY=reNgine-ng
-DOMAIN_NAME=rengine-ng.example.com
-COUNTRY_CODE=US
-STATE=Georgia
-CITY=Atlanta
-
-#
-# Database configurations
-#
-POSTGRES_DB=rengine
-POSTGRES_USER=rengine
-PGUSER=rengine # same as above
-POSTGRES_PASSWORD=hE2a5@K&9nEY1fzgA6X
-POSTGRES_PORT=5432
-POSTGRES_HOST=db
-
-#
-# Celery Scaling Configurations
-# The number of CONCURRENCY defines how many scans will run in parallel
-# Please always keep minimum of 5
-#
-MIN_CONCURRENCY=5
-MAX_CONCURRENCY=30
-
-#
-# This section is for non-interactive install only
-#
-# Rengine install type (prebuilt or source)
-INSTALL_TYPE=prebuilt
-# Rengine web interface super user
-DJANGO_SUPERUSER_USERNAME=rengine
-DJANGO_SUPERUSER_EMAIL=rengine@example.com
-DJANGO_SUPERUSER_PASSWORD=Sm7IJG.IfHAFw9snSKv
-```
-
-#### .env Explained
-
-* **COMPOSE_PROJECT_NAME**: This will help reNgine-ng name docker containers as rengine_web_1, rengine_celery_1 etc. <small>(Making changes is Optional)</small>
-
-* **AUTHORITY_NAME**: SSL Authority Name
-* **AUTHORITY_PASSWORD**: SSL Authority Password
-* **COMPANY**: Company Name to generate SSL to
-* **DOMAIN_NAME**: Domain where reNgine-ng is going to be installed
-* **COUNTRY_CODE, STATE, CITY**: SSL Speciffc
-
-* **POSTGRES_DB**: DB name for Postgres <small>(Making changes is Optional)</small>
-* **POSTGRES_USER**: Postgres Username for DB auth purpose <small>(Making changes is Optional)</small>
-* **POSTGRES_PASSWORD**: Postgres Password for DB auth purpose <strong>(Please change the default Postgres Password)</strong>
-* **POSTGRES_PORT**: Postgres Port <small>(Making changes is Optional)</small>
-* **POSTGRES_HOST**: Postgres HOST <small>(Making changes is Optional)</small>
-
-* **MIN_CONCURRENCY**: Minimum number of Concurrency for Celery.
-* **MAX_CONCURRENCY**: Maximum number of Concurrency for Celery. This determines how many maximum number of scans to run in parallel.
-
-#### Determining CONCURRENCY Values
-
-Here is the ideal value for MIN_CONCURRENCY and MAX_CONCURRENCY depending on the number of RAM your machine has:
-
-* <strong>4GB</strong>: `MAX_CONCURRENCY=10`
-* <strong>8GB</strong>: `MAX_CONCURRENCY=30`
-* <strong>16GB</strong>: `MAX_CONCURRENCY=50`
-
-This is just an ideal value which developers have tested and tried out and works! But feel free to play around with the values.
-
-Maximum number of scans is determined by various factors, your network bandwith, RAM, number of CPUs available. etc
-
-### Generating SSL Certificates
-
-reNgine-ng runs on https unless otherwise used for development purpose. Using https is recommended. To generate the certificates you can use
-
-```
-sudo make certs
-```
 
 > [!CAUTION]
 > Please note, while running any `make` command, you must be inside the rengine/ directory.
 
 ### Build reNgine-ng
 
-To build the reNgine-ng, use the following command
+By default rengine-ng images are pre-built, but you can choose to build reNgine-ng, from the install.sh script or by using the following command
 
 ```
 sudo make build
@@ -250,20 +71,18 @@ The build process is a lengthy process and expected to take some time.
 
 ### Run reNgine-ng
 
-Once the build process is successful, we're good to run reNgine-ng. This can be done using below command
+Once the install script is finished with no errors, we're good to run reNgine-ng.
+At the end of the installation process, reNgine is up
 
-```
-sudo make up
-```
-
-**reNgine-ng can now be accessed from https://127.0.0.1 or if you're on the VPS https://your_vps_ip_address**
+**reNgine-ng can now be accessed from https://127.0.0.1, https://your_local_address or if you're on the VPS https://your_vps_ip_address**
+It should be displayed at the end of the install process.
 
 ### Registering an account
 
 You will need to create a username and password in order to login to the reNgine-ng. To register reNgine-ng, please run the following command
 
 ```
-sudo make username
+sudo make superuser_create
 ```
 
 You will now be prompted with some personal details(optional), username and password. **We highly recommend that you set a strong password for reNgine-ng.**
@@ -293,11 +112,18 @@ sudo make stop
 
 ### Restarting reNgine-ng
 
-reNgine-ng can be restarted using the command
+If you want to stop and restart reNgine-ng use the command:
+- To only stop and restart
 
-```
-sudo make restart
-```
+    ```
+    sudo make restart
+    ```
+
+- To destroy containers and restart (no data will be lost but destroy and recreate a container could help fix bugs or configuration problems (like environment vars update ...)
+
+    ```
+    sudo make restart COLD=1
+    ```
 
 ### Removing all reNgine-ng Data
 
