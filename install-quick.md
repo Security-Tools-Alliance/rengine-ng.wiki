@@ -1,9 +1,10 @@
 # Quick Install reNgine-ng on Ubuntu
 
-> [!CAUTION]
-> **reNgine-ng must not be installed under the root user, this will create issue with the mounted volumes**
 
 1. Clone reNgine-ng
+
+    > [!CAUTION]
+    > **reNgine-ng must not be cloned under the root user or any folder that need root permissions to be accessed (like /opt), this will create permission issues with the mounted volumes and Celery container will not start**
 
     ```
     git clone https://github.com/Security-Tools-Alliance/rengine-ng && cd rengine-ng
@@ -12,7 +13,9 @@
 2. Copy the .env-dist file to .env and edit the file using `nano .env` or `vi .env` or `vim .env`.
 
     > [!IMPORTANT]
-    > **please make sure to change the password for postgresql POSTGRES_PASSWORD and superuser DJANGO_SUPERUSER_PASSWORD (only if you use non interactive installation) !**
+    > please make sure to change the password for postgresql **POSTGRES_PASSWORD** and superuser **DJANGO_SUPERUSER_PASSWORD** (only if you use non interactive installation)!
+    > 
+    > And also set the **PGUSER** value to the same value as **POSTGRES_USER** to avoid issues with the db container, like `FATAL:  role "rengine" does not exist"`
 
     **Sample .env file**
 
@@ -38,7 +41,7 @@
     #
     POSTGRES_DB=rengine
     POSTGRES_USER=rengine
-    PGUSER=rengine # same as above
+    PGUSER=rengine
     POSTGRES_PASSWORD=hE2a5@K&9nEY1fzgA6X
     POSTGRES_PORT=5432
     POSTGRES_HOST=db
