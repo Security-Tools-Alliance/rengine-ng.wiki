@@ -16,8 +16,8 @@
 |--------------------------------------------------------------|-------------------------|----------|
 | [Automated recon? ReNgine - Hacker Tools](https://www.youtube.com/watch?v=vP7tBopQSEc)                      | Intigriti | English  |
 | [Bug bounty tools - Rengine - Bdarija](https://www.youtube.com/watch?v=9FuRrcmWgWU)                      | Th3 Hacker News Bdarija | Moroccan Arabic  |
-| [reNgine-ng 1.0 @ BlackHat USA](https://www.youtube.com/watch?v=7uvP6MaQOX0)                      | Yogesh Ojha  |  English  |
-| [reNgine-ng 0.5 @ BlackHat EU](https://www.youtube.com/watch?v=A1oNOIc0h5A)                      | Yogesh Ojha  |  English  |
+| [reNgine 1.0 @ BlackHat USA](https://www.youtube.com/watch?v=7uvP6MaQOX0)                      | Yogesh Ojha  |  English  |
+| [reNgine 0.5 @ BlackHat EU](https://www.youtube.com/watch?v=A1oNOIc0h5A)                      | Yogesh Ojha  |  English  |
 | [How to setup and use reNgine-ng ( make up ERROR SOLVED !! )](https://www.youtube.com/watch?v=WRnSIiJz-fE)                      | ITech Prophecy | English  |
 
 ## How do I submit my Blog or Videos?
