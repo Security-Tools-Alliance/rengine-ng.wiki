@@ -3,7 +3,7 @@
 This document aims to provide detailed instructions on setting up and running the **reNgine-ng**.
 
 > [!TIP]
-> If you wish to run reNgine-ng on any debian Linux (like Ubuntu), there is a installation script that will ease your docker installation and does required setup for you. Consider using it. [Quick Installation](#quick-installation) You can skip prerequisites **if you are running Ubuntu**
+> If you wish to run reNgine-ng on any Debian Linux (like Ubuntu), there is an installation script that will ease your Docker installation and performs the required setup for you. Consider using it, see [Quick Installation](#quick-installation). You can skip prerequisites **if you are running Ubuntu**.
 
 This document is further divided into 3 parts:
 
@@ -13,17 +13,17 @@ This document is further divided into 3 parts:
 
 ## Prerequisites
 
-**reNgine-ng** uses several scripts and tools, those tools or scripts rely on various tools to be installed like Go, Python, etc, and to avoid any dependency issues, we decided to use Docker. Using Docker will not only ease the dependency issues but will also ease the installation steps. As a penetration tester, you need not focus on solving the dependencies, installing required tools, etc. With few installation steps, you should be good to run **reNgine-ng**.
+**reNgine-ng** uses several scripts and tools. Those tools or scripts rely on various tools to be installed like Go, Python, etc, and to avoid any dependency issues, we decided to use Docker. Using Docker will not only ease the dependency issues but will also ease the installation steps. As a penetration tester, you don't want to focus on solving dependency issues and installing required tools, etc. With few installation steps, you should be good to run **reNgine-ng**.
 
-**reNgine-ng** requires `docker`, `docker compose` and `make` to be installed before you begin installing rengine.
+**reNgine-ng** requires `docker`, `docker compose` and `make` to be installed before you begin installing rengine. However, if you do not have those packages installed, `install.sh` will attempt to install them.
 
 ### Docker
 
-Docker provides very good documentation on how to install docker based on your Operating System. You can [follow the documentation here.](https://docs.docker.com/get-docker/)
+Docker provides very good documentation on how to install Docker based on your Operating System. You can [follow the documentation here.](https://docs.docker.com/get-docker/)
 
 #### Docker installation on Ubuntu/Linux Distributions
 
-Install docker using the [official documentation](https://docs.docker.com/engine/install/)
+Install Docker using the [official documentation](https://docs.docker.com/engine/install/)
 
 #### Docker installation on Windows
 
@@ -39,9 +39,9 @@ Nick Janetakis has a well written blog and a Video guide on [how to install Dock
 
 ### Docker Compose
 
-If you're running **Docker Desktop** you can skip installing `docker-compose` as `docker compose` comes along with Docker Desktop. This applies for both Windows and Mac OS users.
+If you're running **Docker Desktop** you can skip installing `docker-compose` as `docker compose` comes along with Docker Desktop. This applies for both Windows and MacOS users.
 
-If you're using Linux distributions or WSL, you will still need to install the latest `docker compose` and the [installation steps](https://docs.docker.com/compose/install/linux/#install-using-the-repository) are similar.
+If you're using Linux distributions or WSL (without Docker Desktop), you will still need to install the latest `docker compose` and the [installation steps](https://docs.docker.com/compose/install/linux/#install-using-the-repository) are similar.
 
 All prerequisites are now satisfied.
 
@@ -58,7 +58,7 @@ You can follow the [Quick Install reNgine-ng guide](quick)
 
 By default rengine-ng images are pre-built, but you can choose to build reNgine-ng, from the install.sh script or by using the following command
 
-```
+```bash
 sudo make build
 ```
 
@@ -79,32 +79,32 @@ It should be displayed at the end of the install process.
 
 You will need to create a username and password in order to login to the reNgine-ng. To register reNgine-ng, please run the following command
 
-```
+```bash
 sudo make superuser_create
 ```
 
 You will now be prompted with some personal details(optional), username and password. **We highly recommend that you set a strong password for reNgine-ng.**
 
-![](static/username.png)
+![username](static/username.png)
 
 You may now login to the reNgine-ng web portal using the username and password that you just provided.
 
 ### Checking logs
 
-If you need to observe the logs, it can be done so by running the commmand
+If you need to observe the logs, it can be done so by running the command
 
-```
+```bash
 sudo make logs
 ```
 
 > [!NOTE]
-> If you encounter any issues while setup or scan, we advice you to [raise an issue in Github](https://github.com/Security-Tools-Alliance/rengine-ng/issues) and attach the log. While raising any new issues on Github, it is also adviced that you to look for any open issues on Github as well.
+> If you encounter any issues while setup or scan, we advice you to [raise an issue in Github](https://github.com/Security-Tools-Alliance/rengine-ng/issues) and attach the log. While raising any new issues on Github, it is also advised that you to look for any open issues on Github as well.
 
 ### Stopping reNgine-ng
 
 If you wish to stop the reNgine-ng, it can be done so by using the command
 
-```
+```bash
 sudo make stop
 ```
 
@@ -114,13 +114,13 @@ If you want to stop and restart reNgine-ng use the command:
 
 - To only stop and restart
 
-    ```
+    ```bash
     sudo make restart
     ```
 
 - To destroy containers and restart (no data will be lost but destroy and recreate a container could help fix bugs or configuration problems (like environment vars update ...)
 
-    ```
+    ```bash
     sudo make restart COLD=1
     ```
 
@@ -132,6 +132,6 @@ If you wish to delete all your recon data, it can be done using
 > This is a irreversible process and once pruned, you may never get back your recon data.
     Use with caution.
 
-```
+```bash
 sudo make prune
 ```
