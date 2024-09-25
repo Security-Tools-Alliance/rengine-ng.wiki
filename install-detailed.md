@@ -5,7 +5,7 @@ This document aims to provide detailed instructions on setting up and running th
 > [!TIP]
 > If you wish to run reNgine-ng on any Debian Linux (like Ubuntu), there is an installation script that will ease your Docker installation and performs the required setup for you. Consider using it, see [Quick Installation](#quick-installation). You can skip prerequisites **if you are running Ubuntu**.
 
-This document is further divided into 3 parts:
+This document is further divided into 2 parts:
 
 1. [Prerequisites](#prerequisites)
 
