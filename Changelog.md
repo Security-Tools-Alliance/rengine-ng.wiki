@@ -6,7 +6,7 @@ Please ensure backwards compatibility before updating reNgine-ng.
 
 | Version                                                      | Backwards Compatible        |
 |--------------------------------------------------------------|-----------------------------|
-| 2.1.0                                                        | ✅ Compatible               |
+| 2.1.0                                                        | ✅ Compatible <br> <b>Need:<br>- .env backup before upgrade & restore credentials after<br>- Set correct permissions due to rootless</b> |
 | 2.0.7                                                        | ✅ Compatible               |
 | 2.0.6                                                        | ✅ Compatible               |
 | 2.0.5                                                        | ✅ Compatible               |
@@ -34,6 +34,128 @@ Please ensure backwards compatibility before updating reNgine-ng.
 | 0.3                                                          | ✅ Compatible               |
 | 0.2                                                          | ✅ Compatible               |
 | 0.1                                                          | ✅ Compatible               |
+
+## 2.1.0
+
+**Release date: November 6, 2024**
+
+## What's Changed
+### Added
+* feat(release): update release/2.1.0 from upstream  by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/86
+* feat(ui): mask API keys in settings view by @yarysp in https://github.com/Security-Tools-Alliance/rengine-ng/pull/80
+* feat(install): arm64 support by @yarysp in https://github.com/Security-Tools-Alliance/rengine-ng/pull/82
+* ops(install): use python venv (pipx/poetry) to fix/prevent conflicting packages by @psyray & @Talanor in https://github.com/Security-Tools-Alliance/rengine-ng/pull/84
+* build(install): migrate to GitHub Container Registry, optimize Docker setup, and update install scripts by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/139
+* build(ci): build Docker image and upload to GitHub container registry by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/138
+* build(docker): add ARM support for Celery Dockerfile by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/161
+* build(docker): improve makefile, docker verbosity & provide unit tests by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/155
+* dev(django): install django extensions to have more commands by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/196
+* feat(ui): disable update button in tool arsenal by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/200
+* feat(todo): enhance todo functionality and error handling by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/198
+* project(ui): confine users to projects and standardize slug usage by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/154
+* feat(ui): bulk remove vulnerabilities  by @0b3ud in https://github.com/Security-Tools-Alliance/rengine-ng/pull/168
+* feat: reintroduce Lark notification fields in scanEngine by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/207
+* feat: enhance IP retrieval with caching by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/215
+* build(docker): refactor detection of OS and add support for RHEL distros by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/211
+* Release/2.1.0 by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/1
+
+### Fixed
+* fix(docs): change art logo and fix doc link by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/137
+* fix(cidr): add CIDR import by @pbehnke in https://github.com/Security-Tools-Alliance/rengine-ng/pull/141
+* fix(ui): restore static files path & remove beat entrypoint useless code by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/145
+* fix(conflicts): fix merge conflicts for branch release/2.1.0 by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/150
+* fix(scan): subdomain import with suffix more than 4 chars by @yogeshojha in https://github.com/Security-Tools-Alliance/rengine-ng/pull/147
+* build(ci): extract issue number from PR body by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/153
+* docs(readme): set badge to latest release automatically by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/158
+* docs(readme): remove space after url by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/159
+* fix(ui): permit to link tab URL and history back into it by @yogeshojha in https://github.com/Security-Tools-Alliance/rengine-ng/pull/164
+* fix(celery): wafw00f install by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/166
+* fix(ui): load default yaml config on add scan engine form by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/171
+* fix(ui): tools settings page by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/169
+* fix(oneforall): wrong s3 bucket reported by @Talanor in https://github.com/Security-Tools-Alliance/rengine-ng/pull/176
+* fix(ssl): add SAN extension  to the cert by @michschl  in https://github.com/Security-Tools-Alliance/rengine-ng/pull/178
+* fix(ui): stored XSS by @yogeshojha in https://github.com/Security-Tools-Alliance/rengine-ng/pull/180
+* fix(install): revert changes of prebuilt chain by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/183
+* fix(ui): fix 500 error on scan engine add by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/184
+* build(install): improve root detection and set ownership on files by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/186
+* fix(scan): fix clocked and scheduled scan not working by @yogeshojha in https://github.com/Security-Tools-Alliance/rengine-ng/pull/182
+* fix(graph): de-duplicate dorks and vulnerabilities by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/188
+* build(docker): replace staticfiles volume to prevent empty directory by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/199
+* fix(custom_header): not correctly parsing parameters by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/172
+* fix: change install_type value in .env-dist and add missing imports by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/201
+* refactor: replace hardcoded API URLs with dynamic endpoint URLs by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/206
+* refactor: update modal handling and improve CMS detection by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/210
+* refactor: update delete functions to use URL endpoints by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/213
+* refactor: update URL handling by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/214
+* fix: apply github-advanced-security recommendations by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/220
+
+### Miscellaneous
+* chore(deps): bump requests from 2.31.0 to 2.32.2 in /web by @dependabot in https://github.com/Security-Tools-Alliance/rengine-ng/pull/105
+* chore(deps): bump django from 3.2.4 to 3.2.25 in /web by @dependabot in https://github.com/Security-Tools-Alliance/rengine-ng/pull/104
+* build(ci): add CI for closing issues when PR is merged by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/144
+* build(ci): add write permissions by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/163
+* docs(readme): remove note by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/167
+* docs(readme): redirect install & update section to the wiki pages by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/185
+* build(ci): build docker images for each tag, release, push by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/151
+* build(images): restrict image creation, add correct tags and clean non tagged images by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/193
+* build(ci): improve CodeQL configuration by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/194
+* ci(unit-tests): provide unit tests for UI by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/189
+* refactor: improve robustness of nuclei result parsing by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/209
+* refactor: update wordlists and configuration defaults by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/221
+
+## New Contributors
+* @dependabot made their first contribution in https://github.com/Security-Tools-Alliance/rengine-ng/pull/105
+* @0b3ud made their first contribution in https://github.com/Security-Tools-Alliance/rengine-ng/pull/168
+* @pbehnke made their first contribution in https://github.com/Security-Tools-Alliance/rengine-ng/pull/141
+* @Talanor made their first contribution in https://github.com/Security-Tools-Alliance/rengine-ng/pull/176
+* @michschl made their first contribution in https://github.com/Security-Tools-Alliance/rengine-ng/pull/178
+
+
+**Full Changelog**: https://github.com/Security-Tools-Alliance/rengine-ng/compare/v2.0.7...v2.1.0
+
+## 2.0.7
+
+**Release date: August 14, 2024**
+
+<!-- Release notes generated using configuration in .github/release.yml at v2.0.7 -->
+
+## What's Changed
+### Added
+* dev(debug): complete dev environment to debug/code easily by @yarysp in https://github.com/Security-Tools-Alliance/rengine-ng/pull/68
+* build(ci): automate releases based on tags and labels by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/111
+* build(install/uninstall/update): improve usability, readability and overall user experience of output by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/95
+* feat(version): centralize version management in web/reNgine/version.txt by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/131
+* feat(docker): add support for old docker-compose command by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/132
+### Fixed
+* fix(security): OS Command Injection vulnerability (x2) by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/2
+* feat: update to 2.0.6 from upstream by @yarysp in https://github.com/Security-Tools-Alliance/rengine-ng/pull/79
+* ops(install): fix rengine install/uninstall by @yarysp in https://github.com/Security-Tools-Alliance/rengine-ng/pull/81
+* fix(file_fuzz): subdomain_id key error by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/88
+* refactor(scan): custom headers by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/90
+* fix(security): rework scan working folder location to prevent leaks by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/92
+* fix(scan): fix bad base path retrieval for results dir by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/94
+* fix(scan): rework the alive endpoint and redirection operation by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/96
+* fix(scan): check value returned for all subs saved by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/100
+* fix(scan): rework http_crawl to update subdomain datas by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/102
+* fix(ui): reset osint dork result id before display by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/103
+* fix(scan): centralize and log subdomains creation by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/97
+* fix(tools): update git tools at startup by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/98
+* fix(scan): add some iterable checks to prevent TypeError by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/113
+* fix(screenshot): get only some columns from csv file by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/114
+* fix(ui): escape vulnerability request/response in db and display in ui by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/118
+* fix(fetch_url): fix unwanted subdomain and rework fetch_url task by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/126
+* build(ci): fix missing write permissions by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/135
+### Miscellaneous
+* chore(issue-templates): refactor issue forms by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/61
+* docs(readme): fix links and images by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/65
+* docs: update expired Discord invitation link with non expiring one by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/109
+* docs: refactor documentation by @AnonymousWP in https://github.com/Security-Tools-Alliance/rengine-ng/pull/115
+* build(deps): bump Django deps to fix security issues by @psyray in https://github.com/Security-Tools-Alliance/rengine-ng/pull/133
+
+## New Contributors
+* @AnonymousWP made their first contribution in https://github.com/Security-Tools-Alliance/rengine-ng/pull/2
+
+**Full Changelog**: https://github.com/Security-Tools-Alliance/rengine-ng/compare/v2.0.3...v2.0.7
 
 ## 2.0.6
 
