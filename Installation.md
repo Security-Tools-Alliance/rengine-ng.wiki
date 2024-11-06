@@ -61,7 +61,35 @@ Find [how to use reNgine-ng with managed/remote database](remotedb)
 > 
 > In this case, please do not update/upgrade reNgine-ng. Please do a fresh installation.
 
-### ⚡ Quick Update
+## reNgine-ng Upgrade from 2.0.x to 2.1.0
+
+> [!WARNING]
+> **Release 2.1.0 has evolved to a Docker rootless architecture**
+>
+> Please ensure to set correct permissions for the volumes according to the steps below.
+
+1. make a backup of you .env file
+2. `git checkout release/2.1.0`
+3. `git pull origin release/2.1.0`
+4. copy `.env-dist` to `.env` and modify certificate/postgres credentials (do not copy/paste .env)
+5. `sudo ./install.sh`
+6. After upgrade, which should failed to start celery container, do a `make down`, change volumes permissions
+```sh
+sudo docker run --rm -v rengine_tool_config:/data alpine sh -c "chown -R 1000:1000 /data"
+sudo docker run --rm -v rengine_nuclei_templates:/data alpine sh -c "chown -R 1000:1000 /data"
+sudo docker run --rm -v rengine_scan_results:/data alpine sh -c "chown -R 1000:1000 /data"
+sudo docker run --rm -v rengine_wordlist:/data alpine sh -c "chown -R 1000:1000 /data"
+```
+7. Check permissions inside volume, it should be 1000:1000
+```sh
+sudo docker run --rm -v rengine_tool_config:/data alpine sh -c "ls -lh /data"
+sudo docker run --rm -v rengine_nuclei_templates:/data alpine sh -c "ls -lh /data"
+sudo docker run --rm -v rengine_scan_results:/data alpine sh -c "ls -lh /data"
+sudo docker run --rm -v rengine_wordlist:/data alpine sh -c "ls -lh /data"
+```
+8. `make up`
+
+## ⚡ Quick Update
 
 Updating is as simple as running the following command:
 
