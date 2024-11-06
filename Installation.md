@@ -30,7 +30,8 @@ You have two ways to install Docker:
 
 #### Docker installation on Windows WSL
 
-> [!CAUTION] Not recommended
+> [!CAUTION]
+> Not recommended
 
 Nick Janetakis has a well written blog and a Video guide on [how to install Docker on Windows Subsystem Linux](https://nickjanetakis.com/blog/a-linux-dev-environment-on-windows-with-wsl-2-docker-desktop-and-more). Please follow the video/blog guide on how to install Docker on WSL.
 
