@@ -15,7 +15,7 @@ This guide is divided into several sections based on the frequently asked questi
 
 If you are on Ubuntu/VPS/Linux, install script is provided for quick installation.
 
-Follow [⚡ Quick Installation instructions](quick).
+Follow [⚡ Quick Installation instructions](install-quick).
 
 ## 🖥️ Running reNgine-ng on local machine
 
@@ -30,23 +30,23 @@ Running reNgine-ng on local machine is a very straight forward process. You'll n
 > [!TIP]
 > If you are using Ubuntu or Kali as your base OS and wish to run reNgine-ng on it, you may skip the prerequisites section, installation script is provided with this project that takes care of installing docker and its dependencies. 
 
-[Quick Install reNgine-ng on Ubuntu or Kali](quick)
+[Quick Install reNgine-ng on Ubuntu or Kali](install-quick)
 
-[Installing reNgine-ng on Windows or Mac](detailed)
+[Installing reNgine-ng on Windows or Mac](install-detailed)
 
 
 ## 🌎 Running reNgine-ng on VPS
 
 While the installation step should be very similar across all VPS providers, an example of running reNgine-ng on DigitalOcean is provided.
 
-[How to Install reNgine-ng on DigitalOcean or any VPS](vps)
+[How to Install reNgine-ng on DigitalOcean or any VPS](install-vps)
 
 
 ## 💾 Running reNgine-ng with your own managed database
 
 It is a good idea to run reNgine-ng using managed database, or remote database.
 
-Find [how to use reNgine-ng with managed/remote database](remotedb)
+Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 
 # 🔄 Updating reNgine-ng
 
