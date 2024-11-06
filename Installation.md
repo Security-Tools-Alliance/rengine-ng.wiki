@@ -5,30 +5,69 @@ This section aims to answer some of the most frequently asked questions on insta
 > [!CAUTION]
 > It is recommended that you follow each steps to avoid encountering any errors/issues during the setup.
 
-This guide is divided into several sections based on the frequently asked questions:
+## 📋 Prerequisites
 
-- [Running reNgine-ng on local machine](#running-rengine-ng-on-local-machine)
-- [Running reNgine-ng on VPS](#running-rengine-ng-on-vps)
-- [Running reNgine-ng with your own managed database](#running-rengine-ng-with-your-own-managed-database)
+Running reNgine-ng on local machine is a very straight forward process. 
+
+You'll need `docker`, `docker compose` and `make` to build and run reNgine-ng on local machine.
+
+### Docker
+
+> [!CAUTION] Minimal version of Docker to use reNgine-ng is 20.10.0.
+
+> [!TIP] You can check your current version of Docker by running `docker version`
+
+#### Docker installation on Linux/Windows/MacOS
+
+Docker provides very good documentation on how to install Docker based on your Operating System.
+
+You have two ways to install Docker:
+
+- Installing Docker Desktop is as easy as double clicking the `InstallDocker.msi` installer. You can find the installation guide [here.](https://docs.docker.com/desktop/)
+- Install Docker Engine (recommended for server/production) from [the documentation here.](https://docs.docker.com/engine/install/)
+
+#### Docker installation on Windows WSL
+
+> [!CAUTION] Not recommended
+
+Nick Janetakis has a well written blog and a Video guide on [how to install Docker on Windows Subsystem Linux](https://nickjanetakis.com/blog/a-linux-dev-environment-on-windows-with-wsl-2-docker-desktop-and-more). Please follow the video/blog guide on how to install Docker on WSL.
+
+### Docker Compose
+
+> [!CAUTION] Minimal version of `docker compose` to use reNgine-ng is 2.2.0.
+
+> [!TIP]You can check your current version of `docker compose` by running `docker compose version`
+
+If you're running **Docker Desktop** you can skip installing `docker-compose` as `docker compose` comes along with Docker Desktop. This applies for both Windows and MacOS users.
+
+If you're using Linux distributions or WSL (without Docker Desktop), you will still need to install the latest `docker compose` and the [installation steps](https://docs.docker.com/compose/install/linux/) are similar.
+
+### Make
+
+You can install `make` by:
+- using the package manager of your Linux distribution (apt, dnf, yum, pacman, etc.)
+- following the steps from: https://www.gnu.org/software/make/
 
 ## ⚡ Quick Installation
 
-If you are on Ubuntu/VPS/Linux, install script is provided for quick installation.
+If you are on Ubuntu/RHEL/Linux, install script is provided for quick installation.
 
 Follow [⚡ Quick Installation instructions](install-quick).
+
+## 📋 Standard Installation
+
+This guide is divided into several sections based on the frequently asked questions:
+
+- [Running reNgine-ng on local machine](#%EF%B8%8F-running-rengine-ng-on-local-machine)
+- [Running reNgine-ng on VPS](#-running-rengine-ng-on-vps)
+- [Running reNgine-ng with your own managed database](#-running-rengine-ng-with-your-own-managed-database)
 
 ## 🖥️ Running reNgine-ng on local machine
 
 > [!IMPORTANT]
-> **It's recommended to install reNgine on a Debian-based OS like Ubuntu, Kali or any other Debian-based distribution.**
+> **It's recommended to install reNgine on a Debian-based OS like Ubuntu or any other Debian-based distribution.**
 > reNgine-ng is heavily tested on this distribution.
 > If you don't have a Debian-based OS, you can install a Debian-based OS on a virtual machine like VirtualBox or VMWare to run reNgine-ng on your local machine.
-
-
-Running reNgine-ng on local machine is a very straight forward process. You'll need `docker`, `docker compose` and `make` to build and run reNgine-ng on local machine.
-
-> [!TIP]
-> If you are using Ubuntu or Kali as your base OS and wish to run reNgine-ng on it, you may skip the prerequisites section, installation script is provided with this project that takes care of installing docker and its dependencies. 
 
 [Quick Install reNgine-ng on Ubuntu or Kali](install-quick)
 

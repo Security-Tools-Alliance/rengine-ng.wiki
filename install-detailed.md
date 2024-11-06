@@ -1,55 +1,15 @@
-# Installing reNgine-ng on Linux/Windows/Mac
+# Installing reNgine-ng on Windows/MacOS
 
-This document aims to provide detailed instructions on setting up and running the **reNgine-ng**.
+This document aims to provide detailed instructions on setting up and running the **reNgine-ng** on Windows/MacOS.
 
 > [!TIP]
-> If you wish to run reNgine-ng on any Debian Linux (like Ubuntu), there is an installation script that will ease your Docker installation and performs the required setup for you. Consider using it, see [Quick Installation](#quick-installation). You can skip prerequisites **if you are running Ubuntu**.
+> If you wish to run reNgine-ng on any Debian Linux (like Ubuntu), there is an installation script that will ease your Docker installation and performs the required setup for you. Consider using it, see [Quick Installation](install-quick). You can skip prerequisites **if you are running Ubuntu**.
 
-This document is further divided into 2 parts:
-
-1. [Prerequisites](#prerequisites)
-
-2. [reNgine-ng Installation](#rengine-installation)
-
-## Prerequisites
-
-**reNgine-ng** uses several scripts and tools. Those tools or scripts rely on various tools to be installed like Go, Python, etc, and to avoid any dependency issues, we decided to use Docker. Using Docker will not only ease the dependency issues but will also ease the installation steps. As a penetration tester, you don't want to focus on solving dependency issues and installing required tools, etc. With few installation steps, you should be good to run **reNgine-ng**.
-
-**reNgine-ng** requires `docker`, `docker compose` and `make` to be installed before you begin installing rengine. However, if you do not have those packages installed, `install.sh` will attempt to install them.
-
-### Docker
-
-Docker provides very good documentation on how to install Docker based on your Operating System. You can [follow the documentation here.](https://docs.docker.com/get-docker/)
-
-#### Docker installation on Ubuntu/Linux Distributions
-
-Install Docker using the [official documentation](https://docs.docker.com/engine/install/)
-
-#### Docker installation on Windows
-
-Docker requires [Docker Desktop](https://docs.docker.com/desktop/install/windows-install/) to be installed on your Windows OS. Installing Docker Desktop is as easy as double clicking the `InstallDocker.msi` installer.
-
-#### Docker installation on Mac OS
-
-Docker requires [Docker Desktop](https://docs.docker.com/desktop/install/mac-install/) to be installed on your Mac OS.
-
-#### Docker installation on Windows WSL
-
-Nick Janetakis has a well written blog and a Video guide on [how to install Docker on Windows Subsystem Linux](https://nickjanetakis.com/blog/a-linux-dev-environment-on-windows-with-wsl-2-docker-desktop-and-more). Please follow the video/blog guide on how to install Docker on WSL.
-
-### Docker Compose
-
-If you're running **Docker Desktop** you can skip installing `docker-compose` as `docker compose` comes along with Docker Desktop. This applies for both Windows and MacOS users.
-
-If you're using Linux distributions or WSL (without Docker Desktop), you will still need to install the latest `docker compose` and the [installation steps](https://docs.docker.com/compose/install/linux/#install-using-the-repository) are similar.
-
-All prerequisites are now satisfied.
-
-**Let's begin by cloning reNgine-ng**.
+Make sure that all [prerequisites](installation#-prerequisites) are satisfied.
 
 ## Installation
 
-You can follow the [Quick Install reNgine-ng guide](quick)
+You can follow the [Quick Install reNgine-ng guide](install-quick)
 
 > [!CAUTION]
 > Please note, while running any `make` command, you must be inside the rengine/ directory.
@@ -84,8 +44,6 @@ sudo make superuser_create
 ```
 
 You will now be prompted with some personal details(optional), username and password. **We highly recommend that you set a strong password for reNgine-ng.**
-
-![username](static/username.png)
 
 You may now login to the reNgine-ng web portal using the username and password that you just provided.
 
