@@ -13,9 +13,11 @@ You'll need `docker`, `docker compose` and `make` to build and run reNgine-ng on
 
 ### Docker
 
-> [!CAUTION] Minimal version of Docker to use reNgine-ng is 20.10.0.
+> [!CAUTION]
+> Minimal version of Docker to use reNgine-ng is 20.10.0.
 
-> [!TIP] You can check your current version of Docker by running `docker version`
+> [!TIP]
+> You can check your current version of Docker by running `docker version`
 
 #### Docker installation on Linux/Windows/MacOS
 
@@ -34,9 +36,11 @@ Nick Janetakis has a well written blog and a Video guide on [how to install Dock
 
 ### Docker Compose
 
-> [!CAUTION] Minimal version of `docker compose` to use reNgine-ng is 2.2.0.
+> [!CAUTION]
+> Minimal version of `docker compose` to use reNgine-ng is 2.2.0.
 
-> [!TIP]You can check your current version of `docker compose` by running `docker compose version`
+> [!TIP]
+> You can check your current version of `docker compose` by running `docker compose version`
 
 If you're running **Docker Desktop** you can skip installing `docker-compose` as `docker compose` comes along with Docker Desktop. This applies for both Windows and MacOS users.
 
