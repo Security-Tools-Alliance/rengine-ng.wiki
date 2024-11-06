@@ -6,6 +6,8 @@ Please ensure backwards compatibility before updating reNgine-ng.
 
 | Version                                                      | Backwards Compatible        |
 |--------------------------------------------------------------|-----------------------------|
+| 2.1.0                                                        | ✅ Compatible               |
+| 2.0.7                                                        | ✅ Compatible               |
 | 2.0.6                                                        | ✅ Compatible               |
 | 2.0.5                                                        | ✅ Compatible               |
 | 2.0.4                                                        | ✅ Compatible               |
@@ -22,7 +24,7 @@ Please ensure backwards compatibility before updating reNgine-ng.
 | 1.3.0                                                        | ✅ Compatible               |
 | 1.2.0                                                        | ✅ Compatible               |
 | 1.1                                                          | ❌ Not Compatible           |
-| 1.0.1                                                        | ✅ Compatible upto 1.0      |
+| 1.0.1                                                        | ✅ Compatible up to 1.0     |
 | 1.0                                                          | ❌ Not Compatible           |
 | 0.5.3                                                        | ✅ Compatible               |
 | 0.5.2                                                        | ✅ Compatible               |
