@@ -112,12 +112,12 @@ Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 >
 > Please ensure to set correct permissions for the volumes according to the steps below.
 
-1. make a backup of you .env file
+1. make a backup of your .env file
 2. `git checkout release/2.1.0`
 3. `git pull origin release/2.1.0`
 4. copy `.env-dist` to `.env` and modify certificate/postgres credentials (do not copy/paste .env)
 5. `sudo ./install.sh`
-6. After upgrade, which should failed to start celery container, do a `make down`, change volumes permissions
+6. After upgrade, which should fail to start the Celery container, do a `make down`, change volumes permissions
 ```sh
 sudo docker run --rm -v rengine_tool_config:/data alpine sh -c "chown -R 1000:1000 /data"
 sudo docker run --rm -v rengine_nuclei_templates:/data alpine sh -c "chown -R 1000:1000 /data"
