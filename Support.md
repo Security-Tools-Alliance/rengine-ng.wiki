@@ -1,8 +1,27 @@
 # reNgine-ng Troubleshooting Guide
 
+## Table of Contents
+- [General Troubleshooting Tips](#general-troubleshooting-tips)
+- [Common Issues and Solutions](#common-issues-and-solutions)
+  - [Celery Permission Errors](#celery-permission-errors)
+  - [Tool Configuration Issues](#tool-configuration-issues)
+- [Installation Issues](#installation-issues)
+  - [Certificate Generation Errors](#certificate-generation-errors)
+  - [Celery Container Not Starting](#celery-container-not-starting)
+- [Scanning Issues](#scanning-issues)
+  - [Empty URLs File](#empty-urls-file)
+  - [Rate Limiting Issues](#rate-limiting-issues)
+  - [Nuclei Scanning Problems](#nuclei-scanning-problems)
+- [Ollama Model Download Issues](#ollama-model-download-issues)
+  - [Web Interface Download Failure](#web-interface-download-failure)
+  - [Common Issues & Solutions](#common-issues--solutions)
+
+---
+
 Here's a comprehensive troubleshooting wiki for reNgine-ng based on the support channel discussions:
 
 ## General Troubleshooting Tips
+[↑ Back to top](#table-of-contents)
 
 1. Check logs:
 ```bash
@@ -26,6 +45,7 @@ make dev_up
 ```
 
 ## Common Issues and Solutions
+[↑ Back to top](#table-of-contents)
 
 ### Celery Permission Errors
 
@@ -105,6 +125,7 @@ docker-compose logs celery-beat
 
 
 ## Installation Issues
+[↑ Back to top](#table-of-contents)
 
 ### Certificate Generation Errors
 **Problem**: Certificate generation fails during installation
@@ -133,6 +154,7 @@ sudo docker run --rm -v rengine_wordlist:/data alpine sh -c "chown -R 1000:1000 
 2. Verify user has correct GID (1000)
 
 ## Scanning Issues
+[↑ Back to top](#table-of-contents)
 
 ### Empty URLs File
 **Problem**: urls_unfurled.txt is empty causing Nuclei scans to fail
@@ -214,6 +236,7 @@ make up
 Je vais ajouter une section sur le dépannage des erreurs de téléchargement de modèles Ollama :
 
 ## Ollama Model Download Issues
+[↑ Back to top](#table-of-contents)
 
 ### Web Interface Download Failure
 
@@ -224,59 +247,61 @@ Je vais ajouter une section sur le dépannage des erreurs de téléchargement de
 ### Solution: Direct Docker Container Download
 
 1. Access the Ollama container:
-````bash
+```bash
 docker exec -it rengine-ollama-1 bash
-````
+```
 
 2. Download the model directly using Ollama CLI:
-````bash
+```bash
 ollama pull llama2
 # or for code specific tasks
 ollama pull codellama
-````
+```
 
 3. Verify model installation:
-````bash
+```bash
 ollama list
-````
+```
 
 ### Common Issues & Solutions
 
 1. **Insufficient Storage**
 - Check available space:
-````bash
+```bash
 docker exec -it rengine-ollama-1 df -h
-````
+```
+
 - Clean up unused models:
-````bash
+```bash
 ollama rm <model_name>
-````
+```
 
 2. **Network Timeout**
 - Download with retry:
-````bash
+```bash
 while ! ollama pull llama2; do echo "Retrying..."; sleep 5; done
-````
+```
 
 3. **Memory Constraints**
 - Verify container memory limits:
-````bash
+```bash
 docker stats rengine-ollama-1
-````
+```
+
 - Adjust memory allocation in docker-compose if needed:
-````yaml:docker-compose.yml
+```yaml:docker-compose.yml
 services:
   ollama:
     deploy:
       resources:
         limits:
           memory: 16G
-````
+```
 
 4. **Model Verification**
 After download, test the model:
-````bash
+```bash
 ollama run llama2 "Hello, are you working?"
-````
+```
 
 Remember that model downloads can be large (several GB) and may require significant bandwidth and storage space. Always ensure your system meets the minimum requirements for the specific model you're trying to use.
