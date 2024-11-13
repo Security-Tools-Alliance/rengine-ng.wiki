@@ -27,7 +27,7 @@ make dev_up
 
 ## Common Issues and Solutions
 
-### 1. Celery Permission Errors
+### Celery Permission Errors
 
 **Error:**
 ```bash
@@ -52,7 +52,7 @@ exit
 docker restart rengine-celery-1
 ```
 
-### 2. Volume Permission Issues
+### Volume Permission Issues
 
 **Error:**
 ```bash
@@ -72,7 +72,7 @@ chown -R rengine:rengine /home/rengine/tools
 exit
 ```
 
-### 3. Tool Configuration Issues
+### Tool Configuration Issues
 
 **Error:**
 ```bash
@@ -211,3 +211,72 @@ sudo ./install.sh
 make up
 ```
 
+Je vais ajouter une section sur le dépannage des erreurs de téléchargement de modèles Ollama :
+
+## Ollama Model Download Issues
+
+### Web Interface Download Failure
+
+**Problem**: Unable to download language models through the web interface
+
+**Error**: Download fails or times out when trying to pull models like llama2 or codellama
+
+### Solution: Direct Docker Container Download
+
+1. Access the Ollama container:
+````bash
+docker exec -it rengine-ollama-1 bash
+````
+
+2. Download the model directly using Ollama CLI:
+````bash
+ollama pull llama2
+# or for code specific tasks
+ollama pull codellama
+````
+
+3. Verify model installation:
+````bash
+ollama list
+````
+
+### Common Issues & Solutions
+
+1. **Insufficient Storage**
+- Check available space:
+````bash
+docker exec -it rengine-ollama-1 df -h
+````
+- Clean up unused models:
+````bash
+ollama rm <model_name>
+````
+
+2. **Network Timeout**
+- Download with retry:
+````bash
+while ! ollama pull llama2; do echo "Retrying..."; sleep 5; done
+````
+
+3. **Memory Constraints**
+- Verify container memory limits:
+````bash
+docker stats rengine-ollama-1
+````
+- Adjust memory allocation in docker-compose if needed:
+````yaml:docker-compose.yml
+services:
+  ollama:
+    deploy:
+      resources:
+        limits:
+          memory: 16G
+````
+
+4. **Model Verification**
+After download, test the model:
+````bash
+ollama run llama2 "Hello, are you working?"
+````
+
+Remember that model downloads can be large (several GB) and may require significant bandwidth and storage space. Always ensure your system meets the minimum requirements for the specific model you're trying to use.
