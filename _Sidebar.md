@@ -1,17 +1,20 @@
-### Contents
+### Getting Started
 ----
-#### User's manual
 * [[Home]] - Introduction to reNgine-ng with workflows and features
-* [[Installation]] - Install reNgine-ng in differents ways
-* [[Support]] - Troubleshooting guide
-* [[Dependencies]] - Information about used third-party libraries and tools
-* [[Changelog]] - Complete changelog
+* [[Installation]] - Install reNgine-ng in different ways
 * [[Usage]] - Common usage and best practices
 * [[Backup-Restore]] - Backup and restore reNgine-ng easily
-* [[Security]] - How to report a security issue
 
+### Advanced Usage
 ----
-#### Miscellaneous
+* [[Dependencies]] - Information about used third-party libraries and tools
+* [[Security]] - Security best practices and reporting issues
+* [[Support]] - Troubleshooting guide and common issues
+* [[Changelog]] - Complete changelog
+
+### Community
+----
 * [[Community]] - Get help on social networks
+* [[Contributing]] - How to contribute to the project
 * [[Presentations]] - Materials regarding reNgine presented at conferences
-* [[Screenshots]] - Collection of screenshots demonstrating some of features
+* [[Screenshots]] - Collection of screenshots demonstrating features
