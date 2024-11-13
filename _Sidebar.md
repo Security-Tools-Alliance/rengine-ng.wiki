@@ -3,6 +3,7 @@
 #### User's manual
 * [[Home]] - Introduction to reNgine-ng with workflows and features
 * [[Installation]] - Install reNgine-ng in differents ways
+* [[Support]] - Troubleshooting guide
 * [[Dependencies]] - Information about used third-party libraries and tools
 * [[Changelog]] - Complete changelog
 * [[Usage]] - Common usage and best practices
