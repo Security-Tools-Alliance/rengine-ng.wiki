@@ -1,0 +1,1 @@
+See [CONTRIBUTING.md](https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/CONTRIBUTING.md) for more information.
