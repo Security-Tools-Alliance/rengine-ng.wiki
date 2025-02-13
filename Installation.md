@@ -201,10 +201,10 @@ Uninstall script for reNgine-ng is provided with project.
 
     ![](static/uninstall/uninstalled.png)
 
-    > [!NOTE]
-    > This step ask you if you want to remove docker images.
-    > 
-    > Removing images will free up some space, but if you want to install reNgine-ng again, you will have to download or build the images again.
+> [!NOTE]
+> This step ask you if you want to remove docker images.
+> 
+> Removing images will free up some space, but if you want to install reNgine-ng again, you will have to download or build the images again.
 
 5. If successfull you will see 
 
@@ -214,10 +214,10 @@ Uninstall script for reNgine-ng is provided with project.
 
     ![](static/uninstall/leftovers.png)
 
-    > [!CAUTION]
-    > Be very careful with this step, because it will delete all docker-related leftovers.
-    > 
-    > If it's not a VM dedicated to reNgine-ng, you will lose **ALL YOUR DOCKER DATAS**
+> [!CAUTION]
+> Be very careful with this step, because it will delete all docker-related leftovers.
+> 
+> If it's not a VM dedicated to reNgine-ng, you will lose **ALL YOUR DOCKER DATAS**
 
 7. Uninstallation process will finish, if successful you will see the following screen
 
