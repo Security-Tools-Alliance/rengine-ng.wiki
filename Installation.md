@@ -105,7 +105,7 @@ Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 > 
 > In this case, please do not update/upgrade reNgine-ng. Please do a fresh installation.
 
-## ⚡ Upgrade from 2.0.x to 2.1.0
+## ⚡ Upgrade from 2.0.x to >= 2.1.0
 
 > [!WARNING]
 > **Release 2.1.0 has evolved to a Docker rootless architecture**
@@ -129,16 +129,15 @@ sudo usermod -aG sudo rengine
     1. Make a backup of your `.env` file outside the directory
     2. Stop & remove containers with `make down`
     3. Get latest release with `git checkout master && git pull`
-    <br><br>
-    > [!CAUTION] Do not copy/paste your old .env file, it will not work
-    4. Copy `.env-dist` to `.env` and modify credentials ... according to your old .env file
+    4. Copy `.env-dist` to `.env` and modify credentials and other settings according to your old .env file<br>
+    **DO NOT COPY YOUR OLD .ENV FILE**
     5. `sudo ./install.sh`
     6. reNgine-ng should be started successfully
     
 > [!TIP]
 > After upgrade, if you encounter permission issues, check the wiki section [Support](Support), it will help you fix the issues. If not, come and discuss with us on [Discord](Community).
 
-## ⚡ Upgrade from version >= 2.1.x
+## ⚡ Upgrade from version 2.1.0 to >= 2.1.1
 
 Updating is as simple as running the following command:
 
