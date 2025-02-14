@@ -105,35 +105,40 @@ Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 > 
 > In this case, please do not update/upgrade reNgine-ng. Please do a fresh installation.
 
-## reNgine-ng Upgrade from 2.0.x to 2.1.0
+## ⚡ Upgrade from 2.0.x to 2.1.0
 
 > [!WARNING]
 > **Release 2.1.0 has evolved to a Docker rootless architecture**
 >
 > Please ensure to set correct permissions for the volumes according to the steps below.
 
-1. make a backup of your .env file
-2. `git checkout release/2.1.0`
-3. `git pull origin release/2.1.0`
-4. copy `.env-dist` to `.env` and modify certificate/postgres credentials (do not copy/paste .env)
-5. `sudo ./install.sh`
-6. After upgrade, which should fail to start the Celery container, do a `make down`, change volumes permissions
-```sh
-sudo docker run --rm -v rengine_tool_config:/data alpine sh -c "chown -R 1000:1000 /data"
-sudo docker run --rm -v rengine_nuclei_templates:/data alpine sh -c "chown -R 1000:1000 /data"
-sudo docker run --rm -v rengine_scan_results:/data alpine sh -c "chown -R 1000:1000 /data"
-sudo docker run --rm -v rengine_wordlist:/data alpine sh -c "chown -R 1000:1000 /data"
-```
-7. Check permissions inside volume, it should be 1000:1000
-```sh
-sudo docker run --rm -v rengine_tool_config:/data alpine sh -c "ls -lh /data"
-sudo docker run --rm -v rengine_nuclei_templates:/data alpine sh -c "ls -lh /data"
-sudo docker run --rm -v rengine_scan_results:/data alpine sh -c "ls -lh /data"
-sudo docker run --rm -v rengine_wordlist:/data alpine sh -c "ls -lh /data"
-```
-8. `make up`
+### Prerequisites:
 
-## ⚡ Quick Update
+> [!CAUTION]
+> You must use a normal account with sudo access to install reNgine-ng. If you are using root, you will be facing permission issues and reNgine-ng will not work.
+
+1. Create a new user with sudo access:
+```sh
+sudo adduser rengine
+sudo usermod -aG sudo rengine
+```
+2. Logout and login as the new user
+
+3. From the root of your reNgine-ng directory:
+
+    1. Make a backup of your `.env` file outside the directory
+    2. Stop & remove containers with `make down`
+    3. Get latest release with `git checkout master && git pull`
+    <br><br>
+    > [!CAUTION] Do not copy/paste your old .env file, it will not work
+    4. Copy `.env-dist` to `.env` and modify credentials ... according to your old .env file
+    5. `sudo ./install.sh`
+    6. reNgine-ng should be started successfully
+    
+> [!TIP]
+> After upgrade, if you encounter permission issues, check the wiki section [Support](Support), it will help you fix the issues. If not, come and discuss with us on [Discord](Community).
+
+## ⚡ Upgrade from version >= 2.1.x
 
 Updating is as simple as running the following command:
 

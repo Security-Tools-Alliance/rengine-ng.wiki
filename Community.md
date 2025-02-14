@@ -5,6 +5,11 @@
 ### Guidelines for using Discord:
 
 * We can't answer questions like "reNgine-ng is not working!" or "reNgine-ng fails to scan!" unless you provide logs! Please be considerate and attach the logs when you ask questions.
+  * Logs can be obtained by running `make logs` in your reNgine-ng root directory. 
+
+  * More verbose logs can be obtained by running reNgine-ng in debug mode `make dev_up`
+
+  * Look at the [Support section](Support) for more information on how to get logs.
 
 * Please be respectful with community members.
 
