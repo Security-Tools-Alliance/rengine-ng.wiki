@@ -6,7 +6,7 @@ Please ensure backwards compatibility before updating reNgine-ng.
 
 | Version                                                      | Backwards Compatible        |
 |--------------------------------------------------------------|-----------------------------|
-| 2.1.0                                                        | ✅ Compatible <br> <b>Need:<br>- .env backup before upgrade & restore credentials after<br>- Set correct permissions due to rootless</b> |
+| 2.1.0                                                        | ✅ Compatible <br> <b>Need:<br>- .env backup before upgrade & restore credentials after<br>- Create a non-root user with sudo access</b> |
 | 2.0.7                                                        | ✅ Compatible               |
 | 2.0.6                                                        | ✅ Compatible               |
 | 2.0.5                                                        | ✅ Compatible               |

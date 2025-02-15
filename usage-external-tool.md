@@ -1,3 +1,13 @@
+> [!WARNING]
+> **Due to the current changes in the tools installation process, this feature has been deactivated.**
+> 
+> We are working on a [new feature](https://github.com/Security-Tools-Alliance/rengine-ng/issues/72) to allow you to install tools directly from the reNgine-ng UI.
+> 
+> This feature will be available in the next release.
+> 
+> Thank you for your understanding.
+> 
+
 reNgine-ng supports adding external subdomain discovery tools. Tools can be fetched from either Github or Go.
 
 Click on Settings > Tools Arsenal Section. Arsenal Section is dedicated for external tools that reNgine-ng uses. You can use this section to update the tools or add any external tools.
@@ -26,8 +36,8 @@ Click on `Add New Tool` button.
 
     `go install -v github.com/tool@latest`
 
-    > [!CAUTION]
-    > Please note that, `go get` command is no longer supported by go. Instead you should use go install. [Learn why!](https://go.dev/doc/go-get-install-deprecation)
+> [!CAUTION]
+> Please note that, `go get` command is no longer supported by go. Instead you should use go install. [Learn why!](https://go.dev/doc/go-get-install-deprecation)
 
 - **Update Command:** Update command for the tool.
 

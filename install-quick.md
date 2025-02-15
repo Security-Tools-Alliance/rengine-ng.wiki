@@ -3,8 +3,8 @@
 
 1. Clone reNgine-ng
 
-    > [!CAUTION]
-    > **reNgine-ng must not be cloned under the root user or any folder that need root permissions to be accessed (like /opt), this will create permission issues with the mounted volumes and Celery container will not start**
+> [!CAUTION]
+> **reNgine-ng must not be cloned under the root user or any folder that need root permissions to be accessed (like /opt), this will create permission issues with the mounted volumes and Celery container will not start**
 
     ```
     git clone https://github.com/Security-Tools-Alliance/rengine-ng && cd rengine-ng
@@ -12,10 +12,10 @@
 
 2. Copy the .env-dist file to .env and edit the file using `nano .env` or `vi .env` or `vim .env`.
 
-    > [!IMPORTANT]
-    > please make sure to change the password for postgresql **POSTGRES_PASSWORD** and superuser **DJANGO_SUPERUSER_PASSWORD** (only if you use non interactive installation)!
-    > 
-    > And also set the **PGUSER** value to the same value as **POSTGRES_USER** to avoid issues with the db container, like `FATAL:  role "rengine" does not exist"`
+> [!IMPORTANT]
+> please make sure to change the password for postgresql **POSTGRES_PASSWORD** and superuser **DJANGO_SUPERUSER_PASSWORD** (only if you use non interactive installation)!
+> 
+> And also set the **PGUSER** value to the same value as **POSTGRES_USER** to avoid issues with the db container, like `FATAL:  role "rengine" does not exist"`
 
     **Sample .env file**
 
@@ -124,15 +124,15 @@
 
     ![](static/install/install-type.png)
 
-    > [!TIP]
-    > reNgine-ng install has a non-interactive mode, you can use it by adding `-n` flag to the install.sh script, this will skip the interactive mode and use the .env file to install reNgine-ng.
-    >
-    >You must edit the non-interactive section .env file to set the correct values for the install type, superuser name, email and password.
+> [!TIP]
+> reNgine-ng install has a non-interactive mode, you can use it by adding `-n` flag to the install.sh script, this will skip the interactive mode and use the .env file to install reNgine-ng.
+>
+>You must edit the non-interactive section .env file to set the correct values for the install type, superuser name, email and password.
 
 4. Installation will continue and dependencies will be installed (CURL, Docker, Docker Compose and make)
 
-    > [!NOTE]
-    > Dependencies installation is mandatory to continue
+> [!NOTE]
+> Dependencies installation is mandatory to continue
 
     ![](/static/install/dependencies.png)
 

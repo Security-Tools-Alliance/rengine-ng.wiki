@@ -32,14 +32,19 @@ Currently YAML config is supported for
 ```yaml
 # Global vars for all tools
 #
-# custom_header: 'Cookie: Test'     # FFUF, Nuclei, Dalfox, CRL Fuzz, HTTP Crawl, Fetch URL
-# user_agent: ''                    # Dalfox only
-# enable_http_crawl: true           # All tools
-# timeout: 10                       # Subdomain discovery, Screenshot, Port scan, FFUF, Nuclei                       
-# threads: 30                       # All tools
-# rate_limit: 150                   # Port scan, FFUF, Nuclei
-# intensity: 'normal'               # Screenshot (grab only the root endpoints of each subdomain), Nuclei (reduce number of endpoints to scan), OSINT (not implemented yet)
-# retries: 1                        # Nuclei
+# Custom header - FFUF, Nuclei, Dalfox, CRL Fuzz, HTTPx, Fetch URL (Hakrawler, Katana, Gospider)
+# custom_header: {
+#   'Cookie':'Test',
+#   'User-Agent': 'Mozilla/5.0',
+#   'Custom-Header': 'My custom header'
+# }
+# 'user_agent': ''                    # Dalfox only
+# 'enable_http_crawl': true           # All tools
+# 'timeout': 10                       # Subdomain discovery, Screenshot, Port scan, FFUF, Nuclei                       
+# 'threads': 30                       # All tools
+# 'rate_limit': 150                   # Port scan, FFUF, Nuclei
+# 'intensity': 'normal'               # Screenshot (grab only the root endpoints of each subdomain), Nuclei (reduce number of endpoints to scan), OSINT (not implemented yet)
+# 'retries': 1                        # Nuclei
 
 subdomain_discovery: {
   'uses_tools': ['subfinder', 'ctfr', 'sublist3r', 'tlsx', 'oneforall', 'netlas'],  # amass-passive, amass-active, All
@@ -51,7 +56,10 @@ subdomain_discovery: {
   # 'amass_wordlist': 'deepmagic.com-prefixes-top50000'
 }
 http_crawl: {
-  # 'custom_header': 'Cookie: Test',
+  # 'custom_header': {
+  #   'Cookie':'Test',
+  #   'User-Agent': 'Mozilla/5.0'
+  # },
   # 'threads': 30,
   # 'follow_redirect': false
 }
@@ -97,26 +105,32 @@ osint: {
   'documents_limit': 50
 }
 dir_file_fuzz: {
+  # 'custom_header': {
+  #   'Cookie':'Test',
+  #   'User-Agent': 'Mozilla/5.0',
+  #   'Custom-Header': 'My custom header'
+  # },
   'auto_calibration': true,
   'enable_http_crawl': true,
   'rate_limit': 150,
-  'extensions': ['html', 'php','git','yaml','conf','cnf','config','gz','env','log','db','mysql','bak','asp','aspx','txt','conf','sql','json','yml','pdf'],
+  'extensions': [],
+  # 'extensions': ['html', 'php','git','yaml','conf','cnf','config','gz','env','log','db','mysql','bak','asp','aspx','txt','conf','sql','json','yml','pdf'],
   'follow_redirect': false,
   'max_time': 0,
   'match_http_status': [200, 204],
-  'recursive_level': 2,
+  'recursive_level': 0,
   'stop_on_error': false,
   'timeout': 5,
   'threads': 30,
-  'wordlist_name': 'dicc'
+  'wordlist_name': 'default', # fuzz-Bo0oM
 }
 fetch_url: {
-  'uses_tools': [
-    'gospider',
-    'hakrawler',
-    'waybackurls',
-    'katana'
-  ],
+  # 'custom_header': {
+  #   'Cookie':'Test',
+  #   'User-Agent': 'Mozilla/5.0',
+  #   'Custom-Header': 'My custom header'
+  # },
+  'uses_tools': ['gospider', 'hakrawler', 'waybackurls', 'katana', 'gau'],
   'remove_duplicate_endpoints': true,
   'duplicate_fields': ['content_length', 'page_title'],
   'follow_redirect': false,
@@ -127,6 +141,11 @@ fetch_url: {
   # 'exclude_subdomains': false
 }
 vulnerability_scan: {
+  # 'custom_header': {
+  #   'Cookie':'Test',
+  #   'User-Agent': 'Mozilla/5.0',
+  #   'Custom-Header': 'My custom header'
+  # },
   'run_nuclei': true,
   'run_dalfox': false,
   'run_crlfuzz': false,
@@ -143,7 +162,7 @@ vulnerability_scan: {
     'severities': ['unknown', 'info', 'low', 'medium', 'high', 'critical'],
     # 'tags': [],                 # Nuclei tags (https://github.com/projectdiscovery/nuclei-templates)
     # 'templates': [],            # Nuclei templates (https://github.com/projectdiscovery/nuclei-templates)
-    # 'custom_templates': []      # Nuclei custom templates uploaded in reNgine-ng
+    # 'custom_templates': []      # Nuclei custom templates uploaded in reNgine
   }
 }
 waf_detection: {
@@ -415,27 +434,29 @@ Some of the scan configurations such as threads or custom_header could be used a
 * timeout
 * rate_limit
 * retries
-* custom_header
+* intensity
+* threads (to set the number of concurrent requests)
+* custom_header (eg: to authenticate with a cookie)
+* user_agent (eg: to change the default user agent and bypass some WAF)
 
 Example:
 
 ```yaml
-subdomain_discovery: {}
-http_crawl: {}
-port_scan: {}
-osint: {}
-dir_file_fuzz: {}
-fetch_url: {}
-vulnerability_scan: {}
-waf_detection: {}
-screenshot: {}
-
-# shared scan config
-enable_http_crawl: true
-timeout: 10
-rate_limit: 5
-retries: 2
-custom_header: "Foo: bar"
+# Global vars for all tools
+#
+# Custom header - FFUF, Nuclei, Dalfox, CRL Fuzz, HTTPx, Fetch URL (Hakrawler, Katana, Gospider)
+custom_header: {
+  'Cookie':'Test',
+  'User-Agent': 'Mozilla/5.0',
+  'Custom-Header': 'My custom header'
+}
+'user_agent': ''                    # Dalfox only
+'enable_http_crawl': true           # All tools
+'timeout': 10                       # Subdomain discovery, Screenshot, Port scan, FFUF, Nuclei                       
+'threads': 30                       # All tools
+'rate_limit': 150                   # Port scan, FFUF, Nuclei
+'intensity': 'normal'               # Screenshot (grab only the root endpoints of each subdomain), Nuclei (reduce number of endpoints to scan), OSINT (not implemented yet)
+'retries': 1                        # Nuclei
 ```
 
 These shared scan config will be used across all the tasks.

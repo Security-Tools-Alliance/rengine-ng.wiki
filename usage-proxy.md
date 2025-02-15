@@ -9,16 +9,23 @@ reNgine-ng allows you to add as many proxies as possible, while during the scan,
 
 ## Purchasing Proxies
 
-If you are looking to purchase Proxies, please use [this referral](https://app.privateproxy.me/from/27103) link to purchase. Or you can also use coupon `rengine` here on [PrivateProxy](https://privateproxy.me/), using coupon `rengine`, you'll get additional 25% off.
+If you are looking to purchase Proxies, you can purchase here on [PrivateProxy](https://privateproxy.me/).
+
+You can also use tools to find and check proxy :
+- [ProxyBroker](https://github.com/constverum/ProxyBroker)
+- [PROXY-List](https://github.com/TheSpeedX/PROXY-List)
+- [fetch-some-proxies](https://github.com/stamparm/fetch-some-proxies)
+- [mubeng](https://github.com/mubeng/mubeng)
+- [proxyscrape](https://github.com/TheSpeedX/proxyscrape)
+- [proxybroker2](https://github.com/bluet/proxybroker2)
 
 ## Adding Proxies
+
+> [!CAUTION]
+> Please make sure your proxies are working, otherwise reNgine-ng will not be able to perform scan.
 
 To add proxies, click 'Settings' on top navigation menu, and then click on 'Proxies'
 
 Click on 'Use Proxy' checkbox and the textarea should be visible. Enter as many proxies as possible and click on 'Save Proxies' button. You are now good to go.
 
 ![](static/usage/proxy.png)
-
-
-> [!CAUTION]
-> Please make sure your proxies are working, otherwise reNgine-ng will not be able to perform scan.

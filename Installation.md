@@ -105,7 +105,7 @@ Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 > 
 > In this case, please do not update/upgrade reNgine-ng. Please do a fresh installation.
 
-## ⚡ Upgrade from 2.0.x to >= 2.1.0
+## ⚡ Upgrade from 2.0.x to 2.1.x
 
 > [!WARNING]
 > **Release 2.1.0 has evolved to a Docker rootless architecture**
@@ -137,7 +137,7 @@ sudo usermod -aG sudo rengine
 > [!TIP]
 > After upgrade, if you encounter permission issues, check the wiki section [Support](Support), it will help you fix the issues. If not, come and discuss with us on [Discord](Community).
 
-## ⚡ Upgrade from version 2.1.0 to >= 2.1.1
+## ⚡ Upgrade from 2.1.0 to >= 2.1.1
 
 Updating is as simple as running the following command:
 
