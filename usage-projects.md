@@ -1,3 +1,4 @@
+# Projects
 reNgine-ng 2.1 introduces powerful project management features that enable you to efficiently organize your web application reconnaissance efforts while maintaining strict access control. With this feature, you can create distinct project spaces, each tailored to a specific purpose, such as personal bug bounty hunting, client engagements, or any other specialized recon task.
 
 Each project has its own:

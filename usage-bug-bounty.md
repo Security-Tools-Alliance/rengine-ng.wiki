@@ -32,7 +32,7 @@ You need to add the team_handle to your target when you add, you can also update
 
 ![](static/usage/addindividual.png)
 
-[How to add team_handle to your target?](/usage/targets/#what-is-team-handle)
+[How to add team_handle to your target?](usage-targets#what-is-team-handle)
 
 > [!CAUTION]
 > team_handle must be provided to the targets for reNgine-ng to automatically report vulnerability.

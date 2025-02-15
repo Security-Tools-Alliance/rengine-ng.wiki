@@ -14,7 +14,7 @@ To upload your Wordlists, on the top navigation menu, click on Engine and then W
 > * **Short Name**: The short name is automatically generated, though you have an option to change it. The short name is an identifier to the config file, that will be used to reference in the **Scan Engine YAML Configuration**.
 > * Upload your wordlist in txt file format.
 
-Using the wordlist in **Scan Engine** will be discussed in the [Scan Engine](/usage/scan_engine) section.
+Using the wordlist in **Scan Engine** will be discussed in the [Scan Engine](usage-scan_engine) section.
 
 > [!TIP]
 > "Common Wordlists"

@@ -1,4 +1,4 @@
-# YAML Configuration for Scan Engine
+# Scan Engines
 
 ## How to write your reNgine-ng Scan Engine YAML Configuration?
 
@@ -210,13 +210,13 @@ You can use one or more combination of these tools to improve the results.
 
 * `threads`: *(int)* The number of threads or concurrent processes to use for subdomain discovery.
 * `timeout`: *(int)* The maximum time, in seconds, to wait for subdomain discovery to complete.
-* `use_amass_config`: *(boolean)* If set to true, reNgine-ng will use configuration file for amass. [Find more about configuration files here.](/usage/tool_conf)
-* `use_subfinder_config`: *(boolean)* If set to true, reNgine-ng will use configuration file for subfinder. [Find more about configuration files here.](/usage/tool_conf)
+* `use_amass_config`: *(boolean)* If set to true, reNgine-ng will use configuration file for amass. [Find more about configuration files here.](usage-tool_conf)
+* `use_subfinder_config`: *(boolean)* If set to true, reNgine-ng will use configuration file for subfinder. [Find more about configuration files here.](usage-tool_conf)
 * `amass_wordlist`: *(str)* Optional, Wordlist for `amass-active` which performs brute-force of subdomains using a the wordlists. Available Options for `amass_wordlist` are:
   * `default`
   * `short_name_for_wordlist`
 
-Please follow the guide on [uploading your own wordlist](/usage/wordlist). You need to enter the wordlist short_name here.
+Please follow the guide on [uploading your own wordlist](usage-wordlist). You need to enter the wordlist short_name here.
 
 > [!TIP]
 > "Default Wordlist"
@@ -228,7 +228,7 @@ Please follow the guide on [uploading your own wordlist](/usage/wordlist). You n
 #### Using Custom Subdomain Enum Tool
 
 > [!TIP]
-> reNgine-ng supports custom tools. Instruction on installing custom tool can be [found here](/usage/external-tool). You can use the name of the tool that was entered earlier.
+> reNgine-ng supports custom tools. Instruction on installing custom tool can be [found here](usage-external-tool). You can use the name of the tool that was entered earlier.
 
     If your subdomain gathering tool was names as Turbo, you can use as
 
@@ -254,7 +254,7 @@ Port scan is currently being performed using [naabu](https://github.com/projectd
 * `passive`: *(boolean)* A boolean indicating whether to use passive naabu port scan.
 * `exclude_ports`: *(list)* Ports which you would like to exclude from the scan for example: `[8081, 443]`
 * `exclude_subdomains`: *(boolean)* If set to true, port scanning will not be done on subdomains that are chosen to be ignored while starting scan.
-* `use_naabu_config`: *(boolean)* If set to true, reNgine-ng will use configuration file for naabu. [Find more about configuration files here.](/usage/tool_conf)
+* `use_naabu_config`: *(boolean)* If set to true, reNgine-ng will use configuration file for naabu. [Find more about configuration files here.](usage-tool_conf)
 * `enable_nmap`: *(boolean)* If set to true, nmap will be used for scanning vulnerabilities on discovered ports.
 * `nmap_cmd`: *(str)* Custom Nmap Command
 * `nmap_script`: *(str)* Nmap Script to use: this will be passed in to nmap's `--script` option.
@@ -318,7 +318,7 @@ This configuration will be used in Directory and file fuzzing. Currently support
   * `default`
   * `short_name_for_wordlist`
 
-    Please follow the guide on [uploading your own wordlist](/usage/wordlist). You need to enter the wordlist short_name here.
+    Please follow the guide on [uploading your own wordlist](usage-wordlist). You need to enter the wordlist short_name here.
 
 > [!TIP]
 > "Default Wordlist"
@@ -385,7 +385,7 @@ This configuration will be used in Directory and file fuzzing. Currently support
 * `fetch_gpt_report`: *(boolean)* If set to true, GPT will be used to fetch vulnerability details such as impact and remediation. **OpenAiAPIKey is required.**
 
   * `nuclei`: Nuclei specific configurations
-    * `use_conf`: *(boolean)* If set to true, reNgine-ng will use configuration file for nuclei. [Find more about configuration files here.](/usage/tool_conf)
+    * `use_conf`: *(boolean)* If set to true, reNgine-ng will use configuration file for nuclei. [Find more about configuration files here.](usage-tool_conf)
     * `severities`: *(list)* You can run the templates based on the specific severity of the template, single or multiple severity can be used for scan. Available options are:
       * `all`
       * `critical`
