@@ -94,7 +94,7 @@ Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 ## 🔄 Updating reNgine-ng
 
 > [!TIP]
-> You can always update reNgine-ng to the latest release, using our `update.sh` script, unless otherwise [stated in the changelog](Changelog). Do check the [breaking changes](Installation#breaking-changes).
+> You can always update reNgine-ng to the latest release, using our [`update.sh`](https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/scripts/update.sh) script, unless otherwise [stated in the changelog](Changelog). Do check the [breaking changes](Installation#breaking-changes).
 >
 > [Please ensure backwards compatibility before updating reNgine-ng.](Changelog#backwards-compatibility-check)
 
@@ -105,21 +105,19 @@ Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 
 ### Breaking changes
 
+> [!WARNING]
+
 As outlined above, sometimes reNgine-ng can not be backwards compatible due to significant changes. Read below which versions are affected.
 
 <details>
 
 <summary>Upgrade from 2.0.x to 2.1.x</summary>
 
-> [!WARNING]
-> **Release 2.1.0 has evolved to a Docker rootless architecture**
->
-> Please ensure to set correct permissions for the volumes according to the steps below.
+**Release 2.1.0 has evolved to a Docker rootless architecture. Please ensure to set correct permissions for the volumes according to the steps below.**
 
 ### Prerequisites
 
-> [!CAUTION]
-> You must use a normal account with sudo access to install reNgine-ng. If you are using root, you will be facing permission issues and reNgine-ng will not work.
+You must use a normal account with sudo access to install reNgine-ng. If you are using root, you will be facing permission issues and reNgine-ng will not work.
 
 1. Create a new user with sudo access:
 
@@ -140,8 +138,7 @@ sudo usermod -aG sudo rengine
     5. `sudo ./install.sh`
     6. reNgine-ng should be started successfully
 
-> [!TIP]
-> After upgrade, if you encounter permission issues, check the wiki section [Support](Support), it will help you fix the issues. If not, come and discuss with us on [Discord](Community).
+    After upgrade, if you encounter permission issues, check the wiki section [Support](Support), it will help you fix the issues. If not, come and discuss with us on [Discord](Community).
 
 </details>
 
