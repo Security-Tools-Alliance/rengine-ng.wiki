@@ -105,9 +105,8 @@ Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 
 ### Breaking changes
 
-> [!WARNING]
-
-As outlined above, sometimes reNgine-ng can not be backwards compatible due to significant changes. Read below which versions are affected.
+> [!IMPORTANT]
+As outlined above, sometimes reNgine-ng can not be backwards compatible due to significant changes. Read below which versions are affected and what the breaking changes per version are.
 
 <details>
 
