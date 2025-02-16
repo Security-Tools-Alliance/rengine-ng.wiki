@@ -1,4 +1,4 @@
-# reNgine-ng installation for Hackers
+# reNgine-ng installation for pentesters
 
 This section aims to answer some of the most frequently asked questions on installing reNgine-ng.
 
@@ -91,19 +91,25 @@ It is a good idea to run reNgine-ng using managed database, or remote database.
 
 Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 
-# 🔄 Updating reNgine-ng
+## 🔄 Updating reNgine-ng
 
 > [!TIP]
-> You can always update reNgine-ng to the latest release unless otherwise [stated in the changelog](Changelog).
+> You can always update reNgine-ng to the latest release, using our `update.sh` script, unless otherwise [stated in the changelog](Changelog). Do check the [breaking changes](Installation#breaking-changes).
 >
 > [Please ensure backwards compatibility before updating reNgine-ng.](Changelog#backwards-compatibility-check)
 
 > [!WARNING]
-> Like major release 2.0, reNgine-ng is not backwards compatible. This is due to many changes added in reNgine-ng and to skip worrying about django migrations and other configuration issues, sometimes (some major releases) may not be backwards compatible.
+> Just like the major release 2.0, reNgine-ng is not backwards compatible. This is due to many changes added in reNgine-ng and to skip worrying about django migrations and other configuration issues, sometimes (some major releases) may not be backwards compatible.
 >
-> In this case, please do not update/upgrade reNgine-ng. Please do a fresh installation.
+> In this case, please do not update/upgrade reNgine-ng. Please perform a fresh installation.
 
-## ⚡ Upgrade from 2.0.x to 2.1.x
+### Breaking changes
+
+As outlined above, sometimes reNgine-ng can not be backwards compatible due to significant changes. Read below which versions are affected.
+
+<details>
+
+<summary>Upgrade from 2.0.x to 2.1.x</summary>
 
 > [!WARNING]
 > **Release 2.1.0 has evolved to a Docker rootless architecture**
@@ -122,9 +128,9 @@ sudo adduser rengine
 sudo usermod -aG sudo rengine
 ```
 
-2. Logout and login as the new user
+1. Logout and login as the new user
 
-3. From the root of your reNgine-ng directory:
+1. From the root of your reNgine-ng directory:
 
     1. Make a backup of your `.env` file outside the directory
     2. Stop & remove containers with `make down`
@@ -137,7 +143,11 @@ sudo usermod -aG sudo rengine
 > [!TIP]
 > After upgrade, if you encounter permission issues, check the wiki section [Support](Support), it will help you fix the issues. If not, come and discuss with us on [Discord](Community).
 
-## ⚡ Upgrade from 2.1.0 to >= 2.1.1
+</details>
+
+<details>
+
+<summary>Upgrade from 2.1.0 to >= 2.1.1</summary>
 
 Updating is as simple as running the following command:
 
@@ -168,7 +178,9 @@ Updating is as simple as running the following command:
 
     ![](static/update/updating.png)
 
-# 🗑️ Uninstalling reNgine-ng
+</details>
+
+## 🗑️ Uninstalling reNgine-ng
 
 Uninstall script for reNgine-ng is provided with project.
 
@@ -186,11 +198,11 @@ Uninstall script for reNgine-ng is provided with project.
     sudo ./uninstall.sh
     ```
 
-2. You will be prompted to confirm the uninstallation
+1. You will be prompted to confirm the uninstallation
 
     ![](static/uninstall/uninstall.png)
 
-3. Uninstallation process starts, if successful you will see the following screen
+1. Uninstallation process starts, if successful you will see the following screen
 
     ![](static/uninstall/uninstalling.png)
 
@@ -200,7 +212,7 @@ Uninstall script for reNgine-ng is provided with project.
     - Networks will be removed
     - All data will be lost
 
-4. Uninstallation process will finish, if successful you will be prompted to delete reNgine-ng Docker images
+1. Uninstallation process will finish, if successful you will be prompted to delete reNgine-ng Docker images
 
     ![](static/uninstall/uninstalled.png)
 
@@ -209,20 +221,20 @@ Uninstall script for reNgine-ng is provided with project.
 >
 > Removing images will free up some space, but if you want to install reNgine-ng again, you will have to download or build the images again.
 
-5. If successfull you will see
+1. If successful you will see
 
     ![](static/uninstall/images-remove.png)
 
-6. Then you will be prompted to remove all Docker-related leftovers
+1. Then you will be prompted to remove all Docker-related leftovers
 
     ![](static/uninstall/leftovers.png)
 
 > [!CAUTION]
 > Be very careful with this step, because it will delete all docker-related leftovers.
 >
-> If it's not a VM dedicated to reNgine-ng, you will lose **ALL YOUR DOCKER DATAS**
+> If it's not a VM dedicated to reNgine-ng, you will lose **ALL YOUR DOCKER DATA**
 
-7. Uninstallation process will finish, if successful you will see the following screen
+1. Uninstallation process will finish, if successful you will see the following screen
 
     ![](static/uninstall/uninstall-finished.png)
 
