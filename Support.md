@@ -233,8 +233,6 @@ sudo ./install.sh
 make up
 ```
 
-Je vais ajouter une section sur le dépannage des erreurs de téléchargement de modèles Ollama :
-
 ## Ollama Model Download Issues
 [↑ Back to top](#table-of-contents)
 
