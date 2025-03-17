@@ -8,6 +8,7 @@
 - [Installation Issues](#installation-issues)
   - [Certificate Generation Errors](#certificate-generation-errors)
   - [Celery Container Not Starting](#celery-container-not-starting)
+  - [ARM64](#arm64)
 - [Scanning Issues](#scanning-issues)
   - [Empty URLs File](#empty-urls-file)
   - [Rate Limiting Issues](#rate-limiting-issues)
@@ -152,6 +153,46 @@ sudo docker run --rm -v rengine_wordlist:/data alpine sh -c "chown -R 1000:1000 
 ```
 
 2. Verify user has correct GID (1000)
+
+## ARM64
+[↑ Back to top](#table-of-contents)
+
+### ARM64 Installation in v2.1.0
+
+**Problem**: Installation fails due to architecture mismatch
+
+**Solution**:
+
+### Build images
+- Choose build images while installing but :
+  - Change Infoga URL in the Celery Dockerfile and launch .install.sh again, it should work
+  - It's a known bug fixed in the 2.1.1 release (not released yet)
+  - https://github.com/Security-Tools-Alliance/rengine-ng/pull/276/files
+
+### Prebuilt images
+- If you wanna try prebuilt-image for arm (available from install only in 2.1.1), try this command before launching install.sh with prebuilt images
+```sh
+docker pull ghcr.io/security-tools-alliance/rengine-ng:rengine-celery-latest@sha256:2047ddb231479b6d9f10a1a33f6883366ad9482bfc6c1518422d660fe3fd7351
+docker pull ghcr.io/security-tools-alliance/rengine-ng:rengine-web-latest@sha256:9833a013af01630f4e309dcf782e18dc4cf9e66ee6e70a28caf24ba854b75b2a
+docker pull ghcr.io/security-tools-alliance/rengine-ng:rengine-redis-latest@sha256:1eddcce662faede4f048d7b8ea9afb50d85c586fe582c72907f89aa15fe3183c
+docker pull ghcr.io/security-tools-alliance/rengine-ng:rengine-certs-latest@sha256:4ce5d3490b09c9a4170ad04c56d857a17ada878bb0e9062be23f040af47e63e0
+docker pull ghcr.io/security-tools-alliance/rengine-ng:rengine-ollama-latest@sha256:f95283b92c8d71d8b174f145116b0331c6e8d382c977381386c46d28460c378a
+docker pull ghcr.io/security-tools-alliance/rengine-ng:rengine-postgres-latest@sha256:8fb1cdbbe1aeb59a65f0d9ddcfbf86b8d477b3d17be6c59496b5db91f4c3709b
+docker pull ghcr.io/security-tools-alliance/rengine-ng:rengine-proxy-latest@sha256:528bd6f5a73027febd83ed9818ae41db646522e98772c21ce2a697845a4823f6
+```
+
+- If, while installing, it try to download prebuilt images again, stop install tag your image with the 2.1.0 version
+```
+docker image tag ghcr.io/security-tools-alliance/rengine-ng ghcr.io/security-tools-alliance/rengine-ng:rengine-celery-v2.1.0
+docker image tag ghcr.io/security-tools-alliance/rengine-ng ghcr.io/security-tools-alliance/rengine-ng:rengine-web-v2.1.0
+docker image tag ghcr.io/security-tools-alliance/rengine-ng ghcr.io/security-tools-alliance/rengine-ng:rengine-redis-v2.1.0
+docker image tag ghcr.io/security-tools-alliance/rengine-ng ghcr.io/security-tools-alliance/rengine-ng:rengine-certs-v2.1.0
+docker image tag ghcr.io/security-tools-alliance/rengine-ng ghcr.io/security-tools-alliance/rengine-ng:rengine-ollama-v2.1.0
+docker image tag ghcr.io/security-tools-alliance/rengine-ng ghcr.io/security-tools-alliance/rengine-ng:rengine-postgres-v2.1.0
+docker image tag ghcr.io/security-tools-alliance/rengine-ng ghcr.io/security-tools-alliance/rengine-ng:rengine-proxy-v2.1.0
+```
+
+- Launch install again and choose prebuilt, it should not download images and start container.
 
 ## Scanning Issues
 [↑ Back to top](#table-of-contents)
