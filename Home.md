@@ -4,7 +4,7 @@
 
 ## 🥷 About reNgine-ng
 
-reNgine-ng is not an ordinary reconnaissance suite; it's a game-changer! We've turbocharged the traditional workflow with groundbreaking features that is sure to ease your reconnaissance game. reNgine-ng redefines the art of reconnaissance with highly configurable scan engines, recon data correlation, continuous monitoring, GPT powered Vulnerability Report, Project Management and role based access control etc.
+reNgine-ng is not an ordinary reconnaissance suite; it's a game-changer! We've turbocharged the traditional workflow with groundbreaking features that is sure to ease your reconnaissance game. reNgine-ng redefines the art of reconnaissance with highly configurable scan engines, recon data correlation, continuous monitoring, LLM-powered Vulnerability Analysis (with GPU acceleration), advanced multi-phase workflow orchestration, Project Management and role based access control etc.
 
 🦾&nbsp;&nbsp; reNgine-ng has advanced reconnaissance capabilities, harnessing a range of open-source tools to deliver a comprehensive web application reconnaissance experience. With it's intuitive User Interface, it excels in subdomain discovery, pinpointing IP addresses and open ports, collecting endpoints, conducting directory and file fuzzing, capturing screenshots, and performing vulnerability scans. To summarize, it does end-to-end reconnaissance. With WHOIS identification and WAF detection, it offers deep insights into target domains. Additionally, reNgine-ng also identifies misconfigured S3 buckets and find interesting subdomains and URLS, based on specific keywords to helps you identify your next target, making it an go to tool for efficient reconnaissance.
 
@@ -14,7 +14,7 @@ reNgine-ng is not an ordinary reconnaissance suite; it's a game-changer! We've t
 
 💎&nbsp;&nbsp;Subscans: Subscan is a game-changing feature in reNgine-ng, setting it apart as the only open-source tool of its kind to offer this capability. With Subscan, waiting for the entire pipeline to complete is a thing of the past. Now, users can swiftly respond to newfound discoveries during reconnaissance. Whether you've stumbled upon an intriguing subdomain and wish to conduct a focused port scan or want to delve deeper with a vulnerability assessment, reNgine-ng has you covered.
 
-📃&nbsp;&nbsp; PDF Reports: In addition to its robust reconnaissance capabilities, reNgine-ng goes the extra mile by simplifying the report generation process, recognizing the crucial role that PDF reports play in the realm of end-to-end reconnaissance. Users can effortlessly generate and customize PDF reports to suit their exact needs. Whether it's a Full Scan Report, Vulnerability Report, or a concise reconnaissance report, reNgine-ng provides the flexibility to choose the report type that best communicates your findings. Moreover, the level of customization is unparalleled, allowing users to select report colors, fine-tune executive summaries, and even add personalized touches like company names and footers. With GPT integration, your reports aren't just a report, with remediation steps, and impacts, you get 360-degree view of the vulnerabilities you've uncovered.
+📃&nbsp;&nbsp; PDF Reports: In addition to its robust reconnaissance capabilities, reNgine-ng goes the extra mile by simplifying the report generation process, recognizing the crucial role that PDF reports play in the realm of end-to-end reconnaissance. Users can effortlessly generate and customize PDF reports to suit their exact needs. Whether it's a Full Scan Report, Vulnerability Report, or a concise reconnaissance report, reNgine-ng provides the flexibility to choose the report type that best communicates your findings. Moreover, the level of customization is unparalleled, allowing users to select report colors, fine-tune executive summaries, and even add personalized touches like company names and footers. With LLM integration (supporting both local Ollama models and OpenAI), your reports aren't just a report, with remediation steps, and impacts, you get 360-degree view of the vulnerabilities you've uncovered.
 
 🔖&nbsp; &nbsp; Say Hello to Projects! reNgine-ng 2.0 introduces a powerful addition that enables you to efficiently organize your web application reconnaissance efforts. With this feature, you can create distinct project spaces, each tailored to a specific purpose, such as personal bug bounty hunting, client engagements, or any other specialized recon task. Each projects will have separate dashboard and all the scan results will be separated from each projects, while scan engines and configuration will be shared across all the projects.
 
@@ -25,11 +25,73 @@ reNgine-ng is not an ordinary reconnaissance suite; it's a game-changer! We've t
 * 🔍 Penetration Tester: Penetration Tester will be allowed to modify and initiate scans and subscans, add or update targets, etc. A penetration tester will not be allowed to modify system configurations.
 * 📊 Auditor: Auditor can only view and download the report. An auditor can not change any system or scan related configurations nor can initiate any scans or subscans.
 
-🚀&nbsp;&nbsp; GPT Vulnerability Report Generation: Get ready for the future of penetration testing reports with reNgine-ng's groundbreaking feature: "GPT-Powered Report Generation"! With the power of OpenAI's GPT, reNgine-ng now provides you with detailed vulnerability descriptions, remediation strategies, and impact assessments that read like they were written by a human security expert! **But that's not all!** Our GPT-driven reports go the extra mile by scouring the web for related news articles, blogs, and references, so you have a 360-degree view of the vulnerabilities you've uncovered. With reNgine-ng 2.0 revolutionize your penetration testing game and impress your clients with reports that are not just informative but engaging and comprehensive with detailed analysis on impact assessment and remediation strategies.
+🚀&nbsp;&nbsp; LLM-Powered Vulnerability Analysis: Get ready for the future of penetration testing reports with reNgine-ng's groundbreaking feature: "LLM-Powered Report Generation"! With the power of Large Language Models (both local Ollama models and OpenAI's GPT), reNgine-ng now provides you with detailed vulnerability descriptions, remediation strategies, and impact assessments that read like they were written by a human security expert! **But that's not all!** Our LLM-driven reports go the extra mile by providing comprehensive analysis with detailed impact assessment and remediation strategies. With reNgine-ng 2.2.0, choose between privacy-focused local models or cloud-based OpenAI for maximum flexibility.
 
-🥷&nbsp;&nbsp; GPT-Powered Attack Surface Generation: With reNgine-ng 2.0, reNgine-ng seamlessly integrates with GPT to identify the attacks that you can likely perform on a subdomain. By making use of reconnaissance data such as page title, open ports, subdomain name etc, reNgine-ng can advice you the attacks you could perform on a target. reNgine-ng will also provide you the rationale on why the specific attack is likely to be successful.
+🥷&nbsp;&nbsp; LLM-Powered Attack Surface Generation: With reNgine-ng 2.2.0, reNgine-ng seamlessly integrates with LLM to identify the attacks that you can likely perform on a subdomain. By making use of reconnaissance data such as page title, open ports, subdomain name etc, reNgine-ng can advice you the attacks you could perform on a target. reNgine-ng will also provide you the rationale on why the specific attack is likely to be successful. Now with GPU acceleration support for lightning-fast analysis!
+
+🖥️&nbsp;&nbsp; GPU Acceleration Support: New in reNgine-ng 2.2.0! Supercharge your LLM analysis with optional GPU acceleration. Support for both NVIDIA and AMD GPUs means faster vulnerability analysis, reduced processing time, and the ability to use larger, more sophisticated local models for enhanced accuracy while maintaining complete data privacy.
 
 🧭&nbsp;&nbsp;Continuous monitoring: Continuous monitoring is at the core of reNgine-ng's mission, and it's robust continuous monitoring feature ensures that their targets are under constant scrutiny. With the flexibility to schedule scans at regular intervals, penetration testers can effortlessly stay informed about their targets. What sets reNgine-ng apart is its seamless integration with popular notification channels such as Discord, Slack, and Telegram, delivering real-time alerts for newly discovered subdomains, vulnerabilities, or any changes in reconnaissance data.
+
+## 🔄 reNgine-ng Scan Workflow
+
+reNgine-ng employs a sophisticated multi-phase workflow that ensures comprehensive and efficient reconnaissance. The workflow is designed to maximize data correlation and minimize redundant operations through intelligent task orchestration.
+
+```mermaid
+graph TD
+    A["🎯 Scan Initiation"] --> B["📋 Task Configuration"]
+    B --> C["🏗️ Workflow Builder"]
+    
+    C --> D["📍 Phase 1: Initial Discovery"]
+    D --> E["🌐 Subdomain Discovery"]
+    D --> F["🔍 OSINT Gathering"]
+    
+    E --> G["🔄 Pre-Crawl"]
+    F --> G
+    G --> H["📊 HTTP Service Detection<br/>Port Analysis"]
+    
+    H --> I["📍 Phase 2: Reconnaissance"]
+    I --> J{"🔓 Port Scan<br/>Enabled?"}
+    I --> K{"🔗 Fetch URLs<br/>Enabled?"}
+    
+    J -->|Yes| L["🔓 Port Scanning<br/>Service Enumeration"]
+    K -->|Yes| M["🔗 URL Discovery<br/>Endpoint Gathering"]
+    
+    L --> N["🔄 Intermediate Crawl"]
+    M --> N
+    N --> O["📊 Service Correlation"]
+    
+    O --> P["📍 Phase 3: Final Tasks"]
+    P --> Q["📁 Directory Fuzzing"]
+    P --> R["🛡️ Vulnerability Scanning"]
+    P --> S["📸 Screenshot Capture"]
+    P --> T["🔍 WAF Detection"]
+    
+    Q --> U["🔄 Post-Crawl Verification"]
+    R --> U
+    S --> U
+    T --> U
+    
+    U --> V["📈 Report Generation"]
+    V --> W["🤖 LLM Analysis<br/>(if enabled)"]
+    W --> X["✅ Scan Complete"]
+    
+    style A fill:#e1f5fe
+    style D fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
+    style I fill:#fff3e0,stroke:#ff9800,stroke-width:2px
+    style P fill:#e8f5e8,stroke:#4caf50,stroke-width:2px
+    style V fill:#fce4ec,stroke:#e91e63,stroke-width:2px
+    style X fill:#e0f2f1
+```
+
+**Key Workflow Features:**
+
+- **🔄 Parallel Processing**: Initial discovery tasks run simultaneously for speed
+- **📊 Data Correlation**: Each phase builds upon previous discoveries
+- **🎯 Smart Crawling**: Multiple crawl phases ensure comprehensive coverage
+- **⚡ Conditional Execution**: Tasks execute based on engine configuration
+- **🔗 Chain Orchestration**: Celery workflow ensures proper task sequencing
+- **🛡️ Error Handling**: Robust error handling with automatic fallbacks
 
 ## ⭐ Features
 
@@ -61,8 +123,8 @@ reNgine-ng is not an ordinary reconnaissance suite; it's a game-changer! We've t
 * Support for Parallel Scans
 * Support for Subscans
 * Recon Data visualization
-* GPT Vulnerability Description, Impact and Remediation generation
-* GPT Attack Surface Generator
+* LLM Vulnerability Description, Impact and Remediation generation (OpenAI + Local Ollama models)
+* LLM Attack Surface Generator with GPU acceleration support
 * Multiple Roles and Permissions to cater a team's need
 * Customizable Alerts/Notifications on Slack, Discord, and Telegram
 * Automatically report Vulnerabilities to HackerOne
@@ -84,6 +146,17 @@ reNgine-ng is not an ordinary reconnaissance suite; it's a game-changer! We've t
 * Toolbox: Comes bundled with most commonly used tools during penetration testing such as whois lookup, CMS detector, CVE lookup, etc.
 * Identification of related domains and related TLDs for targets
 * Find actionable insights such as Most Common Vulnerability, Most Common CVE ID, Most Vulnerable Target/Subdomain, etc.
+
+### 🆕 New in v2.2.0
+
+* **🖥️ GPU Acceleration**: NVIDIA and AMD GPU support for LLM operations
+* **🤖 Enhanced LLM Integration**: Support for local Ollama models alongside OpenAI
+* **🔄 Advanced Workflow Engine**: Multi-phase scan orchestration with intelligent task sequencing
+* **🌐 Enhanced HTTP Crawling**: Advanced port detection with common, uncommon, and comprehensive port scanning options
+* **⚡ Improved Performance**: Optimized Celery task management and queue distribution
+* **🔧 Enhanced Tool Integration**: Updated security tools (Nuclei v3.4.7, HTTPx v1.7.1, Subfinder v2.8.0, etc.)
+* **📊 Real-time Progress Tracking**: WebSocket-based model download progress and scan monitoring
+* **🎯 Flexible Scan Strategies**: Pre-configured engines for different reconnaissance scenarios
 
 ## 🚀 Getting Started
 

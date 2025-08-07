@@ -3,10 +3,12 @@
 * [[Home]] - Introduction to reNgine-ng with workflows and features
 * [[Installation]] - Install reNgine-ng in different ways
 * [[Usage]] - Common usage and best practices
+* [[Tutorial Reconnaissance|tutorial-reconnaissance]] - Step-by-step reconnaissance guide
 * [[Backup-Restore]] - Backup and restore reNgine-ng easily
 
 ### Advanced Usage
 ----
+* [[LLM & GPU Support|usage-llm-gpu]] - AI-powered analysis and GPU acceleration
 * [[Dependencies]] - Information about used third-party libraries and tools
 * [[Security]] - Security best practices and reporting issues
 * [[Support]] - Troubleshooting guide and common issues

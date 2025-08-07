@@ -55,6 +55,19 @@
     MAX_CONCURRENCY=30
 
     #
+    # GPU Configuration for Ollama LLM
+    # Set GPU=1 to enable GPU support (default: 0 for CPU only)
+    # GPU_TYPE will be automatically set during installation (nvidia or rocm)
+    # DOCKER_RUNTIME will match GPU_TYPE when GPU support is enabled
+    #
+    GPU=0
+    GPU_TYPE=none
+    DOCKER_RUNTIME=none
+
+    # Ollama Configuration
+    #OLLAMA_INSTANCE=http://ollama:11434
+
+    #
     # This section is for non-interactive install only
     #
     # Rengine install type (prebuilt or source)
@@ -83,6 +96,16 @@
 
     * **MIN_CONCURRENCY**: Minimum number of Concurrency for Celery.
     * **MAX_CONCURRENCY**: Maximum number of Concurrency for Celery. This determines how many maximum number of scans to run in parallel.
+
+    ### GPU Configuration (New in v2.2.0)
+
+    * **GPU**: Set to 1 to enable GPU acceleration for LLM models (default: 0 for CPU only)
+    * **GPU_TYPE**: Automatically detected during installation (nvidia/amd/none)
+    * **DOCKER_RUNTIME**: Automatically set to match GPU type for Docker runtime
+    * **OLLAMA_INSTANCE**: Ollama service endpoint (default: http://ollama:11434)
+
+    > [!TIP]  
+    > GPU acceleration significantly improves LLM performance for vulnerability analysis. Enable it if you have compatible NVIDIA or AMD GPUs. See the [LLM & GPU Support guide](usage-llm-gpu) for more details.
 
     ### Non-interactive section
 
@@ -153,4 +176,31 @@
 
 > [!NOTE]
 > Those IPs are shown at the end of the process.
+
+## 🚀 Post-Installation: GPU Support & LLM Setup
+
+After installation, you can enable GPU acceleration and configure LLM models:
+
+### Enable GPU Support (if you have compatible hardware)
+
+```bash
+# Stop reNgine-ng
+make down
+
+# Enable GPU in .env file
+echo "GPU=1" >> .env
+
+# Restart with GPU support  
+make up GPU=1
+```
+
+### Configure LLM Models
+
+1. Navigate to **Settings** → **LLM Toolkit** in the web interface
+2. Choose your preferred approach:
+   - **Local Models**: Download Ollama models for privacy and offline use
+   - **OpenAI**: Configure API key in Settings → API Vault for cloud-based analysis
+
+> [!TIP]  
+> For detailed LLM configuration and GPU optimization, see the [LLM & GPU Support guide](usage-llm-gpu).
 

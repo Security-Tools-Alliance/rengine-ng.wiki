@@ -11,6 +11,9 @@ Running reNgine-ng on local machine is a very straight forward process.
 
 You'll need `docker`, `docker compose` and `make` to build and run reNgine-ng on local machine.
 
+> [!TIP]  
+> **New in v2.2.0**: GPU acceleration support for LLM analysis! Check the [LLM & GPU Support guide](usage-llm-gpu) for enhanced AI-powered vulnerability analysis.
+
 ### Docker
 
 > [!CAUTION]
