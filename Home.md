@@ -76,12 +76,12 @@ graph TD
     V --> W["🤖 LLM Analysis<br/>(if enabled)"]
     W --> X["✅ Scan Complete"]
     
-    style A fill:#e1f5fe
-    style D fill:#f3e5f5,stroke:#9c27b0,stroke-width:2px
-    style I fill:#fff3e0,stroke:#ff9800,stroke-width:2px
-    style P fill:#e8f5e8,stroke:#4caf50,stroke-width:2px
-    style V fill:#fce4ec,stroke:#e91e63,stroke-width:2px
-    style X fill:#e0f2f1
+    style A fill:#e1f5fe,color:#000000
+    style D fill:#f3e5f5,color:#000000,stroke:#9c27b0,stroke-width:2px
+    style I fill:#fff3e0,color:#000000,stroke:#ff9800,stroke-width:2px
+    style P fill:#e8f5e8,color:#000000,stroke:#4caf50,stroke-width:2px
+    style V fill:#fce4ec,color:#000000,stroke:#e91e63,stroke-width:2px
+    style X fill:#e0f2f1,color:#000000
 ```
 
 **Key Workflow Features:**
