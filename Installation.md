@@ -99,7 +99,7 @@ Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 > [!TIP]
 > You can always update reNgine-ng to the latest release, using our [`update.sh`](https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/scripts/update.sh) script, unless otherwise [stated in the changelog](Changelog). Do check the [breaking changes](Installation#breaking-changes).
 >
-> [Please ensure backwards compatibility before updating reNgine-ng.](Changelog#backwards-compatibility-check)
+> [Please ensure backwards compatibility before updating reNgine-ng.](install-backward-compatibility)
 
 > [!WARNING]
 > Just like the major release 2.0, reNgine-ng is not backwards compatible. This is due to many changes added in reNgine-ng and to skip worrying about django migrations and other configuration issues, sometimes (some major releases) may not be backwards compatible.
