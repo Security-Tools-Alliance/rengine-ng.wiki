@@ -41,4 +41,4 @@ Recommended 160GB, 8GB RAM and 4 CPU.
 ssh root@vps_ip
 ```
 
-Once you are logged into your VPS, follow [Quick Installation instructions](quick)
+Once you are logged into your VPS, follow [Quick Installation instructions](install-quick)
