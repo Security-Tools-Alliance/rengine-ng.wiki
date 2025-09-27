@@ -31,15 +31,75 @@ This allows you to add single Individual targets.
 
 ## Resolve Domains from IP or CIDRs
 
-If you have a IP address and wish to import domain from, you can do so via Add IP Address section.
+This feature allows you to discover domains and hostnames from IP addresses or CIDR ranges, then verify which hosts are actually alive through ping checks.
 
-Enter the IP and click on Resolve IP Address button.
+### Step 1: DNS Discovery
 
-![](static/usage/ip_1.png)
+Enter an IP address or CIDR range (e.g., `192.168.1.1` or `192.168.1.0/24`) in the IP Address field. The **DNS Discovery** button will automatically enable when you enter a valid IP format.
 
-reNgine-ng will attempt to resolve the IP Address. Click on the checkboxes for all the domains you wish to import.
+![](static/usage/add_IP_add.png)
 
-![](static/usage/ip_2.png)
+Click **DNS Discovery** to start the reverse DNS resolution process. This will:
+- Resolve IP addresses to hostnames using reverse DNS (PTR records)
+- Extract root domains from discovered hostnames
+- Display real-time progress in the scan logs
+- Show discovered domains, hostnames, and IP addresses
+
+![](static/usage/add_IP_progress_DNS_check.png)
+
+### Step 2: Check Alive Hosts
+
+After DNS discovery completes, the **Check Alive Hosts** button will appear. Click it to perform ping checks on all discovered hosts to determine which ones are actually alive.
+
+![](static/usage/add_IP_progress_ping_check.png)
+
+The ping check will:
+- Test connectivity to each discovered host
+- Update host status (alive/dead) in real-time
+- Provide granular progress updates
+- Show final results with alive host count
+
+### Step 3: Select and Import
+
+Once both DNS discovery and ping checks are complete, you can select which hosts to import as targets:
+
+- **Select All Domains**: Import all discovered root domains
+- **Select All Hostnames**: Import all discovered hostnames
+- **Select All IPs**: Import all IP addresses
+- **Select All Alive**: Import only hosts that responded to ping
+
+![](static/usage/add_IP_finished.png)
+
+### Step 4: Grouped Target Creation
+
+After selecting the desired hosts, click **Add Multiple Targets** to create a grouped target structure:
+
+- **Main Target**: The target name you entered in the main target field becomes the primary target
+- **Subdomains**: All selected hosts (domains, hostnames, IPs) are automatically added as subdomains under the main target
+- **Deduplication**: Duplicate hostnames are automatically removed to prevent redundancy
+- **Host Status**: The alive/dead status from ping checks is preserved for each subdomain
+
+This approach allows you to:
+- Organize all discovered hosts under a single target for easier management
+- Maintain the relationship between the IP range and discovered hosts
+- Keep track of host connectivity status for each subdomain
+- Run scans on the main target that will include all discovered subdomains
+
+### Features
+
+- **Real-time Progress**: WebSocket-based progress updates with detailed scan logs
+- **Parallel Processing**: Fast DNS resolution and ping checks using Celery workers
+- **Smart Chunking**: Optimized processing for large IP ranges
+- **Host Status**: Visual indicators (🟢 alive, 🔴 dead) for each discovered host
+- **Domain Extraction**: Automatic extraction of root domains from hostnames
+- **Tooltip Guidance**: Helpful tooltips when the DNS Discovery button is disabled
+
+### Supported Formats
+
+- **Single IP**: `192.168.1.1`
+- **CIDR Ranges**: `192.168.1.0/24`, `10.0.0.0/8`
+- **Custom DNS Servers**: Optional custom DNS servers for resolution
+- **System DNS Fallback**: Automatic fallback to system DNS if custom DNS fails
 
 ## Adding Multiple Targets
 
