@@ -68,6 +68,7 @@ This section is divided into several parts based on modules/features/FAQ in reNg
         - [How to edit tool specific settings/configuration](usage-tool_conf#editing-tool-configurations)
     - [Notification Settings (usage-Customizing Notifications)](usage-notification)
     - [reNgine-ng Settings (usage-Cleaning the Scan Data and Screenshots)](usage-settings)
+- [Configuring Oauth](usage-oauth)
 - [Updating reNgine-ng](Installation#-updating-rengine-ng)
     - [Upgrade from 2.0.x to 2.1.x](Installation#-upgrade-from-20x-to-21x)
     - [Upgrade from 2.1.0 to >= 2.1.1](Installation#-upgrade-from-210-to--211)
