@@ -1,6 +1,6 @@
 # 🤖 LLM & GPU Support
 
-## Overview
+## 📋 Overview
 
 reNgine-ng v2.2.0 reworks the feature introduced with 2.0.0: powerful AI-driven analysis capabilities through Large Language Models (LLM) and optional GPU acceleration for enhanced performance.
 
@@ -325,7 +325,7 @@ CUDA_VISIBLE_DEVICES=0,1 make up GPU=1
 Example pipeline integration:
 
 ```yaml
-- name: Run reNgine with LLM
+- name: Run reNgine-ng with LLM
   run: |
     make up GPU=1
     # Wait for services
@@ -333,7 +333,7 @@ Example pipeline integration:
     # Run scan with LLM analysis
     curl -X POST "http://localhost/api/scan/" \
       -H "Content-Type: application/json" \
-      -d '{"target": "example.com", "engine": "Initial Scan - reNgine recommended"}'
+      -d '{"target": "example.com", "engine": "Initial Scan - reNgine-ng recommended"}'
 ```
 
 Remember: LLM integration enhances your reconnaissance capabilities but should complement, not replace, manual security analysis and verification.

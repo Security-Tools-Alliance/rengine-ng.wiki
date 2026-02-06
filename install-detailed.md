@@ -1,4 +1,4 @@
-# Installing reNgine-ng on Windows/MacOS
+# 🖥️ Installing reNgine-ng on Windows/MacOS
 
 This document aims to provide detailed instructions on setting up and running the **reNgine-ng** on Windows/MacOS.
 
@@ -7,12 +7,12 @@ This document aims to provide detailed instructions on setting up and running th
 
 Make sure that all [prerequisites](installation#-prerequisites) are satisfied.
 
-## Installation
+## 📋 Installation
 
 You can follow the [Quick Install reNgine-ng guide](install-quick)
 
 > [!CAUTION]
-> Please note, while running any `make` command, you must be inside the rengine/ directory.
+> Please note, while running any `make` command, you must be inside the reNgine-ng project directory.
 
 ### Build reNgine-ng
 
@@ -30,7 +30,7 @@ The build process is a lengthy process and expected to take some time.
 ### Run reNgine-ng
 
 Once the install script is finished with no errors, we're good to run reNgine-ng.
-At the end of the installation process, reNgine is up
+At the end of the installation process, reNgine-ng is up
 
 **reNgine-ng can now be accessed from <https://127.0.0.1>, https://your_local_address or if you're on the VPS https://your_vps_ip_address**
 It should be displayed at the end of the install process.

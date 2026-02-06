@@ -8,6 +8,7 @@
 
 ### Advanced Usage
 ----
+* [[Secator (Scan Engine)|usage-secator]] - Secator workflows, tasks, scans and profiles
 * [[LLM & GPU Support|usage-llm-gpu]] - AI-powered analysis and GPU acceleration
 * [[Dependencies]] - Information about used third-party libraries and tools
 * [[Security]] - Security best practices and reporting issues
@@ -18,5 +19,5 @@
 ----
 * [[Community]] - Get help on social networks
 * [[Contributing]] - How to contribute to the project
-* [[Presentations]] - Materials regarding reNgine presented at conferences
+* [[Presentations]] - Materials regarding reNgine-ng presented at conferences
 * [[Screenshots]] - Collection of screenshots demonstrating features

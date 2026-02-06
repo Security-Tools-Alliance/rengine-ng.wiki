@@ -1,8 +1,8 @@
-## Wordlist
+## 📋 Wordlist
 
 Tools like [dirsearch](https://github.com/maurosoria/dirsearch) or amass uses wordlist to bruteforce the directories or subdomains. reNgine-ng provides the opton to upload your own wordlists.
 
-### Adding new Wordlist
+### ➕ Adding new Wordlist
 
 To upload your Wordlists, on the top navigation menu, click on Engine and then Wordlists. Now click on "Add New Wordlist".
 
@@ -11,10 +11,10 @@ To upload your Wordlists, on the top navigation menu, click on Engine and then W
 > [!NOTE]
 >  "Fields"
 > * **Wordlist Name**: The Wordlist name for you to identify.
-> * **Short Name**: The short name is automatically generated, though you have an option to change it. The short name is an identifier to the config file, that will be used to reference in the **Scan Engine YAML Configuration**.
+> * **Short Name**: The short name is automatically generated, though you can change it. The short name is used to reference the wordlist in **Secator workflows and tasks** or in legacy engine configuration.
 > * Upload your wordlist in txt file format.
 
-Using the wordlist in **Scan Engine** will be discussed in the [Scan Engine](usage-scan_engine) section.
+Wordlists are used in **Secator workflows and tasks** (and in the Scan Engine section). See [Usage Secator](usage-secator) for details.
 
 > [!TIP]
 > "Common Wordlists"
@@ -25,4 +25,4 @@ Using the wordlist in **Scan Engine** will be discussed in the [Scan Engine](usa
 
 > [!TIP]
 > "Default Wordlist"
-> reNgine-ng also has default wordlist called deepmagic top 5000 prefix, which can be referenced in scan engines using `wordlist: default`
+> reNgine-ng also has a default wordlist (deepmagic top 5000 prefix), which can be referenced in Secator workflows/tasks or legacy engines using `wordlist: default`

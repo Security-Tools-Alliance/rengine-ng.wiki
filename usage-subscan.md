@@ -1,4 +1,16 @@
-# Subscan
+# 🗄️ Deprecated as of v3.0.0
+
+> **Note:** This documentation is deprecated as of reNgine-ng version 3.0.0.
+>
+> **New architecture:** reNgine-ng now uses **Secator** for all subscans.
+>
+> **Migration:** See [Usage Secator Subscan](usage-secator-subscan.md).
+>
+> **Support:** Legacy subscans remain available for backward compatibility but are no longer recommended.
+
+---
+
+# 🗄️ Subscan (LEGACY)
 
 reNgine-ng 1.1 introduced yet another game changing feature called SubScan. SubScan allows you to perform additional scans on Subdomains that are discovered.
 

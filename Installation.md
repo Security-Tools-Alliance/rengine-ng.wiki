@@ -1,4 +1,4 @@
-# reNgine-ng installation for pentesters
+# 📦 reNgine-ng installation for pentesters
 
 This section aims to answer some of the most frequently asked questions on installing reNgine-ng.
 
@@ -14,7 +14,7 @@ You'll need `docker`, `docker compose` and `make` to build and run reNgine-ng on
 > [!TIP]  
 > **New in v2.2.0**: GPU acceleration support for LLM analysis! Check the [LLM & GPU Support guide](usage-llm-gpu) for enhanced AI-powered vulnerability analysis.
 
-### Docker
+### 🐳 Docker
 
 > [!CAUTION]
 > Minimal version of Docker to use reNgine-ng is 20.10.0.
@@ -38,7 +38,7 @@ You have two ways to install Docker:
 
 Nick Janetakis has a well written blog and a Video guide on [how to install Docker on Windows Subsystem Linux](https://nickjanetakis.com/blog/a-linux-dev-environment-on-windows-with-wsl-2-docker-desktop-and-more). Please follow the video/blog guide on how to install Docker on WSL.
 
-### Docker Compose
+### 🐳 Docker Compose
 
 > [!CAUTION]
 > Minimal version of `docker compose` to use reNgine-ng is 2.2.0.
@@ -50,7 +50,7 @@ If you're running **Docker Desktop** you can skip installing `docker-compose` as
 
 If you're using Linux distributions or WSL (without Docker Desktop), you will still need to install the latest `docker compose` and the [installation steps](https://docs.docker.com/compose/install/linux/) are similar.
 
-### Make
+### 🔨 Make
 
 You can install `make` by:
 
@@ -74,7 +74,7 @@ This guide is divided into several sections based on the frequently asked questi
 ## 🖥️ Running reNgine-ng on local machine
 
 > [!IMPORTANT]
-> **It's recommended to install reNgine on a Debian-based OS like Ubuntu or any other Debian-based distribution.**
+> **It's recommended to install reNgine-ng on a Debian-based OS like Ubuntu or any other Debian-based distribution.**
 > reNgine-ng is heavily tested on this distribution.
 > If you don't have a Debian-based OS, you can install a Debian-based OS on a virtual machine like VirtualBox or VMWare to run reNgine-ng on your local machine.
 
@@ -106,7 +106,7 @@ Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 >
 > In this case, please do not update/upgrade reNgine-ng. Please perform a fresh installation.
 
-### Breaking changes
+### ⚠️ Breaking changes
 
 > [!IMPORTANT]
 As outlined above, sometimes reNgine-ng can not be backwards compatible due to significant changes. Read below which versions are affected and what the breaking changes per version are.
@@ -117,7 +117,7 @@ As outlined above, sometimes reNgine-ng can not be backwards compatible due to s
 
 **Release 2.1.0 has evolved to a Docker rootless architecture. Please ensure to set correct permissions for the volumes according to the steps below.**
 
-### Prerequisites
+### 📋 Prerequisites
 
 You must use a normal account with sudo access to install reNgine-ng. If you are using root, you will be facing permission issues and reNgine-ng will not work.
 

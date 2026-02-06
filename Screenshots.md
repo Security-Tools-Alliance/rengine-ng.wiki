@@ -16,10 +16,3 @@
 
 <img src="https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/.github/screenshots/report-generation.gif">
 
-## Toolbox
-
-<img src="https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/.github/screenshots/toolbox.gif">
-
-## Adding Custom tool in Tools Arsenal
-
-<img src="https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/.github/screenshots/add-custom-tools.gif">

@@ -1,4 +1,4 @@
-# Quick Install reNgine-ng on Ubuntu
+# ⚡ Quick Install reNgine-ng on Ubuntu
 
 
 1. Clone reNgine-ng
@@ -70,9 +70,9 @@
     #
     # This section is for non-interactive install only
     #
-    # Rengine install type (prebuilt or source)
+    # reNgine-ng install type (prebuilt or source)
     INSTALL_TYPE=prebuilt
-    # Rengine web interface super user
+    # reNgine-ng web interface super user
     DJANGO_SUPERUSER_USERNAME=rengine
     DJANGO_SUPERUSER_EMAIL=rengine@example.com
     DJANGO_SUPERUSER_PASSWORD=Sm7IJG.IfHAFw9snSKv

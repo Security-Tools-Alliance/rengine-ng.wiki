@@ -1,14 +1,11 @@
 > [!WARNING]
-> **Due to the current changes in the tools installation process, this feature has been deactivated.**
-> 
-> We are working on a [new feature](https://github.com/Security-Tools-Alliance/rengine-ng/issues/72) to allow you to install tools directly from the reNgine-ng UI.
-> 
-> This feature will be available in the next release.
-> 
-> Thank you for your understanding.
-> 
+> **Deprecated / Removed as of v3.0.0**
+>
+> Adding external tools (Tools Arsenal) has been removed. Tools are now provided by **Secator**. Use [Usage Secator](usage-secator) for scan workflows and tasks.
+>
+> The following content is kept for historical reference only.
 
-reNgine-ng supports adding external subdomain discovery tools. Tools can be fetched from either Github or Go.
+reNgine-ng previously supported adding external subdomain discovery tools. Tools can be fetched from either Github or Go.
 
 Click on Settings > Tools Arsenal Section. Arsenal Section is dedicated for external tools that reNgine-ng uses. You can use this section to update the tools or add any external tools.
 
@@ -18,7 +15,7 @@ Click on `Add New Tool` button.
 
 ![](static/usage/add_tool_1.png)
 
-## Add tool Fields
+## 📋 Add tool Fields
 
 - **Tool Name:** Your tool Name
 - **Tool Category:** If your tool is a subdomain gathering tool, you need to choose this yes.
