@@ -65,6 +65,31 @@ Clocked scan are different than Periodic Scan. In clocked scan, you can schedule
 
 ![](static/usage/secator_schedule_clocked.png)
 
+#### ⚙️ How scheduling works (for operators)
+
+Scheduled scans are triggered by a **CRON job** inside the **web** container. The job runs **every minute** and executes the Django command `run_scheduled_scans`, which processes due schedules (where `enabled=True` and `next_run <= now`). Scheduling is **not** driven by Celery beat.
+
+**Expected crontab line** (inside the web container):
+
+```cron
+* * * * * /home/rengine/run_scheduled_scans.sh   # run_scheduled_scans
+```
+
+**Useful commands** (replace `rengine-web-1` with your web container name; get it with `docker ps`):
+
+| Action | Command |
+|--------|---------|
+| List crontab | `docker exec rengine-web-1 crontab -l` |
+| View wrapper script | `docker exec rengine-web-1 cat /home/rengine/run_scheduled_scans.sh` |
+| Ensure cron is installed | `docker exec rengine-web-1 poetry run -C /home/rengine/rengine python3 manage.py ensure_scheduled_scans_cron` |
+| Run due schedules (manual) | `docker exec rengine-web-1 poetry run -C /home/rengine/rengine python3 manage.py run_scheduled_scans` |
+| Dry-run (list what would run) | `docker exec rengine-web-1 poetry run -C /home/rengine/rengine python3 manage.py run_scheduled_scans --dry-run` |
+
+The wrapper script `run_scheduled_scans.sh` runs `manage.py run_scheduled_scans` from the app directory. The cron line is installed at container startup (entrypoint) or when you create your first schedule from the UI. If schedules do not run, see [Scheduled scans not running](Support#scheduled-scans-not-running) in the Support guide.
+
+> [!TIP]
+> **Periodic "Months"**: The **Months** frequency is implemented as **30-day intervals** (e.g. "every 2 months" = every 60 days), not calendar months. For runs on a specific calendar day (e.g. first of each month), use a one-off (clocked) schedule instead.
+
 ### 📊 Scan Status
 
 reNgine-ng has 5 different scan status.

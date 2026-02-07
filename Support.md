@@ -14,7 +14,9 @@
   - [Empty URLs File](#empty-urls-file)
   - [Rate Limiting Issues](#rate-limiting-issues)
   - [Nuclei Scanning Problems](#nuclei-scanning-problems)
+- [Scheduled scans not running](#scheduled-scans-not-running)
 - [Version Upgrade Guide](#version-upgrade-guide)
+- [Remote debugging (debugpy)](#remote-debugging-debugpy)
 - [Ollama Model Download Issues](#ollama-model-download-issues)
   - [Web Interface Download Failure](#web-interface-download-failure)
   - [Common Issues & Solutions](#common-issues--solutions)
@@ -46,6 +48,18 @@ sudo docker run --rm -v rengine_tool_config:/data alpine sh -c "ls -lh /data"
 ```bash
 make dev_up
 ```
+
+## 🐛 Remote debugging (debugpy)
+[↑ Back to top](#table-of-contents)
+
+When **`UI_REMOTE_DEBUG=1`** and **`UI_REMOTE_DEBUG_PORT`** are set (e.g. 5678), the application starts a debugpy server so you can attach from an IDE (e.g. VS Code) for remote debugging.
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `RENGINE_DEBUG_HOST` | `127.0.0.1` | Host to bind the debugger to. Use `0.0.0.0` to attach from another machine. |
+| `UI_REMOTE_DEBUG_PORT` | `5678` | Port the debugger listens on. |
+
+The debugger binds to **`127.0.0.1`** by default (localhost only). If you need to attach from another machine, set **`RENGINE_DEBUG_HOST=0.0.0.0`** in your environment.
 
 ## ⚠️ Common Issues and Solutions
 [↑ Back to top](#table-of-contents)
@@ -177,6 +191,73 @@ ssh -L 8443:localhost:443 user@rengine-ng-server -N
 ```
 2. Use WireGuard VPN
 3. Configure proper firewall rules
+
+## 📅 Scheduled scans not running
+[↑ Back to top](#table-of-contents)
+
+If scheduled scans never run or stop running, follow these steps. Scheduling is driven by a **CRON job** inside the **web** container (see [Scanning targets — How scheduling works](usage-scan-target#how-scheduling-works-for-operators)).
+
+**1. Find the web container name**
+
+```bash
+docker ps
+```
+
+Use the web container name (e.g. `rengine-web-1`) in the commands below.
+
+**2. Check that the crontab contains the scheduling job**
+
+```bash
+docker exec rengine-web-1 crontab -l
+```
+
+You should see exactly one line ending with `# run_scheduled_scans`:
+
+```cron
+* * * * * /home/rengine/run_scheduled_scans.sh   # run_scheduled_scans
+```
+
+If the line is missing, install it:
+
+```bash
+docker exec rengine-web-1 poetry run -C /home/rengine/rengine python3 manage.py ensure_scheduled_scans_cron
+```
+
+**3. Check the wrapper script**
+
+```bash
+docker exec rengine-web-1 cat /home/rengine/run_scheduled_scans.sh
+```
+
+The script should run `manage.py run_scheduled_scans` from the app directory. If the file is missing or wrong, restart the web container so the entrypoint recreates it (or run `ensure_scheduled_scans_cron` after fixing the image).
+
+**4. Run a dry-run to see which schedules would run**
+
+```bash
+docker exec rengine-web-1 poetry run -C /home/rengine/rengine python3 manage.py run_scheduled_scans --dry-run
+```
+
+This prints which schedules are due without executing them. If nothing is listed, no schedule is due yet (check `next_run` and timezone) or no schedule is enabled.
+
+**5. Run the command manually**
+
+```bash
+docker exec rengine-web-1 poetry run -C /home/rengine/rengine python3 manage.py run_scheduled_scans
+```
+
+If this triggers scans correctly but cron does not, the cron daemon may not be running inside the container or the crontab may be wrong. Restart the web container and re-check step 2.
+
+**6. Verify schedules in the UI**
+
+In **Targets** or **Scan Engine**, confirm that the schedule is **enabled** and that **next run** is in the future (or past, if it should have run). For periodic schedules, the next run is computed from the frequency; for clocked (one-off) schedules, it is the chosen date/time.
+
+**7. Check web container logs**
+
+```bash
+docker logs rengine-web-1
+```
+
+Look for errors when the cron job runs (every minute) or when you run `run_scheduled_scans` manually.
 
 ## 🔄 Version Upgrade Guide
 [↑ Back to top](#table-of-contents)
