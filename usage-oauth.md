@@ -2,47 +2,21 @@
 
 This guide explains how to enable OAuth authentication in reNgine-ng using multiple providers: Google, GitHub, Microsoft, and generic OAuth2.
 
-## What Was Changed
-
-### 1. Dependencies
-- Added `django-allauth = "0.54.0"` to [docker/web/pyproject.toml](docker/web/pyproject.toml)
-
-### 2. Settings Configuration
-Updated [web/reNgine/settings.py](web/reNgine/settings.py):
-- Added `django.contrib.sites` to INSTALLED_APPS
-- Added allauth apps: `allauth`, `allauth.account`, `allauth.socialaccount`
-- Added provider apps: `google`, `github`, `microsoft`
-- Configured `SITE_ID = 1`
-- Added authentication backends to support both traditional and OAuth login
-- Configured allauth settings for flexible authentication
-- Added OAuth provider configurations with environment variables for all providers
-
-### 3. URL Configuration
-Updated [web/reNgine/urls.py](web/reNgine/urls.py):
-- Added `path('accounts/', include('allauth.urls'))` for OAuth endpoints
-
-### 4. Environment Variables
-Updated [.env-dist](.env-dist):
-- Added credentials for Google, GitHub, Microsoft OAuth providers
-
-### 5. Login Template
-Updated [web/templates/base/login.html](web/templates/base/login.html):
-- Added OAuth login buttons for Google, GitHub, and Microsoft below the standard login form
-
 ## Setup Instructions
 
 ### Step 1: Install Dependencies
-If running from source, rebuild the Docker images:
+Pull the latest Docker images or build them locally:
+
 ```bash
-cd docker
-docker-compose build web celery
+# Option 1: Pull latest images
+make pull
+
+# Option 2: Build images locally
+make build
 ```
 
-Or if using Poetry directly:
-```bash
-cd web
-poetry add django-allauth
-```
+If you're building locally, this will ensure all dependencies including `django-allauth` are installed in the Docker containers.
+
 
 ### Step 2: Configure OAuth Providers
 
