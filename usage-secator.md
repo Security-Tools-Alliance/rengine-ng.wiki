@@ -4,7 +4,7 @@ reNgine-ng 3.0+ uses **Secator** as the main scan engine. You choose a **runner*
 
 ## ❓ What is Secator?
 
-Secator orchestrates reconnaissance tools and handles execution order, distribution (Celery), and integration with reNgine-ng. You configure **execution mode**, **workflows or tasks**, and **profiles** (general, speed, evasion, network); no need to edit code.
+Secator orchestrates reconnaissance tools and handles execution order, distribution (Celery), and integration with reNgine-ng. You configure **execution mode**, **workflows or tasks**, and **profiles** (general, speed, evasion, network); no need to edit code. To run scans on remote hosts (VPS, internal network), see [Secator Workers](usage-worker).
 
 ## ▶️ Execution modes
 
@@ -113,6 +113,7 @@ Profiles are defined in Secator (`secator/configs/profiles/`) and grouped in fou
 ## 📊 Monitoring and results
 
 - **Scan History** and **Scan Activity**: Status and progress in real time.
+- **Stopping a scan**: You can abort a running scan (or subscan) from the UI. This works for scans running on the local server and for scans running on a [remote worker](usage-worker). For scans on a worker, reNgine-ng runs the same Secator revoke mechanism on the worker via the script in the container.
 
 ![](static/usage/secator_scan_history.png)
 

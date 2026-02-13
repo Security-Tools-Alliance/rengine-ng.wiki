@@ -13,7 +13,8 @@ You choose one or more subdomains, then run a **Secator scan** (full chain of wo
    - **Scan**: a full chain of workflows (e.g. subdomain, host, url) — same as for main scans; runs several workflows in sequence on the selected subdomains.
    - **Workflow**: a single workflow (e.g. Subdomain Reconnaissance, Host Reconnaissance, URL Crawling, URL Vulnerability Scan, WordPress Scan).
    - **Tasks**: individual tools (e.g. subfinder, naabu, httpx, nuclei, ffuf, aquatone, wafw00f, gobuster).
-3. Optionally set **speed** and **stealth** profiles, then start the subscan.
+3. Optionally set **speed** and **stealth** profiles. In **Advanced config** you can choose **Run on worker** (Local or a specific Secator worker) for this subscan.
+4. Start the subscan.
 
 *Screenshot: Targets → Subdomains with selection and Initiate Further Scan.*
 

@@ -94,6 +94,12 @@ It is a good idea to run reNgine-ng using managed database, or remote database.
 
 Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 
+## 🔧 Deploying Secator workers on remote hosts
+
+To run scans on remote machines (VPS, internal network), you can deploy Secator workers that connect to your reNgine-ng Redis and API.
+
+[Deploying Secator workers (install-worker)](install-worker)
+
 ## 🔄 Updating reNgine-ng
 
 > [!TIP]

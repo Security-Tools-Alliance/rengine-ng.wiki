@@ -9,6 +9,7 @@
 ### Advanced Usage
 ----
 * [[Secator (Scan Engine)|usage-secator]] - Secator workflows, tasks, scans and profiles
+* [[Secator Workers (usage)|usage-worker]] - Manage workers: list, deploy, refresh, disable, delete
 * [[LLM & GPU Support|usage-llm-gpu]] - AI-powered analysis and GPU acceleration
 * [[Dependencies]] - Information about used third-party libraries and tools
 * [[Security]] - Security best practices and reporting issues

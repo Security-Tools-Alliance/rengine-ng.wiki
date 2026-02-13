@@ -1,0 +1,123 @@
+# Using Secator Workers
+
+This page describes how to manage Secator workers from the reNgine-ng UI: view their status, deploy new workers, refresh, sync configs, disable, or remove them, and run scans on a chosen worker. Workers operate in **SSH mode** (no Redis): reNgine-ng launches scans via SSH by running a Python script inside the worker container.
+
+## Where to find Workers
+
+Go to **Scan Engine** → **Workers**. You need permission to modify scan configurations.
+
+---
+
+## Workers list
+
+The list shows all registered workers with:
+
+- **Name**: Label you gave when adding the worker.
+- **SSH host**: Remote host (and optionally port).
+- **API**: Whether the worker container can reach the reNgine-ng API. Updated when you run **Refresh**: reNgine-ng executes **inside the container** `wget --no-check-certificate -q -O - <health_url>` (no Redis check; certificate verification relaxed for self-signed).
+- **Container**: Status of the worker container on the remote host (running/stopped/unknown), updated when you run **Refresh** or after deploy.
+- **Last check**: Last time status was updated (refresh).
+- **Actions**: Edit, Deploy, Sync configs, Refresh, Disable, Delete.
+
+The **Worker** column is also shown in **Scan History**, **Subscan History**, and on the **Scan detail** page, so you can see which worker (or "Local") ran each scan or subscan.
+
+Status updates can be pushed in real time over WebSocket when you trigger a refresh, so the table may update without reloading the page.
+
+---
+
+## Add and deploy a worker
+
+Click **Add Worker** and fill in:
+
+- **Name**: Unique name for this worker (e.g. "Worker EU", "DMZ scanner").
+- **SSH host**: Hostname or IP of the machine where the worker will run.
+- **SSH port**: Usually 22.
+- **SSH user**: User for SSH login.
+- **Authentication**: **Private key** — path to your key file, or leave empty to use the default key generated at reNgine-ng container startup (`/home/rengine/.ssh/id_ed25519`, volume `rengine_ssh_keys`). The form shows the default public key when available. **Password** — for initial setup; you can then use **Install key** to install the default public key on the host and switch the worker to key auth.
+- **Deploy path**: Absolute path on the remote host (e.g. `/opt/secator-worker`). It must have at least two path segments and must not contain shell metacharacters (`;`, `$`, backticks). reNgine-ng also creates `templates/` and `scripts/` here for config sync and the Python bridge.
+
+Use **Check connection** to test SSH (host and credentials) before or after saving. For a worker configured with password auth, **Install key** installs the default public key on the remote host, verifies the connection with the key, then switches the worker to key auth and clears the stored password.
+
+After saving, you are redirected to the workers list. **SECATOR_ADDONS_API_KEY** must be set on the reNgine-ng server before deploy; otherwise deployment is aborted with an error. Click **Deploy** (rocket icon) on the new worker row to deploy it on the remote host. If a step fails (e.g. docker compose), the deploy modal shows the error details so you can see why. For the full deployment flow and manual alternative, see [Deploying Secator Workers (install-worker)](install-worker).
+
+---
+
+## Actions
+
+### Check connection
+
+Tests SSH connectivity to the worker host (host, port, user, and key or password). Available on the worker form and when editing a worker. Use it to verify credentials before deploying or after a change.
+
+### Install key
+
+For a worker using **password** authentication: installs the default reNgine-ng public key (from `/home/rengine/.ssh/id_ed25519.pub`) into the remote user’s `~/.ssh/authorized_keys`, tests the connection with the key, then switches the worker to **Private key** auth and clears the stored password. This avoids keeping a password in reNgine-ng. The button is shown on the form when authentication is set to Password.
+
+### Sync configs
+
+Pushes all custom workflows, scans, tasks, and profiles from reNgine-ng to the worker’s `~/.secator/templates/` (via the deploy path mount). Use this to pre-fill the worker or after adding new custom configs. reNgine-ng also syncs the required configs automatically before each remote scan.
+
+### Refresh
+
+Updates the worker’s status by:
+
+- Connecting via SSH and checking if the worker container is running.
+- Running **inside the container** `wget --no-check-certificate -q -O - <health_url>` to set **API** reachability (and **Last check**).
+
+The list (or the single row) is updated, including via WebSocket if the page is open.
+
+### Disable
+
+Marks the worker as inactive (`is_active = False`). The worker no longer appears in the “Run on worker” dropdown when starting a scan. The remote container is **not** stopped; you can disable a worker temporarily without tearing it down.
+
+### Delete
+
+Fully removes the worker:
+
+1. **On the remote host (via SSH)**:
+   - Stops and removes the worker container (e.g. `docker compose down` or `docker-compose down` in the deploy path).
+   - Removes the deployed files in the deploy path (e.g. `docker-compose.worker.yml`, `.env`, `templates/`, `scripts/`).
+2. **In reNgine-ng**: Deletes the worker record from the database.
+
+If SSH fails (e.g. host unreachable), the worker record is still deleted and the failure is logged; you may need to clean up the remote host manually.
+
+---
+
+## Running a scan on a worker
+
+When starting a Secator scan (single domain, multiple, scheduled, or from an organization), open **Advanced config** and use the **Run on worker** dropdown:
+
+- **Local (this server)**: Run on the reNgine-ng server (default).
+- **&lt;Worker name&gt;**: Run on the selected remote worker. reNgine-ng will sync the required custom configs, push the job and runner script, and run the scan via SSH (`docker exec` in the container). Results are reported back via the API.
+
+Only **active** workers appear in the list.
+
+For **subscans** (modal from Scan detail, Subdomains, or Target summary), open **Advanced config** in the subscan modal to see **Run on worker**: you can choose Local or a specific worker for that subscan. The worker used is shown in the subscan history and on the scan detail page.
+
+---
+
+## Stopping a scan on a worker
+
+The **Stop scan** and **Stop subscan** buttons in the UI work for scans running on a remote worker as well as on the local server. reNgine-ng uses the runner’s `celery_id` (synchronized via the API). For a scan on a remote worker, reNgine-ng connects over SSH and runs the standalone script in **revoke** mode inside the container, which performs the same Secator revoke as for a local run. No shared Redis and no process kill; the same revocation mechanism is used in both cases.
+
+---
+
+## Runners per worker
+
+Each scan execution is represented by one or more **runners** (workflow/scan/task). When a scan runs on a worker, the runners are linked to that worker. From the worker list you can open a **worker detail** view to see the list of runners that are (or were) running on that worker.
+
+---
+
+## Summary
+
+| Action              | Effect |
+|---------------------|--------|
+| **Check connection** | Test SSH to the worker host (form or edit). |
+| **Install key**      | (Password-auth workers) Install default public key on host, switch worker to key auth, clear password. |
+| **Deploy**           | Create a new worker: SSH to host, copy compose + `.env`, create templates/scripts dirs, start container; worker appears in the list. |
+| **Sync configs**     | Push all custom workflows/scans/tasks/profiles to the worker’s `~/.secator/templates/`. |
+| **Refresh**          | Re-check SSH/container and API (wget inside container); list updates (including via WebSocket). |
+| **Disable**          | Mark worker inactive; remote container is left running. |
+| **Delete**           | Stop and remove container and deployed files on the host, then remove the worker from reNgine-ng. |
+| **Stop scan / Stop subscan** | Stops a running scan or subscan; for remote workers, reNgine-ng runs the script in revoke mode in the container (same Secator revoke as local). |
+
+For installing and configuring workers (manual or automated), see [install-worker](install-worker).
