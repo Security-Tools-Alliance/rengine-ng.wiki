@@ -4,7 +4,7 @@
 1. Clone reNgine-ng
 
 > [!CAUTION]
-> **reNgine-ng must not be cloned under the root user or any folder that need root permissions to be accessed (like /opt), this will create permission issues with the mounted volumes and Celery container will not start**
+> **reNgine-ng must not be cloned under the root user or any folder that need root permissions to be accessed (like /opt), this will create permission issues with the mounted volumes.**
 
     ```
     git clone https://github.com/Security-Tools-Alliance/rengine-ng && cd rengine-ng
@@ -47,14 +47,6 @@
     POSTGRES_HOST=db
 
     #
-    # Celery Scaling Configurations
-    # The number of CONCURRENCY defines how many scans will run in parallel
-    # Please always keep minimum of 5
-    #
-    MIN_CONCURRENCY=5
-    MAX_CONCURRENCY=30
-
-    #
     # GPU Configuration for Ollama LLM
     # Set GPU=1 to enable GPU support (default: 0 for CPU only)
     # GPU_TYPE will be automatically set during installation (nvidia or rocm)
@@ -80,7 +72,7 @@
 
     ## .env Explained
 
-    * **COMPOSE_PROJECT_NAME**: This will help reNgine-ng name docker containers as rengine_web_1, rengine_celery_1 etc. <small>(Making changes is Optional)</small>
+    * **COMPOSE_PROJECT_NAME**: This will help reNgine-ng name docker containers (e.g. rengine_web_1). <small>(Making changes is Optional)</small>
 
     * **AUTHORITY_NAME**: SSL Authority Name
     * **AUTHORITY_PASSWORD**: SSL Authority Password
@@ -92,10 +84,11 @@
     * **POSTGRES_USER**: Postgres Username for DB auth purpose <small>(Making changes is Optional)</small>
     * **POSTGRES_PASSWORD**: Postgres Password for DB auth purpose <strong>(Please change the default Postgres Password)</strong>
     * **POSTGRES_PORT**: Postgres Port <small>(Making changes is Optional)</small>
-    * **POSTGRES_HOST**: Postgres HOST <small>(Making changes is Optional)</small>
+    * **POSTGRES_HOST**: Postgres HOST. Use `db` for direct connection, or `pgbouncer` when using PgBouncer (enabled by default) (see [PgBouncer](install-pgbouncer)). <small>(Making changes is Optional)</small>
+    * **USE_PGBOUNCER**, **POSTGRES_DIRECT_HOST**, **POSTGRES_DIRECT_PORT**: See [PgBouncer – Connection pooler](install-pgbouncer) for benefits and configuration.
 
-    * **MIN_CONCURRENCY**: Minimum number of Concurrency for Celery.
-    * **MAX_CONCURRENCY**: Maximum number of Concurrency for Celery. This determines how many maximum number of scans to run in parallel.
+    > [!NOTE]
+    > Scan concurrency and resource usage are now controlled by **Secator profiles** (general, speed, evasion, network) in the web interface. See [Secator usage](usage-secator) for details.
 
     ### GPU Configuration (New in v2.2.0)
 
@@ -114,18 +107,6 @@
     * **DJANGO_SUPERUSER_USERNAME**: Superuser username for the reNgine-ng web interface
     * **DJANGO_SUPERUSER_EMAIL**: Superuser email for the reNgine-ng web interface
     * **DJANGO_SUPERUSER_PASSWORD**: Superuser password for the reNgine-ng web interface
-
-    ## Determining CONCURRENCY Values
-
-    Here is the ideal value for MIN_CONCURRENCY and MAX_CONCURRENCY depending on the number of RAM your machine has:
-
-    * <strong>4GB</strong>: `MAX_CONCURRENCY=10`
-    * <strong>8GB</strong>: `MAX_CONCURRENCY=30`
-    * <strong>16GB</strong>: `MAX_CONCURRENCY=50`
-
-    This is just an ideal value which developers have tested and tried out and works! But feel free to play around with the values.
-
-    Maximum number of scans is determined by various factors, your network bandwith, RAM, number of CPUs available. etc
 
 3. Run the installation script, Please keep an eye for any prompt, you will also be asked for username and password for reNgine-ng UI.
 

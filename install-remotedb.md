@@ -62,10 +62,10 @@ POSTGRES_USER=doadmin
 POSTGRES_PASSWORD=sfga69d121960is9cs9kc
 POSTGRES_PORT=5432
 POSTGRES_HOST=db-postgresql-nyc3-XXXXX-do-user-8362215-0.b.db.ondigitalocean.com
-
-MIN_CONCURRENCY=5
-MAX_CONCURRENCY=30
 ```
+
+> [!NOTE]
+> Scan concurrency is managed by **Secator profiles** in the web interface, not by .env variables. See [Secator usage](usage-secator). For connection pooling (e.g. to limit connections to your managed database), see [PgBouncer](install-pgbouncer).
 
 **That is all you need, You should now be able to connect to the database from reNgine-ng, But, if you databases uses SSL connection, there is an extra step to be done.**
 

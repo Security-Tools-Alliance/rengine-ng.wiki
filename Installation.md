@@ -94,6 +94,12 @@ It is a good idea to run reNgine-ng using managed database, or remote database.
 
 Find [how to use reNgine-ng with managed/remote database](install-remotedb)
 
+## 🏊 PgBouncer connection pooler (enabled by default)
+
+PgBouncer pools database connections so that the web app and background threads do not exhaust PostgreSQL connections under load. It is enabled by default in the stack; you can tune it or disable it via `.env`.
+
+[PgBouncer – benefits, configuration and documentation links](install-pgbouncer)
+
 ## 🔧 Deploying Secator workers on remote hosts
 
 To run scans on remote machines (VPS, internal network), you can deploy Secator workers that connect to your reNgine-ng Redis and API.

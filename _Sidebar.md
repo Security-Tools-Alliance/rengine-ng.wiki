@@ -8,6 +8,7 @@
 
 ### Advanced Usage
 ----
+* [[PgBouncer (DB pooler)|install-pgbouncer]] - PostgreSQL connection pooler (enabled by default): benefits and configuration
 * [[Secator (Scan Engine)|usage-secator]] - Secator workflows, tasks, scans and profiles
 * [[Secator Workers (usage)|usage-worker]] - Manage workers: list, deploy, refresh, disable, delete
 * [[LLM & GPU Support|usage-llm-gpu]] - AI-powered analysis and GPU acceleration
