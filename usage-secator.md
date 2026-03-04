@@ -1,6 +1,6 @@
 # 🔧 Secator Integration
 
-reNgine-ng 3.0+ uses **Secator** as the main scan engine. You choose a **runner** (workflow, tasks, or scan), optional **profiles**, and targets; results are saved automatically in reNgine-ng. Profiles adapt behaviour in four ways: **general** (passive, active, full), **speed** (polite, paranoid, aggressive, insane), **evasion** (stealth, sneaky, tor), and **network** (all_ports, http_headless, http_record). Details in [Performance profiles](#performance-profiles) below.
+reNgine-ng 3.0+ uses **Secator** as the main scan engine. You choose a **runner** (workflow, tasks, or scan), optional **profiles**, and targets; results are saved automatically in reNgine-ng. Profiles adapt behaviour in four ways: **general** (passive, active, full), **speed** (polite, paranoid, aggressive, insane), **evasion** (stealth, sneaky, tor), and **network** (all_ports, http_headless, http_record). Details in [Performance profiles](#-performance-profiles) below. Profiles and other scan options (threads, rate limit, proxy, etc.) can also be set at **Organization**, **Scope**, or **Target** level and overridden when launching a scan; see [Scan parameters](usage-scan-params).
 
 ## ❓ What is Secator?
 
@@ -145,6 +145,7 @@ See [Legacy Scan Engine](usage-scan-engine) for reference only; new scans should
 ## 📚 Further resources
 
 - [Secator documentation](https://docs.freelabz.com/)
+- [Scan parameters](usage-scan-params) — configure profiles and options at org/scope/target and at scan launch
 - [Secator Subscan](usage-secator-subscan) — run workflows or tasks on selected subdomains
 - [Scanning targets](usage-scan-target) — Quick Scan and scheduling
 

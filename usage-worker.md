@@ -10,6 +10,8 @@ Go to **Scan Engine** → **Workers**. You need permission to modify scan config
 
 ## Workers list
 
+![](static/usage/workers_list.png)
+
 The list shows all registered workers with:
 
 - **Name**: Label you gave when adding the worker.
@@ -17,7 +19,7 @@ The list shows all registered workers with:
 - **API**: Whether the worker container can reach the reNgine-ng API. Updated when you run **Refresh**: reNgine-ng executes **inside the container** `wget --no-check-certificate -q -O - <health_url>` (no Redis check; certificate verification relaxed for self-signed).
 - **Container**: Status of the worker container on the remote host (running/stopped/unknown), updated when you run **Refresh** or after deploy.
 - **Last check**: Last time status was updated (refresh).
-- **Actions**: Edit, Deploy, Sync configs, Refresh, Disable, Delete.
+- **Actions**: Edit, Deploy, **Download bundle**, Sync configs, Refresh, Disable, Delete.
 
 The **Worker** column is also shown in **Scan History**, **Subscan History**, and on the **Scan detail** page, so you can see which worker (or "Local") ran each scan or subscan.
 
@@ -27,7 +29,11 @@ Status updates can be pushed in real time over WebSocket when you trigger a refr
 
 ## Add and deploy a worker
 
-Click **Add Worker** and fill in:
+Click **Add Worker** to open the form:
+
+![](static/usage/workers_add.png)
+
+Fill in:
 
 - **Name**: Unique name for this worker (e.g. "Worker EU", "DMZ scanner").
 - **SSH host**: Hostname or IP of the machine where the worker will run.
@@ -43,6 +49,10 @@ After saving, you are redirected to the workers list. **SECATOR_ADDONS_API_KEY**
 ---
 
 ## Actions
+
+### Download bundle
+
+In the workers list, the **Download bundle** button (download icon) gives you a ZIP file containing everything needed to deploy the worker manually on a host: docker-compose file, `.env` template, optional entrypoint, and a README. Use this when you prefer to set up the worker by hand (e.g. copy the bundle to the host and run docker compose) instead of using the **Deploy** action over SSH. See [install-worker](install-worker) for manual deployment steps.
 
 ### Check connection
 
@@ -117,6 +127,7 @@ Each scan execution is represented by one or more **runners** (workflow/scan/tas
 | **Sync configs**     | Push all custom workflows/scans/tasks/profiles to the worker’s `~/.secator/templates/`. |
 | **Refresh**          | Re-check SSH/container and API (wget inside container); list updates (including via WebSocket). |
 | **Disable**          | Mark worker inactive; remote container is left running. |
+| **Download bundle**  | Get a ZIP with compose, `.env`, README, etc. to deploy the worker manually on a host. |
 | **Delete**           | Stop and remove container and deployed files on the host, then remove the worker from reNgine-ng. |
 | **Stop scan / Stop subscan** | Stops a running scan or subscan; for remote workers, reNgine-ng runs the script in revoke mode in the container (same Secator revoke as local). |
 

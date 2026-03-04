@@ -1,25 +1,39 @@
 # 🎯 Targets in reNgine-ng
 
-**Target** could be a domain or a subdomain, that you wish to perform recon. Having a target is a must and a basic requirement to run any scan.
+A **Target** is any scannable entity you want to run recon on: a hostname, an IP or CIDR range, a URL, an organization name, a username, a filename, a slug, or a generic string. Having at least one target is required to run a scan. Domains and subdomains discovered by scans are **results** (findings) linked to the target via scan history—they are not targets themselves. You can group targets in [Scopes](usage-scope) and tag them to [Organizations](usage-organization). Each target can have optional **scan parameters** (threads, rate limit, proxy, profiles, etc.) that override scope and organization defaults; see [Scan parameters](usage-scan-params).
 
-To add the **Target**, navigate to the top navigation menu and click on **Targets**.
+To manage targets, go to the top menu **Targets** → **Targets**, then click **Add Targets**.
 
 ![](static/usage/targets.png)
 
-Too add the targets click on **Add Targets** button.
+You can add targets in several ways:
 
-You have 3 options to add the Targets,
-
+- [Target types (tabs)](#target-types-tabs) — Hostname, IP, CIDR, URL, Organization, Username, Filename, Slug, String
 - [Adding Individual targets](#adding-individual-targets)
-- [Resolve Domains from IP or CIDRs](#resolve-domain-from-ip-or-cidrs)
+- [Resolve from IP or CIDR](#resolve-domain-from-ip-or-cidrs)
 - [Adding Multiple targets](#adding-multiple-targets)
 - [Import via Files](#import-via-targets)
 
-### ➕ Adding Individual Targets
+### Target types (tabs)
 
-This allows you to add single Individual targets.
+On the **Add Target** page, use the tabs to choose the type of target you are adding:
 
-![](static/usage/addindividual.png)
+| Tab | Use for |
+|-----|--------|
+| **Hostname** | Domain or hostname (e.g. `example.com`, `api.example.com`). |
+| **IP Address** | Single IP. |
+| **CIDR** | IP range in CIDR notation (e.g. `192.168.1.0/24`). |
+| **URL** | Full URL (e.g. `https://example.com/path`). |
+| **Organization** | Organization name (for OSINT or similar). |
+| **Username** | Username (e.g. for social or credential checks). |
+| **Filename** | Filename. |
+| **Slug** | Slug identifier. |
+| **String** | Arbitrary string. |
+| **Import** | Bulk import from a text file or CSV (see [Import via Files](#importing-targets)). |
+
+Each tab has a field for the value; description and team handle (HackerOne) are optional. The import creates **targets** of the appropriate type (e.g. hostname for domain-like lines in a file).
+
+![](static/usage/target_add.png)
 
 
 ## ❓ What is team handle?
@@ -110,15 +124,11 @@ This feature allows you to add multiple targets at once. But remember that the d
 
 ## 📥 Importing Targets
 
-reNgine-ng provides the ability to import multiple targets.
-
-> [!TIP]
-> "File extension support"
-> reNgine-ng currently supports importing targets only from **.txt** and **.csv** files.
+reNgine-ng lets you import multiple **targets** from a file (each line or row becomes a target). Supported formats: **.txt** and **.csv**.
 
 ### 📄 Importing Targets from txt file
 
-Please note that the txt file must only contain domain names or subdomain names. Any other format will be rejected by reNgine-ng.
+The txt file should contain one hostname or domain per line (no URLs or paths). Each line is added as a target of type hostname.
 
 > [!NOTE]
 > "Supported txt Format"
@@ -139,9 +149,7 @@ Please note that the txt file must only contain domain names or subdomain names.
 
 ### 📊 Importing Targets from csv file
 
-reNgine-ng also provides an option to import targets from a csv file. The csv file contents must be in the form of
-
-**domain/subdomain_name,Description**
+Use a CSV file with columns: target value (hostname/domain) and optional description. Each row creates one target.
 
 > [!TIP]
 > Having description is optional in csv format.

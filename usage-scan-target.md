@@ -8,7 +8,7 @@ Once you have added the targets, you can perform the scan on the targets. Scan c
     - [Periodic Scan](#periodic-scan)
     - [Clocked Scan ](#clocked-scan)
 
-Initiating the scan in reNgine-ng is a simple and straightforward process. If you have already defined the [Targets](usage-targets) and a Secator runner (scan, workflow, or tasks), see [Secator](usage-secator) and [Secator Subscan](usage-secator-subscan).
+Initiating the scan in reNgine-ng is a simple and straightforward process. If you have already defined the [Targets](usage-targets) and a Secator runner (scan, workflow, or tasks), see [Secator](usage-secator) and [Secator Subscan](usage-secator-subscan). The effective scan parameters (profiles, threads, proxy, etc.) are resolved from organization → scope → target; you can **override** them in the Quick Scan or Schedule wizard for that run. See [Scan parameters](usage-scan-params).
 
 ### ⚡ Quick Scan
 
