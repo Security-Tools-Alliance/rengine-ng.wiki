@@ -19,9 +19,16 @@ Click **Add New Scope**. You will need:
 - **Description** — optional.
 - **Targets** — select the targets that belong to this scope.
 - **Scan parameters** — optional overrides (threads, rate limit, proxy, profiles, etc.) that apply to all targets in this scope unless overridden at target or scan level.
-- **Workers** — optional list of **allowed** Secator workers for this scope. Only these workers (plus **Local**) can be chosen in the **Run on worker** dropdown when starting a scan for a target in this scope. If you leave Workers empty, only **Local** is available for scans in this scope. See [Secator Workers](usage-worker).
+- **Allow Local worker** — when checked, the reNgine server (Local) is in the allowed workers list for this scope. Uncheck to restrict scans to remote workers only.
+- **Workers** — list of **allowed** remote Secator workers. Together with **Allow Local worker**, this defines the only workers that can be chosen in the **Run on worker** dropdown for targets in this scope. See [Secator Workers](usage-worker).
+- **Default worker** — when the scope has **two or more** allowed options (Local + at least one remote, or several remote workers), you can choose which worker is pre-selected by default in the scan form. If not set, Local is used as the default.
 
-On **Scope add** and **Scope update**, when you change the **Workers** multi-select, the **Run on worker** dropdown in the Advanced config block updates in real time: it shows only Local plus the workers you have just selected. That way you cannot set a default worker in scan parameters that is not in the allowed list.
+**Allowed list rules:**
+- **No workers** (Allow Local unchecked and no remote workers): the system still uses **Local only** so that scans can run; the dropdown shows only Local.
+- **One allowed option** (Local only or a single remote worker): that option is automatically selected and the dropdown shows only that choice.
+- **Two or more options**: the **Default worker** field appears; the chosen default is shown in Effective params and pre-selected when starting a scan.
+
+On **Scope add** and **Scope update**, when you change **Allow Local worker** or the **Workers** multi-select, the **Run on worker** dropdown in Advanced config updates in real time. The **Default worker** row is shown or hidden depending on whether there are at least two allowed options.
 
 ![](static/usage/scope_add.png)
 
