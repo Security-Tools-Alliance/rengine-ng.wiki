@@ -99,7 +99,7 @@ When starting a Secator scan (single domain, multiple, scheduled, or from an org
 - **Local (this server)**: Run on the reNgine-ng server (default).
 - **&lt;Worker name&gt;**: Run on the selected remote worker. reNgine-ng will sync the required custom configs, push the job and runner script, and run the scan via SSH (`docker exec` in the container). Results are reported back via the API.
 
-Only **active** workers appear in the list.
+Only **active** workers appear in the list. The list is **restricted by scope**: if the target belongs to a scope that has **Workers** configured (see [Scopes](usage-scope)), the dropdown shows only **Local** plus those allowed workers. If the scope has no workers, only **Local** is offered. This ensures scans for a scope run only on workers you have explicitly allowed for that scope. On Organization or Target add (no scope), all active workers are listed.
 
 For **subscans** (modal from Scan detail, Subdomains, or Target summary), open **Advanced config** in the subscan modal to see **Run on worker**: you can choose Local or a specific worker for that subscan. The worker used is shown in the subscan history and on the scan detail page.
 

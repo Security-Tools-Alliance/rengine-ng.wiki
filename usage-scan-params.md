@@ -50,13 +50,23 @@ Profiles are the same as in [Secator](usage-secator#-performance-profiles): e.g.
 
 ## Effective parameters display
 
-On Scope and Target pages (and in the scan launch flow), the UI can show **effective** parameters: the value that will be used and its **source** (target, scope, organization, or default). That helps you see what is inherited and what overrides what.
+On Scope and Target pages (and in the scan launch flow), the UI can show **effective** parameters: the value that will be used and its **source** (target, scope, organization, or default). That helps you see what is inherited and what overrides what. The **worker** (Run on worker) is also shown there: it reflects the chosen worker override, the scope’s allowed workers, or "Local" by default. When you change the worker in the form, the effective block updates in real time (AJAX).
 
 ![](static/usage/scan_params_effective.png)
+
+## Worker (Run on worker) and scope restriction
+
+The **Run on worker** dropdown in the Scan parameters block (Advanced config) lets you choose **Local** or a remote Secator worker for that run. The list of workers offered is **restricted by scope**:
+
+- **Scope / Target / Start scan / Subscan**: If the target belongs to a scope that has **Workers** configured (allowed workers), the dropdown shows only **Local** plus those allowed workers (ordered by name). If the scope has no workers, only **Local** is offered.
+- **Organization / Target add (no scope)**: All active workers are listed (no restriction).
+
+So you cannot select a worker that is not in the scope’s allowed list. The backend ignores any `worker_id` that is not in the scope’s workers when starting a scan. See [Secator Workers](usage-worker) and [Scopes](usage-scope).
 
 ## Summary
 
 - **One schema** for Organization, Scope, Target, and scan launch.
 - **Override by level**: user override → target → scope → organization → default.
 - **Configure once** at org or scope for many targets, or **override per target** or **per scan** when needed.
+- **Worker (Run on worker)** is restricted by scope: only workers allowed on the scope (or Local) can be chosen; the effective params block shows the effective worker and updates when you change the selection.
 - For profile and execution details, see [Secator](usage-secator) and [Scanning targets](usage-scan-target).

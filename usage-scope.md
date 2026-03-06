@@ -19,7 +19,9 @@ Click **Add New Scope**. You will need:
 - **Description** — optional.
 - **Targets** — select the targets that belong to this scope.
 - **Scan parameters** — optional overrides (threads, rate limit, proxy, profiles, etc.) that apply to all targets in this scope unless overridden at target or scan level.
-- **Workers** — optional list of Secator workers to use for scans in this scope (see [Secator Workers](usage-worker)).
+- **Workers** — optional list of **allowed** Secator workers for this scope. Only these workers (plus **Local**) can be chosen in the **Run on worker** dropdown when starting a scan for a target in this scope. If you leave Workers empty, only **Local** is available for scans in this scope. See [Secator Workers](usage-worker).
+
+On **Scope add** and **Scope update**, when you change the **Workers** multi-select, the **Run on worker** dropdown in the Advanced config block updates in real time: it shows only Local plus the workers you have just selected. That way you cannot set a default worker in scan parameters that is not in the allowed list.
 
 ![](static/usage/scope_add.png)
 

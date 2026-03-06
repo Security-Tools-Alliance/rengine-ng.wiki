@@ -239,31 +239,6 @@ Or use Django admin:
 - ✅ **Secure**: Uses environment variables for secrets
 - ✅ **Simple**: Minimal configuration required
 
-## Verification Checklist
-
-### Pre-deployment Checks
-- [ ] `django-allauth` added to dependencies
-- [ ] OAuth buttons appear on login page (Google, GitHub, Microsoft)
-- [ ] Clicking each OAuth button redirects to correct provider
-- [ ] After authorizing, user is redirected back to reNgine-ng
-- [ ] New user account is created automatically
-- [ ] User is logged in and redirected to onboarding page
-- [ ] Existing users can link OAuth accounts via admin panel
-- [ ] All enabled providers work correctly
-- [ ] Traditional login (username/password) still works
-- [ ] "Sign in with Google" button appears on login page
-- [ ] Clicking Google button redirects to Google OAuth consent screen
-- [ ] After authorizing, user is redirected back to reNgine-ng
-- [ ] New user account is created automatically
-- [ ] User is logged in and redirected to onboarding page
-- [ ] Existing users can link Google account via admin panel
-
-### Security Checks
-- [ ] OAuth credentials stored in environment variables (not hardcoded)
-- [ ] Redirect URIs configured correctly in Google Cloud Console
-- [ ] HTTPS enabled in production
-- [ ] `DOMAIN_NAME` set correctly for production
-
 ## Adding More OAuth Providers
 django-allauth supports 50+ providers. To add another provider:
 
