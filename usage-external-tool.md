@@ -79,4 +79,6 @@ Click on `Add New Tool` button.
     You can use the combinations of the above syntax and also you can use any other command-line argument that your tool supports.
 
 
-To use this tool, simply use this toolname on Scan Engine `uses_tools` section.
+> **Historical note:** The following sentence described the old (removed) behaviour. It is kept for reference only. In 3.0+, tools are provided by Secator; there is no "Scan Engine" or "uses_tools" configuration.
+>
+> ~~To use this tool, simply use this toolname on Scan Engine `uses_tools` section.~~

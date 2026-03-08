@@ -13,10 +13,10 @@ To upload your Wordlists, on the top navigation menu, click on Engine and then W
 > [!NOTE]
 >  "Fields"
 > * **Wordlist Name**: The Wordlist name for you to identify.
-> * **Short Name**: The short name is automatically generated, though you can change it. The short name is used to reference the wordlist in **Secator workflows and tasks** or in legacy engine configuration.
+> * **Short Name**: The short name is automatically generated, though you can change it. The short name is used to reference the wordlist in **Secator workflows and tasks**. For legacy scan data (consultation only), it was also used in legacy engine configuration.
 > * Upload your wordlist in txt file format.
 
-Wordlists are used in **Secator workflows and tasks** (and in the Scan Engine section). See [Usage Secator](usage-secator) for details.
+Wordlists are used in **Secator workflows and tasks**. In the UI, the Engine → Wordlists section also lets you manage wordlists; those referenced by legacy scans (view-only in 3.0) remain visible for consultation. See [Usage Secator](usage-secator) for details.
 
 > [!TIP]
 > "Common Wordlists"
@@ -27,4 +27,4 @@ Wordlists are used in **Secator workflows and tasks** (and in the Scan Engine se
 
 > [!TIP]
 > "Default Wordlist"
-> reNgine-ng also has a default wordlist (deepmagic top 5000 prefix), which can be referenced in Secator workflows/tasks or legacy engines using `wordlist: default`
+> reNgine-ng also has a default wordlist (deepmagic top 5000 prefix), which can be referenced in Secator workflows/tasks (or in legacy scan config, for consultation) using `wordlist: default`

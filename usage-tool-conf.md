@@ -12,5 +12,5 @@ GF supports json templates while nuclei allows only YAML to be uploaded.
 ![](static/usage/tool_settings.png)
 
 > [!CAUTION]
-> "Visit Secator / Scan Engine section"
-> Once you have uploaded custom patterns or templates, visit the [Secator](usage-secator) / Scan Engine section for how to use them in Secator workflows and tasks.
+> "Using patterns and templates"
+> Once you have uploaded custom patterns or templates, see the [Secator](usage-secator) section for how to use them in Secator workflows and tasks. (The "Scan Engine" area in the UI is legacy and kept for consultation only.)

@@ -1,5 +1,7 @@
 # 🔧 reNgine-ng Troubleshooting Guide
 
+From **reNgine-ng 3.0**, scans are run by **Secator** (workflows, scans, tasks); the old Celery-based scan engine is no longer used. Legacy scan and subscan results remain visible in the UI for **consultation only**. Sections below that refer to **Celery** or the **rengine-celery** container apply to 2.x or historical setups only.
+
 ## 📑 Table of Contents
 - [General Troubleshooting Tips](#general-troubleshooting-tips)
 - [Common Issues and Solutions](#common-issues-and-solutions)
@@ -84,7 +86,7 @@ exit
 ## 🗄️ Celery (archived)
 [↑ Back to top](#table-of-contents)
 
-> **Note:** The following sections apply to Celery-based worker setups. Kept for reference for existing deployments.
+> **Note:** As of 3.0, reNgine-ng no longer uses Celery for scans; Secator runs all new scans. The following sections apply only to **2.x or legacy** Celery-based worker setups. Kept for reference when troubleshooting old deployments or when viewing Legacy scan history.
 
 ### 🔴 Celery Permission Errors
 
@@ -249,7 +251,7 @@ If this triggers scans correctly but cron does not, the cron daemon may not be r
 
 **6. Verify schedules in the UI**
 
-In **Targets** or **Scan Engine**, confirm that the schedule is **enabled** and that **next run** is in the future (or past, if it should have run). For periodic schedules, the next run is computed from the frequency; for clocked (one-off) schedules, it is the chosen date/time.
+In **Targets** or **Engine** (legacy scan engine section, consultation only in 3.0), confirm that the schedule is **enabled** and that **next run** is in the future (or past, if it should have run). For periodic schedules, the next run is computed from the frequency; for clocked (one-off) schedules, it is the chosen date/time.
 
 **7. Check web container logs**
 

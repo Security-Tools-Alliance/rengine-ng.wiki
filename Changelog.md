@@ -4,6 +4,12 @@ This page lists changes to the **rengine-ng wiki documentation** (structure, pag
 
 ---
 
+### 📝 Deprecated / Legacy (Secator) – Clarification pass
+
+Documentation updated to state clearly that the **Legacy scan system** is no longer used and is kept for **consultation only**: old scan and subscan results remain visible in the UI, but **no new Legacy scans or subscans can be started**; new scans use Secator only. Changes: [usage-scan-engine](usage-scan-engine), [usage-subscan](usage-subscan) (explicit "consultation only"); [usage-external-tool](usage-external-tool) (historical note on removed "Scan Engine / uses_tools"); [usage-wordlist](usage-wordlist) (Engine → Wordlists and legacy engine wording); [usage-roles_perms](usage-roles_perms) ("Secator configuration" instead of "scan engines"); [Support](Support) (3.0 intro, Celery archived note, volume-permission note for 3.0 container names); [ref-datatables-api-filters](ref-datatables-api-filters) (filter_scan_engine: Secator vs Legacy; listScanEngines legacy-only); [usage-tool-conf](usage-tool-conf) (Scan Engine as legacy); [Usage](Usage) (SubScan → Secator, Legacy Subscan as consultation only; Legacy Scan Engine label).
+
+---
+
 ### 🔧 Workers – Display, deploy validation, and subscan worker choice
 
 - **Worker column**: The worker that ran a scan (or "Local") is shown in **Scan History**, **Subscan History**, on the **Scan detail** page, and in the **Recent scan history** table on the scan engine detail page.

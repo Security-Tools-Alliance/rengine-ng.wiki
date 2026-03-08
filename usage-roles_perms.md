@@ -18,7 +18,7 @@ You can assign below mentioned roles.
 
 ## Available Roles
 
-  - Sys Admin: Sys Admin is a super user that has permission to modify system and scan related configurations, scan engines, create new users, add new tools etc. Super user can initiate scans and subscans effortlessly.
+  - Sys Admin: Sys Admin is a super user that has permission to modify system and scan-related configuration, **Secator configuration** (workflows, scans, tasks), create new users, and manage wordlists etc. Super user can initiate scans and subscans effortlessly.
 
   - Penetration Tester: Penetration Tester will be allowed to modify and initiate scans and subscans, add or update targets, etc. A penetration tester will not be allowed to modify system configurations. A penetration tester will also not be able to add or modify users.
 
