@@ -92,7 +92,7 @@ The wrapper script `run_scheduled_scans.sh` runs `manage.py run_scheduled_scans`
 
 ### 📊 Scan Status
 
-reNgine-ng has 5 different scan status.
+reNgine-ng has 5 different scan statuses for **scan history** (per target):
 
 > [!TIP]
 >  "Scan Status"
@@ -101,3 +101,5 @@ reNgine-ng has 5 different scan status.
 > * **Pending**: The target is currently on pending mode. reNgine-ng can scans targets in parallel, suppose when there are more than 4 targets being scanned at a time, the 5th target goes into pending mode. Once the scan is completed, the 5th scan automatically goes into **Scanning** mode.
 > * **Aborted**: The scan has been force stopped by the user.
 > * **Failed**: The scan has been failed.
+
+In **Scan Activity** (subscans / tasks), a task can also show **Skipped** when it was not run (e.g. target type not compatible with that task). This does not affect the overall scan status above.

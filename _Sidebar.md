@@ -16,6 +16,7 @@
 * [[LLM & GPU Support|usage-llm-gpu]] - AI-powered analysis and GPU acceleration
 * [[Dependencies]] - Information about used third-party libraries and tools
 * [[DataTables API filters|datatables-api-filters]] - DataTables list endpoints: filter query parameters and semantics
+* [[Using the API|usage-api]] - API keys, authentication, Burp Suite
 * [[Security]] - Security best practices and reporting issues
 * [[Support]] - Troubleshooting guide and common issues
 * [[Changelog]] - Complete changelog

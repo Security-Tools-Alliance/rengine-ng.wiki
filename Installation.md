@@ -191,6 +191,20 @@ Updating is as simple as running the following command:
 
 </details>
 
+<details>
+
+<summary>Upgrade from 2.x to 3.0 (Secator)</summary>
+
+Version 3.0 switches to a **Secator-first** architecture. Major changes:
+
+- **Scan engine**: All new scans use **Secator** (workflows, tasks, scans). The legacy YAML scan engine and "Tools Arsenal" (adding external tools) are **removed**; see [Usage Secator](usage-secator) and [Legacy Scan Engine (archived)](usage-scan-engine).
+- **Celery**: Celery Beat is no longer used for scheduling; scans are triggered by a **CRON** job in the web container. See [Scanning targets – How scheduling works](usage-scan-target#%EF%B8%8F-how-scheduling-works-for-operators).
+- **Workers**: Secator workers use **SSH** (no shared Redis). Deploy and manage them from **Scan Engine** → **Workers**; see [Secator Workers](usage-worker) and [install-worker](install-worker).
+
+**Before upgrading:** Back up your database (e.g. `make db-backup`). Review [Usage Secator](usage-secator) and [Scan parameters](usage-scan-params). After upgrade, create or select Secator workflows/scans when starting a scan; legacy scan configurations remain visible for historical data only.
+
+</details>
+
 ## 🗑️ Uninstalling reNgine-ng
 
 Uninstall script for reNgine-ng is provided with project.

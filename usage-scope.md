@@ -34,6 +34,10 @@ On **Scope add** and **Scope update**, when you change **Allow Local worker** or
 
 After saving, the scope appears in the list. You can edit it or open its detail page to see targets and effective parameters.
 
+## Delete a scope
+
+From **Targets** → **Scopes**, the scope list has an **Actions** column with a **Delete** button (trash icon) on each row. Click it and confirm; the scope is then permanently removed. Targets that were in the scope are **not** deleted—only their association to that scope is removed. Scan parameters and worker rules defined on the scope are no longer applied to those targets.
+
 ## Scope and scan parameters
 
 Scan parameters set on a scope act as defaults for every target in that scope. Targets and the scan launch form can override them. See [Scan parameters](usage-scan-params) for the full hierarchy (organization → scope → target → launch override).
