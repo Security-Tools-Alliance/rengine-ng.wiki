@@ -1,10 +1,10 @@
-# Interesting Subdomains
+# ⭐ Interesting Subdomains
 
 reNgine-ng can identify interesting subdomains based on certain keywords. While some of the keywords come by default, you also have an option to enter custom keywords, that are likely to be your interest.
 
 ![](static/usage/interesting.png)
 
-## Adding keywords
+## 🏷️ Adding keywords
 
 On the top navigation menu, click on Engine and then click on Interesting Lookup. You can now add interesting keywords on **custom keywords** section.
 

@@ -1,8 +1,8 @@
-# Multiple Users, Roles and Permissions
+# 👥 Multiple Users, Roles and Permissions
 
 Roles and Permissions! Begining reNgine-ng 2.0, we've taken your web application reconnaissance to a whole new level of control and security. Now, you can assign distinct roles to your team members—Sys Admin, Penetration Tester, and Auditor—each with precisely defined permissions to tailor their access and actions within the reNgine-ng ecosystem.
 
-## Adding Users
+## ➕ Adding Users
 You can add users from **Admin Settings** menu.
 
 > [!CAUTION]

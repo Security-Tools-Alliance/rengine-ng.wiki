@@ -2,7 +2,7 @@
 
 Scan parameters control how Secator runs: concurrency (threads, rate limit), timeouts, retries, proxy, user agent, custom request headers, redirect behaviour, crawl depth, and **profiles** (general, speed, evasion, network). The same set of options can be defined at **Organization**, **Scope**, and **Target** level, and overridden when you **launch a scan**. This page describes the hierarchy and where to configure them.
 
-## Precedence (priority chain)
+## 📊 Precedence (priority chain)
 
 When a scan runs, the effective value for each parameter is resolved in this order (highest priority first):
 

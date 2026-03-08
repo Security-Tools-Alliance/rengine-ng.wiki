@@ -1,10 +1,10 @@
-# Rules and skills reference
+# 📜 Rules and skills reference
 
 The reNgine-ng repository contains **Cursor rules** (`.cursor/rules/*.mdc`) and **skills** (`.cursor/skills/`) so that AI assistants (Cursor, Claude) follow project conventions and centralizations. This page lists them and when to use them.
 
 ---
 
-## Rules (`.cursor/rules/`)
+## 📌 Rules (`.cursor/rules/`)
 
 | Name | File | When it applies | Main topics |
 |------|------|-----------------|-------------|

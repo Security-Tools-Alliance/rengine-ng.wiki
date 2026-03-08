@@ -1,3 +1,5 @@
+# 🗄️ Adding External Tools (deprecated)
+
 > [!WARNING]
 > **Deprecated / Removed as of v3.0.0**
 >

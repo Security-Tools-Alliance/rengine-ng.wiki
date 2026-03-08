@@ -1,4 +1,4 @@
-# Installing reNgine-ng on VPS
+# 🌐 Installing reNgine-ng on VPS
 
 The installation steps for installing reNgine-ng on any VPS should be very similar. An example using DigitalOcean is given below.
 

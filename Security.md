@@ -1,4 +1,6 @@
-## Introduction
+# 🔒 Security
+
+## 🔐 Introduction
 
 Security Researchers, welcome onboard!
 

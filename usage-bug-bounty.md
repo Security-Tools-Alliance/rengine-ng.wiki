@@ -1,8 +1,8 @@
-# Automatic Vulnerability Reporting to Bug Bounty Platforms
+# 🐛 Automatic Vulnerability Reporting to Bug Bounty Platforms
 
 reNgine-ng automatically sends vulnerability report to the Bug Bounty Platforms which the target belongs to, if it finds Critical or High vulnerability.
 
-## Platforms
+## 📋 Platforms
 
 reNgine-ng supports the following Bug Bounty Platforms:
 

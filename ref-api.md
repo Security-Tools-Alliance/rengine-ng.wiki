@@ -1,10 +1,10 @@
-# API (developer reference)
+# 🔌 API (developer reference)
 
 Technical reference for developers: the reNgine-ng REST API is built with **Django REST Framework (DRF)**. It is used by the web frontend and by external tools (Burp Suite, scripts). For end-user API key management and usage, see [Using the API](usage-api).
 
 ---
 
-## Authentication
+## 🔐 Authentication
 
 - **Header:** `Authorization: Api-Key <your_api_key>`
 - Requests authenticated with an API key do **not** require a CSRF token.

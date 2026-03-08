@@ -1,4 +1,4 @@
-# Generating PDF Report
+# 📄 Generating PDF Report
 
 reNgine-ng supports downloading PDF reports. You can either download `Full Scan Report` or `Reconnaissance Report` or `Vulnerability Report`.
 

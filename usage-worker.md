@@ -1,8 +1,8 @@
-# Using Secator Workers
+# 👷 Using Secator Workers
 
 This page describes how to manage Secator workers from the reNgine-ng UI: view their status, deploy new workers, refresh, sync configs, disable, or remove them, and run scans on a chosen worker. Workers operate in **SSH mode** (no Redis): reNgine-ng launches scans via SSH by running a Python script inside the worker container.
 
-## Where to find Workers
+## 📍 Where to find Workers
 
 Go to **Scan Engine** → **Workers**. You need permission to modify scan configurations.
 

@@ -1,4 +1,4 @@
-# Developer guide
+# 👩‍💻 Developer guide
 
 This section is for **contributors** working on the reNgine-ng codebase (backend, frontend, tests). After version 3.0, the project relies on **concepts and centralizations** that must be respected; this guide describes where to find the rules and how to use **AI-assisted coding** (Cursor / Claude) with the rules and skills in the repository.
 
@@ -6,7 +6,7 @@ For general contribution workflow (issues, branching, commits, code style, Ruff,
 
 ---
 
-## Contents
+## 📑 Contents
 
 - [Concepts and centralizations (3.0)](dev-concepts-3.0) — Scan config, DataTables, logging, Secator, scheduling, and the single-source modules to use.
 - [DataTables (backend and frontend)](dev-datatables) — Backend helpers, frontend modules, filters, column maps, and checklist for adding tables or columns.

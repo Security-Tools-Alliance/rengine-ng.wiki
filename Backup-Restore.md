@@ -1,6 +1,6 @@
-# Backup & Restore reNgine-ng
+# 💾 Backup & Restore reNgine-ng
 
-## Simple database backup/restore (recommended)
+## 📦 Simple database backup/restore (recommended)
 
 You can backup and restore the PostgreSQL data directory in one command from the project root. Backups are stored in the `backup/` folder (ignored by git) with a timestamp so they are never overwritten.
 

@@ -1,4 +1,4 @@
-# Using Remote Database with reNgine-ng
+# 🗄️ Using Remote Database with reNgine-ng
 
 If you plan to use remote database please follow the instructions. An example using DigitalOcean Managed database is below:
 

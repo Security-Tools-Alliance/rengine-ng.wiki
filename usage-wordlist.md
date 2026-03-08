@@ -1,3 +1,5 @@
+# 📋 Wordlist
+
 ## 📋 Wordlist
 
 Tools like [dirsearch](https://github.com/maurosoria/dirsearch) or amass uses wordlist to bruteforce the directories or subdomains. reNgine-ng provides the opton to upload your own wordlists.

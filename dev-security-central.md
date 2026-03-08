@@ -1,10 +1,10 @@
-# Security centralization
+# 🔒 Security centralization
 
 Security-sensitive behaviour (paths, logging, URLs, XSS, exceptions) is **centralized** in specific modules. Do not reimplement or bypass these; use the listed helpers and follow the rule `rengine-ng-security.mdc`.
 
 ---
 
-## Paths (path traversal / uncontrolled path)
+## 📁 Paths (path traversal / uncontrolled path)
 
 - **Module**: `reNgine.core.path` and `reNgine.core.validators`.
 - **Helpers**:

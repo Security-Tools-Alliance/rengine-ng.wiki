@@ -1,8 +1,8 @@
-# Using the reNgine-ng API
+# 🔑 Using the reNgine-ng API
 
 You can call the reNgine-ng API from scripts, external tools, or Burp Suite using **user API keys**. This page describes how to create and use them. For programmatic access (pagination, filters), the API supports standard query parameters; see [DataTables API filters](ref-datatables-api-filters) for list endpoints. For a full list of endpoints by category (projects, scans, recon results, Secator, tools), see [API reference (full, by category)](ref-api-reference).
 
-## API key management
+## 📋 API key management
 
 ### Where to find it
 

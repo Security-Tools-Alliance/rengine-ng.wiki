@@ -1,4 +1,4 @@
-# Organization tagging on reNgine-ng
+# 🏢 Organization tagging on reNgine-ng
 
 reNgine-ng supports tagging multiple targets to an organization. This allows you to initiate the scan for all targets at once, filter the scan results, and set **organization-level scan parameters** (threads, rate limit, proxy, Secator profiles, etc.) that apply as defaults to all targets in that organization. Scope and target can override these; see [Scan parameters](usage-scan-params).
 

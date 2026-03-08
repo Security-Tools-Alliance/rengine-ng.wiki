@@ -1,8 +1,8 @@
-# PgBouncer – Connection pooler for PostgreSQL
+# 🏊 PgBouncer – Connection pooler for PostgreSQL
 
 reNgine-ng includes **PgBouncer** by default to pool database connections between the web application and PostgreSQL. You can disable or tune it; this page describes the benefits, how it works, and how to configure it.
 
-## Why use PgBouncer?
+## ❓ Why use PgBouncer?
 
 * **Limit open connections to PostgreSQL**  
   Each Uvicorn worker and each background thread (e.g. Secator sync, deploy, scan launch) can open its own DB connection. Under load, the total number of connections can approach or exceed PostgreSQL’s `max_connections` (often 100). PgBouncer keeps a **fixed pool** of real connections to Postgres and multiplexes many client connections over that pool.

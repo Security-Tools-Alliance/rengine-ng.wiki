@@ -1,6 +1,6 @@
-# Blogs and Videos Published by the community
+# 🎬 Blogs and Videos Published by the community
 
-## Community Published Blogs
+## 📝 Community Published Blogs
 
 | Blog                                                         | Publisher               | Language |
 |--------------------------------------------------------------|-------------------------|----------|

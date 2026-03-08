@@ -1,10 +1,10 @@
-# Concepts and centralizations (3.0)
+# 🧩 Concepts and centralizations (3.0)
 
 Version 3.0 introduced clear **concepts and centralizations**: a single place for scan parameters, DataTables, paths, logging, and HTML escaping. This page summarizes what to use and what not to duplicate.
 
 ---
 
-## Scan config
+## ⚙️ Scan config
 
 - **Hierarchy**: User override (at scan launch) → Target → Scope → Organization → defaults. Only keys present at a lower level override the level above.
 - **Single schema**: Organization, Scope, Target, and ScanHistory share the same `scan_config` JSONField (profiles, threads, rate_limit, timeout, retries, delay, proxy, user_agent, request_headers, follow_redirect, depth, extra_config).

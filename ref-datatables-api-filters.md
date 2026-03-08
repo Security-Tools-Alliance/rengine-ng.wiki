@@ -1,4 +1,4 @@
-# DataTables API filter query parameters
+# 🔍 DataTables API filter query parameters
 
 **Technical reference** for developers and integrators: optional query parameters accepted by server-side DataTables list endpoints. The frontend sends them via `ajax.data` using `buildDatatableFilterPayload(selectIdsToParamNames)`, where `selectIdsToParamNames` comes from the view context (e.g. `FILTER_CONTEXT_*` in `api.helpers.datatables`).
 
@@ -6,7 +6,7 @@
 
 ---
 
-## Endpoint → parameters
+## 📋 Endpoint → parameters
 
 | Endpoint (API / ViewSet) | Query parameter | Type | Semantics | UI select id |
 |--------------------------|-----------------|------|-----------|--------------|

@@ -1,10 +1,10 @@
-# AI-assisted coding (Cursor / Claude)
+# 🤖 AI-assisted coding (Cursor / Claude)
 
 The reNgine-ng repository includes **rules** and **skills** so that AI assistants (Cursor, Claude) follow project conventions and centralizations. Using them helps keep generated code consistent with paths, DataTables, scan config, logging, and security rules.
 
 ---
 
-## Where rules and skills live
+## 📂 Where rules and skills live
 
 - **Rules**: `.cursor/rules/*.mdc` in the rengine-ng repository root.
 - **Skills**: `.cursor/skills/` (e.g. `rengine-ng-context` with `SKILL.md` and reference files).

@@ -1,8 +1,8 @@
-# Scopes in reNgine-ng
+# 🎯 Scopes in reNgine-ng
 
 A **Scope** groups targets within an **organization** and lets you define shared scan parameters (threads, rate limit, proxy, profiles, etc.) and optionally assign **workers**. Use scopes for a bug bounty program, an engagement (internal, external, OSINT, red team), or any logical grouping. The effective scan parameters for a target are resolved from organization → scope → target; see [Scan parameters](usage-scan-params).
 
-## Where to find Scopes
+## 📍 Where to find Scopes
 
 Go to **Targets** (top menu) → **Scopes**. From there you can list scopes, add a new one, or open a scope to edit it or view its detail.
 

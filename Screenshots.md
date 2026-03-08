@@ -1,6 +1,6 @@
-# Screenshots
+# 📸 Screenshots
 
-## General Usage
+## 🖼️ General Usage
 
 <img src="https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/.github/screenshots/general-usage.gif">
 

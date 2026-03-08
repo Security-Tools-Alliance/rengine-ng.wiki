@@ -1,4 +1,4 @@
-# reNgine-ng settings
+# ⚙️ reNgine-ng settings
 
 reNgine-ng allows you to cleanup your scan results or just delete all the screenshots. This is because, most of us run reNgine-ng on VPS and are limited by storage space.
 

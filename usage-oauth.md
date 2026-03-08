@@ -1,8 +1,8 @@
-# OAuth Authentication Setup Guide
+# 🔐 OAuth Authentication Setup Guide
 
 This guide explains how to enable OAuth authentication in reNgine-ng using multiple providers: Google, GitHub, Microsoft, and generic OAuth2.
 
-## Setup Instructions
+## 📋 Setup Instructions
 
 ### Step 1: Install Dependencies
 Pull the latest Docker images or build them locally:

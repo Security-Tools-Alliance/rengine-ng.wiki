@@ -1,10 +1,10 @@
-# Development mode (dev_up) and debugging
+# 🐛 Development mode (dev_up) and debugging
 
 `make dev_up` starts the stack with the **development override** (`docker-compose.dev.yml`): ports are exposed on the host, step debugging (debugpy) and auto-reload are enabled. Use this for local development and debugging; do **not** use it in production.
 
 ---
 
-## Exposed ports (host)
+## 🔌 Exposed ports (host)
 
 All ports are bound to `127.0.0.1` on the host so only local tools can connect.
 

@@ -1,8 +1,8 @@
-# Deploying Secator Workers (Remote, SSH mode)
+# 👷 Deploying Secator Workers (Remote, SSH mode)
 
 This guide explains how to deploy Secator workers on remote machines (VPS, internal networks) so reNgine-ng can run scans on them. Workers operate in **SSH mode**: no Redis, no Celery. reNgine-ng connects via SSH to deploy, sync custom configs to `~/.secator/templates/`, and run each scan by executing a Python script inside the worker container. Results are sent back to reNgine-ng via the API (Secator hooks).
 
-## Overview
+## 📋 Overview
 
 - **reNgine-ng** runs the web UI, API, and database; it does not use Redis for worker task distribution.
 - **Secator workers** run in Docker on remote hosts. The container runs in **CLI-only** mode (e.g. `sleep infinity`). reNgine-ng uses **SSH** to deploy, sync configs, and run scans via `docker exec` in the container.

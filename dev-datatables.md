@@ -1,10 +1,10 @@
-# DataTables (backend and frontend)
+# 📊 DataTables (backend and frontend)
 
 All DataTables in reNgine-ng use **server-side processing** and a single set of backend and frontend helpers. This page describes where everything lives and what to update when adding or changing tables, columns, or filters.
 
 ---
 
-## Backend (`web/api/helpers/datatables/`)
+## 🔧 Backend (`web/api/helpers/datatables/`)
 
 | File | Role |
 |------|------|

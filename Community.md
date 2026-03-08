@@ -1,6 +1,6 @@
-# reNgine-ng Community
+# 👥 reNgine-ng Community
 
-## Discord Server
+## 💬 Discord Server
 
 ### Guidelines for using Discord:
 

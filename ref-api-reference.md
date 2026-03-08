@@ -1,10 +1,10 @@
-# API reference (full, by category)
+# 📚 API reference (full, by category)
 
 Exhaustive reference of the reNgine-ng REST API for integrators and tools that rely on reNgine-ng for reconnaissance. Base URL: `<deployment_base_url>/api/`. Authentication: [API (developer reference)](ref-api) and [Using the API](usage-api). For DataTables list endpoints, pagination and filter parameter names are in [DataTables API filters](ref-datatables-api-filters).
 
 ---
 
-## 1. Authentication and base
+## 1. 🔐 Authentication and base
 
 - **Header:** `Authorization: Api-Key <your_api_key>`. No CSRF when using API key.
 - **Base URL:** `https://<host>/api/`

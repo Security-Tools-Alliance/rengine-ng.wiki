@@ -1,10 +1,10 @@
-# Make and commands (developer reference)
+# ⚙️ Make and commands (developer reference)
 
 Reference of **Make targets** commonly used when developing reNgine-ng. Run `make help` from the repository root for the full list. For contribution workflow (Ruff, pre-commit), see the repository [CONTRIBUTING.md](https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/CONTRIBUTING.md) and the wiki [Contributing](Contributing).
 
 ---
 
-## Tests
+## 🧪 Tests
 
 | Target | Description |
 |--------|-------------|

@@ -1,4 +1,4 @@
-# Wiki documentation changelog
+# 📝 Wiki documentation changelog
 
 This page lists changes to the **rengine-ng wiki documentation** (structure, pages, and content). For product changes see the main repository [CHANGELOG](https://github.com/Security-Tools-Alliance/rengine-ng/blob/master/CHANGELOG.md).
 

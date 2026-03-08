@@ -1,4 +1,6 @@
-## Backwards Compatibility Check
+# 🔄 Backwards compatibility
+
+## 📋 Backwards Compatibility Check
 
 Please ensure backwards compatibility before updating reNgine-ng.
 

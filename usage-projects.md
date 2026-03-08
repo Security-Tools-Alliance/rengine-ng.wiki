@@ -1,4 +1,4 @@
-# Projects
+# 📁 Projects
 reNgine-ng 2.1 introduces powerful project management features that enable you to efficiently organize your web application reconnaissance efforts while maintaining strict access control. With this feature, you can create distinct project spaces, each tailored to a specific purpose, such as personal bug bounty hunting, client engagements, or any other specialized recon task.
 
 Each project has its own:
@@ -20,7 +20,7 @@ The project-based access control allows administrators to:
 
 It's like having multiple secure instances of reNgine-ng running, with complete data isolation between projects and granular user access control. This ensures that sensitive reconnaissance data remains accessible only to authorized team members.
 
-## What is shared across projects?
+## 🔗 What is shared across projects?
 
 - Scan Engines
 - Tools and configurations
