@@ -198,10 +198,48 @@ Updating is as simple as running the following command:
 Version 3.0 switches to a **Secator-first** architecture. Major changes:
 
 - **Scan engine**: All new scans use **Secator** (workflows, tasks, scans). The legacy YAML scan engine and "Tools Arsenal" (adding external tools) are **removed**; see [Usage Secator](usage-secator) and [Legacy Scan Engine (archived)](usage-scan-engine).
-- **Celery**: Celery Beat is no longer used for scheduling; scans are triggered by a **CRON** job in the web container. See [Scanning targets – How scheduling works](usage-scan-target#%EF%B8%8F-how-scheduling-works-for-operators).
+- **Celery**: Celery Beat is no longer used for scheduling; scheduled scans are run by a **loop inside the web container** (no separate cron daemon). See [Scanning targets – How scheduling works](usage-scan-target#%EF%B8%8F-how-scheduling-works-for-operators).
 - **Workers**: Secator workers use **SSH** (no shared Redis). Deploy and manage them from **Scan Engine** → **Workers**; see [Secator Workers](usage-worker) and [install-worker](install-worker).
 
 **Before upgrading:** Back up your database (e.g. `make db-backup`). Review [Usage Secator](usage-secator) and [Scan parameters](usage-scan-params). After upgrade, create or select Secator workflows/scans when starting a scan; legacy scan configurations remain visible for historical data only.
+
+### Upgrade procedure (2.x → 3.0)
+
+1. **Back up the database** (from the reNgine-ng repo root):
+
+   ```bash
+   make db-backup
+   ```
+
+2. **Run the update script** as root from the repository root:
+
+   ```bash
+   sudo ./scripts/update.sh
+   ```
+
+   The script will:
+   - Compare the current version with the latest release (or the remote branch if you are not on `master`).
+   - Ask whether to proceed, then prompt for **install type** (pre-built images or build from source) and whether to **re-apply local changes** after the update.
+   - Stop services (`make down`), stash local changes, run `git pull`, then re-run itself in post-update mode.
+   - In post-update mode: start or build services (`make up` or `make build_up`), **merge `.env` with `.env-dist`** (add any missing keys; `POSTGRES_HOST` and `POSTGRES_PORT` are taken from `.env-dist` so PgBouncer is used when configured), wait for the web container, **ensure the Secator API key** is set in `.env` (generates one if missing or still the placeholder), load Secator components, and optionally re-apply your stashed changes.
+
+3. **Non-interactive upgrade** (e.g. from cron or CI):
+
+   ```bash
+   sudo ./scripts/update.sh -n
+   ```
+
+   Use environment variables to control behaviour: `RENGINE_UPDATE_INSTALL_TYPE=source` or `pre-built`, `RENGINE_UPDATE_APPLY_CHANGES=y` or `n`. To force an update when the version is not older than the latest release (e.g. when testing a branch), add `--force`.
+
+4. **If the update fails** during post-update steps (e.g. after `git pull`), you can retry only the post-update phase without pulling again:
+
+   ```bash
+   sudo ./scripts/update.sh --resume
+   ```
+
+5. **Log file:** The run writes a single log to `logs/rengine_update_YYYY-MM-DD_HHMMSS.log`. If you report an issue, attach this file.
+
+After a successful upgrade, the **Secator API key** is stored in `.env` under `SECATOR_ADDONS_API_KEY`. It is used by the web app and by Secator workers; do not remove or change it unless you regenerate it manually (e.g. `make shell` then `python3 manage.py generate_secator_api_key --recreate --show-key`).
 
 </details>
 

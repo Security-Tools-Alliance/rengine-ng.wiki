@@ -4,6 +4,20 @@ This page lists changes to the **rengine-ng wiki documentation** (structure, pag
 
 ---
 
+### 📝 2026-03 – Documentation sync with feature/secator-integration (week of 2026-03-09)
+
+Documentation updated to match recent commits on `feature/secator-integration`:
+
+- **Installation**: Scheduled scans are run by a **loop inside the web container** (no separate cron daemon); wording corrected from "CRON job" to reflect the current implementation.
+- **Make and commands** ([ref-make](ref-make)): New **Secator** section documenting `secator-init`, `secator-key`, `secator-load`, `secator-check`, `secator-health`. New **Update check** section for `make update-check`.
+- **Scan parameters** ([usage-scan-params](usage-scan-params)): Explicit list of hardware-tier speed profiles (desktop, desktop_advanced, nuc, powerful, raspberry, vps) and when to use them.
+- **Scopes** ([usage-scope](usage-scope)): New **Initiating scan on scope** section — start a scan for all targets in a scope from **Targets** → **Scopes** → **Start scan**.
+- **Secator Tag routing** ([ref-secator-tag-routing](ref-secator-tag-routing)): New **Out-of-scope and synthetic IDs** subsection explaining that out-of-scope findings receive a synthetic ID and are not persisted.
+
+**Validation:** Re-read updated pages against the listed commits; confirm Installation (scheduling), ref-make (Secator and update-check targets), and scope/scan-params wording match the current code. For future syncs, use this changelog entry as a checklist (installation, Make, scan params, scope, Secator tag routing).
+
+---
+
 ### 📝 Deprecated / Legacy (Secator) – Clarification pass
 
 Documentation updated to state clearly that the **Legacy scan system** is no longer used and is kept for **consultation only**: old scan and subscan results remain visible in the UI, but **no new Legacy scans or subscans can be started**; new scans use Secator only. Changes: [usage-scan-engine](usage-scan-engine), [usage-subscan](usage-subscan) (explicit "consultation only"); [usage-external-tool](usage-external-tool) (historical note on removed "Scan Engine / uses_tools"); [usage-wordlist](usage-wordlist) (Engine → Wordlists and legacy engine wording); [usage-roles_perms](usage-roles_perms) ("Secator configuration" instead of "scan engines"); [Support](Support) (3.0 intro, Celery archived note, volume-permission note for 3.0 container names); [ref-datatables-api-filters](ref-datatables-api-filters) (filter_scan_engine: Secator vs Legacy; listScanEngines legacy-only); [usage-tool-conf](usage-tool-conf) (Scan Engine as legacy); [Usage](Usage) (SubScan → Secator, Legacy Subscan as consultation only; Legacy Scan Engine label).

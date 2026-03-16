@@ -67,6 +67,28 @@ Both use a **direct** PostgreSQL connection (not via PgBouncer) to avoid transac
 
 ---
 
+## Secator
+
+| Target | Description |
+|--------|-------------|
+| `make secator-init` | Initialize Secator: generate API key (if missing) and load all components (tasks, profiles, workflows, scans). |
+| `make secator-key` | Generate or show Secator API key only. Use `poetry run python3 manage.py generate_secator_api_key --recreate --show-key` in the web container to regenerate. |
+| `make secator-load` | Load Secator components (tasks, profiles, workflows, scans) via `load_secator_all`. Run after adding custom workflows or profiles (e.g. in `web/config/profiles/`) or when the Secator package is updated. |
+| `make secator-check` | Check Secator configuration and status (validates API key and setup). |
+| `make secator-health` | Test the Secator findings API health. Uses `SECATOR_ADDONS_API_KEY` from `.env`. Override the URL with `SECATOR_HEALTH_URL=https://your-rengine.example.com/api/secator/health/`. |
+
+These targets require the web container to be running. The API key is stored in `.env` as `SECATOR_ADDONS_API_KEY`.
+
+---
+
+## Update check
+
+| Target | Description |
+|--------|-------------|
+| `make update-check` | Run the centralized update check (compares current version with latest release). Uses the same logic as `scripts/update.sh` for version comparison. |
+
+---
+
 ## Other
 
 - **`make help`** — List all targets and options.

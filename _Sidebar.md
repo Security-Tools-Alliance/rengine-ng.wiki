@@ -31,6 +31,7 @@
 * [[API reference (full, by category)|ref-api-reference]] - Exhaustive endpoint list for integrators
 * [[Make and commands|ref-make]] - Make targets for tests, Ruff, backup, dev, migrations
 * [[Development mode (dev_up) and debugging|ref-dev-up]] - Ports, step debug (debugpy), DBeaver, Redis
+* [[Secator Tag routing|ref-secator-tag-routing]] - How Secator Tag findings are routed to models (whois, gf, getasn, etc.)
 
 ### Community
 ----

@@ -23,7 +23,7 @@ Only keys **present** at a lower level override the level above. If you set only
 | **Target** | **Targets** → Add/Edit target | Per-target overrides (e.g. different proxy or rate limit). |
 | **Scan launch** | Quick Scan or Schedule Scan wizard | One-off override for that run (profiles, threads, proxy, etc.). |
 
-On Organization, Scope, and Target forms you get a **Scan parameters** block: scalar options (threads, rate limit, timeout, retries, delay, proxy, user agent, request headers, follow redirect, depth) and **Secator profiles** (general, speed, evasion, network). The same block appears when starting a scan, where it acts as the user override.
+On Organization, Scope, and Target forms you get a **Scan parameters** block (also referred to as **Advanced configuration** in the UI): scalar options (threads, rate limit, timeout, retries, delay, proxy, user agent, request headers, follow redirect, depth) and **Secator profiles** (general, speed, evasion, network). The same block appears when starting a scan, where it acts as the user override. Within each category (speed, evasion, general, network), only **one** profile can be selected at a time (e.g. one speed profile: either a built-in like Polite or a hardware-tier profile like Raspberry). Unchecking all profiles for a level is saved correctly: the stored config no longer has profiles at that level and the next load shows no profile selected.
 
 ## Parameters (scan_config schema)
 
@@ -44,13 +44,17 @@ All four levels share the same schema. Keys:
 | `profiles` | object | Secator profiles per category: `general`, `speed`, `evasion`, `network`. |
 | `extra_config` | object | Additional key-value options for Secator. |
 
-Profiles are the same as in [Secator](usage-secator#-performance-profiles): e.g. **general** (passive, active, full), **speed** (polite, paranoid, aggressive, insane), **evasion** (stealth, sneaky, tor), **network** (all_ports, http_headless, http_record).
+Profiles are the same as in [Secator](usage-secator#-performance-profiles): e.g. **general** (passive, active, full), **speed** (polite, paranoid, aggressive, insane), **evasion** (stealth, sneaky, tor), **network** (all_ports, http_headless, http_record). reNgine-ng also provides **hardware-tier** speed profiles in `web/config/profiles/` for various hardware configurations: **desktop**, **desktop_advanced**, **nuc**, **powerful**, **raspberry**, **vps**. Use these when you want to cap concurrency or rate for low-resource machines (e.g. Raspberry) or tune for dedicated nodes (e.g. NUC, VPS).
+
+**Profile merge by category:** Profiles are merged **per category** along the chain. Only a profile of the **same category** replaces the parent's. For example, if the organization sets speed = Polite and the scope adds evasion = Stealth, the effective result is speed = Polite (from org) and evasion = Stealth (from scope). If the scope then sets speed = Aggressive, only the speed category is overridden; evasion stays Stealth. So adding a profile in one category does not remove profiles from other categories defined at a parent level.
+
+**Profile param inheritance:** When a selected profile does not define a given parameter (e.g. a speed profile that has no `threads` in its opts), the effective value for that parameter comes from the **first profile in the chain** (override → target → scope → organization) that defines it. For example, if the organization uses a speed profile that sets `threads: 2` and the scope overrides speed with a profile that does not set threads, the effective threads remain 2 (from the organization's profile), not the application default.
 
 ![](static/usage/scan_params.png)
 
 ## Effective parameters display
 
-On Scope and Target pages (and in the scan launch flow), the UI can show **effective** parameters: the value that will be used and its **source** (target, scope, organization, or default). That helps you see what is inherited and what overrides what. The **worker** (Run on worker) is also shown there: it reflects the chosen worker override, the scope’s allowed workers, or "Local" by default. When you change the worker in the form, the effective block updates in real time (AJAX).
+On Scope and Target pages (and in the scan launch flow), the **Current effective values** block shows the value that will be used for each parameter and its **source** (scan, target, scope, organization, profile, or default). When the value comes from a **profile**, the badge indicates whether it is from the current level's profile (**profile**) or from an **ascendant** (e.g. **org (polite)**, **scope (stealth)**); the badge colour matches the level (organization, scope, target). The **Profiles:** line at the bottom lists the effective profile per category (e.g. speed: raspberry, evasion: stealth); each badge uses the **category colour** (speed = blue, evasion = grey, general = cyan, network = green) and the tooltip indicates the source level (e.g. "From organization") when relevant. That helps you see what is inherited and what overrides what. The **worker** (Run on worker) is also shown there: it reflects the chosen worker override, the scope’s allowed workers, or "Local" by default. When you change the form (worker, profiles, or scalar params), the effective block updates in real time (AJAX).
 
 ![](static/usage/scan_params_effective.png)
 
@@ -65,8 +69,9 @@ You cannot select a worker that is not in the scope’s allowed list; the backen
 
 ## Summary
 
-- **One schema** for Organization, Scope, Target, and scan launch.
-- **Override by level**: user override → target → scope → organization → default.
-- **Configure once** at org or scope for many targets, or **override per target** or **per scan** when needed.
+- **One schema** for Organization, Scope, Target, and scan launch; the **Scan parameters** (Advanced configuration) block is the same at all four levels.
+- **Override by level**: user override → target → scope → organization → default. **Profiles** are merged by category: only the same category overrides (e.g. scope speed replaces org speed; org evasion is kept).
+- **Profile param inheritance**: if the selected profile does not define a parameter, the value is taken from the first profile in the chain that does (so parent profile opts are inherited).
+- **Configure once** at org or scope for many targets, or **override per target** or **per scan** when needed. Unchecking all profiles at a level is persisted correctly.
 - **Worker (Run on worker)** is restricted by scope: only workers allowed on the scope (or Local) can be chosen; the effective params block shows the effective worker and updates when you change the selection.
 - For profile and execution details, see [Secator](usage-secator) and [Scanning targets](usage-scan-target).

@@ -1,6 +1,6 @@
 # 🎯 Targets in reNgine-ng
 
-A **Target** is any scannable entity you want to run recon on: a hostname, an IP or CIDR range, a URL, an organization name, a username, a filename, a slug, or a generic string. Having at least one target is required to run a scan. Domains and subdomains discovered by scans are **results** (findings) linked to the target via scan history—they are not targets themselves. You can group targets in [Scopes](usage-scope) and tag them to [Organizations](usage-organization). Each target can have optional **scan parameters** (threads, rate limit, proxy, profiles, etc.) that override scope and organization defaults; see [Scan parameters](usage-scan-params).
+A **Target** is any scannable entity you want to run recon on: a hostname, an IP or CIDR range, a URL, an organization name, a username, a filename, a slug, or a generic string. Having at least one target is required to run a scan. Domains and subdomains discovered by scans are **results** (findings) linked to the target via scan history—they are not targets themselves. You can group targets in [Scopes](usage-scope) and tag them to [Organizations](usage-organization). Each target can have optional **scan parameters** (in the **Advanced configuration** block: threads, rate limit, proxy, profiles, etc.) that override scope and organization defaults; profiles are merged by category. See [Scan parameters](usage-scan-params).
 
 To manage targets, go to the top menu **Targets** → **Targets**, then click **Add Targets**.
 
