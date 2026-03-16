@@ -100,6 +100,12 @@ PgBouncer pools database connections so that the web app and background threads 
 
 [PgBouncer – benefits, configuration and documentation links](install-pgbouncer)
 
+## Redis – Production host configuration
+
+Redis is used for WebSockets (Channels), Celery broker/result backend, and optional cache. On production hosts, enable memory overcommit (sysctl) so Redis does not crash or restart under load.
+
+[Redis – sysctl and production stability](install-redis)
+
 ## 🔧 Deploying Secator workers on remote hosts
 
 To run scans on remote machines (VPS, internal network), you can deploy Secator workers that connect to your reNgine-ng Redis and API.

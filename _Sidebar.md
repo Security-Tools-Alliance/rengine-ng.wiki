@@ -9,6 +9,7 @@
 ### Advanced Usage
 ----
 * [[PgBouncer (DB pooler)|install-pgbouncer]] - PostgreSQL connection pooler (enabled by default): benefits and configuration
+* [[Redis (production)|install-redis]] - Host sysctl (vm.overcommit_memory) and Redis stability in production
 * [[Secator (Scan Engine)|usage-secator]] - Secator workflows, tasks, scans and profiles
 * [[Scan parameters|usage-scan-params]] - Scan config hierarchy (org, scope, target, launch override)
 * [[Scopes (usage)|usage-scope]] - Group targets and set shared scan parameters
