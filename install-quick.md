@@ -78,6 +78,10 @@
     * **AUTHORITY_PASSWORD**: SSL Authority Password
     * **COMPANY**: Company Name to generate SSL to
     * **DOMAIN_NAME**: Domain where reNgine-ng is going to be installed
+
+    > [!WARNING]
+    > To prevent "CSRF verification failed" errors, set **DOMAIN_NAME** in `.env` to the hostname or domain you use to access reNgine-ng (e.g. `localhost`, `rengine-ng.example.com`, or your server IP). Do not leave the default placeholder if you access the app via a different host.
+
     * **COUNTRY_CODE, STATE, CITY**: SSL Speciffc
 
     * **POSTGRES_DB**: DB name for Postgres <small>(Making changes is Optional)</small>

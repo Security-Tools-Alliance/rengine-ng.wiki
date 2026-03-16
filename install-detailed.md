@@ -35,6 +35,9 @@ At the end of the installation process, reNgine-ng is up
 **reNgine-ng can now be accessed from <https://127.0.0.1>, https://your_local_address or if you're on the VPS https://your_vps_ip_address**
 It should be displayed at the end of the install process.
 
+> [!WARNING]
+> To prevent "CSRF verification failed" errors, set **DOMAIN_NAME** in your `.env` to the hostname or domain you use to access reNgine-ng (e.g. `127.0.0.1`, `localhost`, or your VPS hostname). The value must match how you reach the application in the browser.
+
 ### Registering an account
 
 You will need to create a username and password in order to login to the reNgine-ng. To register reNgine-ng, please run the following command

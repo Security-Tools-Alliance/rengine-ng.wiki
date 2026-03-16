@@ -114,6 +114,9 @@ To run scans on remote machines (VPS, internal network), you can deploy Secator 
 > [Please ensure backwards compatibility before updating reNgine-ng.](install-backward-compatibility)
 
 > [!WARNING]
+> **DOMAIN_NAME and CSRF:** Set **DOMAIN_NAME** in `.env` to the hostname or domain you use to access reNgine-ng (e.g. your server hostname or IP). If it does not match the URL you use in the browser, you may get "CSRF verification failed" errors. After updating, verify or adjust `DOMAIN_NAME` before using the web interface.
+
+> [!WARNING]
 > Just like the major release 2.0, reNgine-ng is not backwards compatible. This is due to many changes added in reNgine-ng and to skip worrying about django migrations and other configuration issues, sometimes (some major releases) may not be backwards compatible.
 >
 > In this case, please do not update/upgrade reNgine-ng. Please perform a fresh installation.
@@ -165,8 +168,7 @@ Updating is as simple as running the following command:
 1. Go to your reNgine-ng root directory and run the update script.
 
     ```bash
-    cd scripts
-    sudo ./update.sh
+    sudo scripts/update.sh
     ```
 
 2. If your version is up to date you will see the following screen and update will finished
