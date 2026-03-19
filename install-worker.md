@@ -1,11 +1,18 @@
-# 👷 Deploying Secator Workers (Remote, SSH mode)
+# 👷 Deploying Secator Workers (Remote: SSH and Pull-Agent)
 
-This guide explains how to deploy Secator workers on remote machines (VPS, internal networks) so reNgine-ng can run scans on them. Workers operate in **SSH mode**: no Redis, no Celery. reNgine-ng connects via SSH to deploy, sync custom configs to `~/.secator/templates/`, and run each scan by executing a Python script inside the worker container. Results are sent back to reNgine-ng via the API (Secator hooks).
+This guide explains how to deploy Secator workers on remote machines (VPS, internal networks) so reNgine-ng can run scans on them. Workers can operate in:
+
+- **SSH execution mode**: reNgine-ng connects via SSH to deploy, sync custom configs to `~/.secator/templates/`, and run scans via `docker exec`.
+- **HTTPS pull-agent mode**: the worker polls reNgine-ng for queued commands and executes them locally (no inbound SSH required for scan execution).
+
+No Redis task queue is required for worker execution in either mode.
 
 ## 📋 Overview
 
 - **reNgine-ng** runs the web UI, API, and database; it does not use Redis for worker task distribution.
-- **Secator workers** run in Docker on remote hosts. The container runs in **CLI-only** mode (e.g. `sleep infinity`). reNgine-ng uses **SSH** to deploy, sync configs, and run scans via `docker exec` in the container.
+- **Secator workers** run in Docker on remote hosts.
+- In **SSH mode**, reNgine-ng drives execution via SSH.
+- In **pull-agent mode**, the worker calls reNgine-ng API and pulls jobs (run/revoke) over HTTPS.
 
 ![](static/worker/install-architecture.png)
 
@@ -28,14 +35,17 @@ On the **remote machine** where the worker will run:
 
 - **Docker** installed
 - **Docker Compose** (v2 plugin: `docker compose`) or legacy **docker-compose** (standalone). reNgine-ng's automated deploy will try both: first `docker compose`, then `docker-compose`, and use whichever is available.
-- Network access **from the worker container** to reNgine-ng API (e.g. 443 or 8000). No Redis required. No inbound ports are required on the worker; all communication is outbound (API) or initiated by reNgine-ng (SSH from reNgine-ng to the worker host).
+- Network access **from the worker container** to reNgine-ng API (e.g. 443 or 8000).
+- No Redis required.
+- Inbound SSH is required only for SSH-driven deployment/operations.
+- In pull-agent execution mode, scan execution itself is outbound-only from the worker to reNgine-ng.
 
 ## Deployment options
 
 You can deploy a worker in two ways:
 
 1. **From the reNgine-ng UI** (recommended): Scan Engine → Workers → **Add Worker**. Fill in the form (name, SSH host, port, user, key or password, deploy path) and save. The worker appears in the list. Click **Deploy** on that row to have reNgine-ng copy the compose file and generated `.env` to the remote host and start the container via SSH. The `.env` will have broker/backend empty (SSH mode).
-2. **Manually**: Copy the compose file and `.env-dist.worker` to the remote machine, configure `.env` (API only; leave Redis vars empty), then start the stack yourself (see [Manual deployment](#manual-deployment) below).
+2. **Manually**: download the worker **tar.gz bundle** from the workers list, extract it on the remote host, configure `.env`, then start the stack yourself (see [Manual deployment](#manual-deployment) below).
 
 ---
 
@@ -77,22 +87,24 @@ You can deploy a worker in two ways:
 
 ---
 
-## Manual deployment
+## Manual deployment (bundle tar.gz)
 
 If you prefer to deploy without the UI (e.g. no SSH from reNgine-ng to the host):
 
-### Step 1: Copy files to the remote machine
+### Step 1: Download and copy the bundle
 
-From your reNgine-ng project root (or the repo):
+From **Workers** list, click **Download bundle**. You get a `worker-*.tar.gz` archive containing compose, `.env`, scripts, optional pull-agent files, templates, and README.
+
+Copy it to the remote machine, then extract:
 
 ```bash
-scp docker/docker-compose.worker.yml user@remote-machine:~/
-scp .env-dist.worker user@remote-machine:~/.env
+scp worker-*.tar.gz user@remote-machine:~/
+ssh user@remote-machine "mkdir -p /opt/secator-worker && tar -xzf ~/worker-*.tar.gz -C /opt/secator-worker"
 ```
 
-### Step 2: Configure the `.env` on the remote machine
+### Step 2: Configure `.env` on the remote machine
 
-Edit `~/.env` on the remote host. **Redis is not used** in SSH mode; only API variables are required:
+Edit `/opt/secator-worker/.env` (or your deploy path). **Redis is not used** for worker execution.
 
 ```bash
 # Redis – NOT used in SSH mode; leave empty or commented
@@ -114,7 +126,7 @@ docker exec rengine-web-1 poetry run python3 manage.py generate_secator_api_key 
 
 ### Step 3: Start the worker
 
-On the remote machine, from the directory where you placed the files (e.g. `~/`):
+On the remote machine, from the extraction directory (example: `/opt/secator-worker`):
 
 Try **Docker Compose v2** first:
 
@@ -130,7 +142,12 @@ docker-compose -f docker-compose.worker.yml up -d
 
 ### Step 4: Verify
 
-Check that the container is running. The container runs `sleep infinity`; reNgine-ng will run scans via SSH (`docker exec` with a Python script). To verify API reachability from reNgine-ng, add the worker in the UI (Scan Engine → Workers → Add Worker) with the same host and deploy path, then click **Refresh**. reNgine-ng will run `wget` inside the container against the health URL.
+Check that the container is running. Then:
+
+- In SSH mode, reNgine-ng executes scans via SSH (`docker exec` with a Python script).
+- In pull-agent mode, the worker polls the API and executes queued run/revoke commands.
+
+To verify reachability from reNgine-ng, use **Refresh** in the workers list (API health probe from inside the container).
 
 ```bash
 # With Docker Compose v2
@@ -164,6 +181,17 @@ Custom workflows, scans, tasks, and profiles must be on the worker in `~/.secato
 | `SECATOR_ADDONS_API_KEY` | System API key from reNgine-ng | From main `.env` |
 | `SECATOR_ADDONS_API_FORCE_SSL` | Force HTTPS for API | `false` |
 | `SECATOR_WORKER_CONTAINER_NAME` | Optional container name (when running multiple workers on same host) | `secator-worker` (default) |
+| `RENGINE_PULL_AGENT_ENABLED` | Enable pull-agent execution mode | `true` / `false` |
+| `RENGINE_WORKER_ID` | Worker ID used by pull-agent API calls | numeric id |
+| `RENGINE_WORKER_PULL_TOKEN` | Pull-agent bearer token | generated by reNgine-ng |
+| `RENGINE_PULL_API_BASE_URL` | reNgine API base URL for pull endpoints | `https://rengine.example.com/api` |
+| `RENGINE_PULL_SSL_VERIFY` | Verify TLS certificate for pull-agent HTTP calls | `true` / `false` |
+| `RENGINE_PULL_POLL_INTERVAL` | Poll interval (seconds) between claim loops | `5` |
+| `RENGINE_PULL_TIMEOUT` | HTTP timeout per request (seconds) | `120` |
+| `RENGINE_PULL_MAX_CONSECUTIVE_FAILURES` | Max consecutive pull failures before agent exits | `12` |
+| `RENGINE_PULL_FAILURE_BACKOFF_MAX_DELAY` | Backoff cap for claim failures (seconds) | `300` |
+| `RENGINE_PULL_JOB_TIMEOUT` | Max run_job subprocess runtime (seconds) | `86400` |
+| `RENGINE_PULL_REVOKE_WAIT_SECONDS` | Max revoke subprocess runtime (seconds) | `90` |
 
 ---
 
@@ -181,9 +209,74 @@ Custom workflows, scans, tasks, and profiles must be on the worker in `~/.secato
 
 - **Deployment aborted: SECATOR_ADDONS_API_KEY is missing or not configured**: Set `SECATOR_ADDONS_API_KEY` in the reNgine-ng server `.env` (or Django settings) to a valid key before deploying. Generate one with `docker exec rengine-web-1 poetry run python3 manage.py generate_secator_api_key --recreate --show-key`. Do not leave it empty or set to the default placeholder.
 - **Invalid deploy path**: The deploy path must be an absolute path with at least two segments (e.g. `/opt/secator-worker`). Paths like `/`, `/var`, or paths containing shell metacharacters (`;`, `$`, backticks, etc.) are rejected. Use a path such as `/opt/worker` or `/home/user/secator-worker`.
-- **Worker API unreachable after Refresh**: Ensure the container can reach reNgine-ng. From the host: `docker exec <container_name> wget --no-check-certificate -q -O - https://your-rengine/api/secator/health/`. Check `SECATOR_ADDONS_API_URL` and `SECATOR_ADDONS_API_KEY` in the deployed `.env`.
+- **Worker API unreachable after Refresh**: Ensure the container can reach reNgine-ng. From the host: `docker exec <container_name> wget --no-check-certificate -q -O - https://your-rengine/api/secator/health/`. Check API settings in `.env`.
 - **Deploy or restart failure with generic message**: The deploy and restart modals now show normalized error details (e.g. docker compose output) when a step fails. Check the log in the modal for the exact reason (e.g. port in use, image pull failure).
 - **Scan not starting on worker**: Check reNgine-ng logs for SSH or `docker exec` errors. Use **Sync configs** so the worker has the required custom templates.
 - **`docker compose` or `docker-compose` not found**: Install Docker Compose v2 plugin or the standalone `docker-compose` binary on the remote host; reNgine-ng's deploy tries both automatically.
+- **Pull-agent keeps exiting**: check `RENGINE_WORKER_ID`, `RENGINE_WORKER_PULL_TOKEN`, and `RENGINE_PULL_API_BASE_URL`. Persistent 401/403 or repeated HTTP/JSON failures will eventually stop the pull-agent loop. The container keeps `secator` alive, but pull execution is disabled until config is fixed and process restarted.
 
-For more details and advanced setups (multiple workers per host, resource limits), see the project docs: `docker/WORKER_DEPLOYMENT.md` in the rengine-ng repository.
+---
+
+## Additional worker configuration
+
+### Secator installed with pipx (worker container Python)
+
+If Secator is installed via **pipx** inside the worker container, the system `python` may not see the `secator` module. Configure reNgine-ng so the runner uses the pipx venv Python:
+
+```bash
+SECATOR_WORKER_CONTAINER_PYTHON=/root/.local/share/pipx/venvs/secator/bin/python
+```
+
+Adjust the path if the container user is not root (for example: `~/.local/share/pipx/venvs/secator/bin/python` for a non-root user).
+
+### Container path differs from host
+
+If the path where scripts are visible **inside the container** is different from the deploy path on the host (for example: host `/home/rengine/secator-worker` is `/home/secator/secator-worker` inside the container), set:
+
+```bash
+SECATOR_WORKER_CONTAINER_SCRIPT_BASE=/home/secator/secator-worker
+```
+
+Scripts are still uploaded to `deploy_path/scripts/` on the host; the command run via `docker exec` uses `SECATOR_WORKER_CONTAINER_SCRIPT_BASE/scripts/` so the container can find the files.
+
+### Tunnel mode details
+
+When the worker uses **SSH tunnel** to reach the API, the tunnel client process runs inside the **reNgine-ng web container** and starts a reverse tunnel (e.g. `ssh -R 0.0.0.0:port:target_host:443`).
+
+You must ensure `sshd_config` on the tunnel target host allows binding to `0.0.0.0` (set `GatewayPorts yes`).
+
+Set `RENGINE_TUNNEL_TARGET_HOST` on the reNgine-ng side to control where the tunnel forwards:
+
+- **Docker deployment**: nginx runs in the `proxy` container. Use `RENGINE_TUNNEL_TARGET_HOST=proxy` (default).
+- **Bare metal / single host**: nginx listens on localhost. Use `RENGINE_TUNNEL_TARGET_HOST=localhost`.
+
+---
+
+## Maintenance
+
+These commands operate on the remote host where the worker is deployed:
+
+- **Update image**
+
+```bash
+docker-compose -f docker-compose.worker.yml pull && docker-compose -f docker-compose.worker.yml up -d
+```
+
+- **Logs**
+
+```bash
+docker-compose -f docker-compose.worker.yml logs -f
+```
+
+- **Stop**
+
+```bash
+docker-compose -f docker-compose.worker.yml down
+```
+
+---
+
+## Support
+
+- GitHub issues: https://github.com/Security-Tools-Alliance/rengine-ng/issues
+- Wiki: https://github.com/Security-Tools-Alliance/rengine-ng/wiki

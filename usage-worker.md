@@ -1,6 +1,13 @@
 # 👷 Using Secator Workers
 
-This page describes how to manage Secator workers from the reNgine-ng UI: view their status, deploy new workers, refresh, sync configs, disable, or remove them, and run scans on a chosen worker. Workers operate in **SSH mode** (no Redis): reNgine-ng launches scans via SSH by running a Python script inside the worker container.
+This page describes how to manage Secator workers from the reNgine-ng UI: view their status, deploy new workers, refresh, sync configs, disable, or remove them, and run scans on a chosen worker.
+
+Workers support two execution paths:
+
+- **SSH execution mode**: reNgine-ng launches scans via SSH (`docker exec` in the worker container).
+- **HTTPS pull-agent mode**: the worker polls reNgine-ng API and executes queued commands locally.
+
+No Redis task queue is required for worker execution.
 
 ## 📍 Where to find Workers
 
@@ -52,7 +59,7 @@ After saving, you are redirected to the workers list. **SECATOR_ADDONS_API_KEY**
 
 ### Download bundle
 
-In the workers list, the **Download bundle** button (download icon) gives you a ZIP file containing everything needed to deploy the worker manually on a host: docker-compose file, `.env` template, optional entrypoint, and a README. Use this when you prefer to set up the worker by hand (e.g. copy the bundle to the host and run docker compose) instead of using the **Deploy** action over SSH. See [install-worker](install-worker) for manual deployment steps.
+In the workers list, the **Download bundle** button (download icon) gives you a **tar.gz** archive containing everything needed to deploy the worker manually on a host: docker-compose file, `.env`, optional entrypoint, pull-agent files, and a README. Use this when you prefer to set up the worker by hand (e.g. copy the bundle to the host and run docker compose) instead of using the **Deploy** action over SSH. Manual deployment steps are documented in [install-worker](install-worker) (the bundle README also points there).
 
 ### Check connection
 
@@ -97,7 +104,9 @@ If SSH fails (e.g. host unreachable), the worker record is still deleted and the
 When starting a Secator scan (single domain, multiple, scheduled, or from an organization), open **Advanced config** and use the **Run on worker** dropdown:
 
 - **Local (this server)**: Run on the reNgine-ng server (default).
-- **&lt;Worker name&gt;**: Run on the selected remote worker. reNgine-ng will sync the required custom configs, push the job and runner script, and run the scan via SSH (`docker exec` in the container). Results are reported back via the API.
+- **&lt;Worker name&gt;**: Run on the selected remote worker.
+  - SSH execution mode: reNgine-ng syncs configs and runs via SSH (`docker exec`).
+  - Pull-agent mode: reNgine-ng enqueues run/revoke commands; the worker pulls and executes them via API.
 
 Only **active** workers appear in the list. The list is **restricted by scope**: the scope’s **allowed workers** are defined by **Allow Local worker** (checkbox) and **Workers** (multi-select); see [Scopes](usage-scope). The dropdown shows only those options. If you do not pick a worker when starting a scan, the scope’s **default worker** is used (one allowed option → that one; two or more → the scope’s Default worker setting, or Local). On Organization or Target add (no scope), all active workers are listed.
 
@@ -107,7 +116,12 @@ For **subscans** (modal from Scan detail, Subdomains, or Target summary), open *
 
 ## Stopping a scan on a worker
 
-The **Stop scan** and **Stop subscan** buttons in the UI work for scans running on a remote worker as well as on the local server. reNgine-ng uses the runner’s `celery_id` (synchronized via the API). For a scan on a remote worker, reNgine-ng connects over SSH and runs the standalone script in **revoke** mode inside the container, which performs the same Secator revoke as for a local run. No shared Redis and no process kill; the same revocation mechanism is used in both cases.
+The **Stop scan** and **Stop subscan** buttons in the UI work for scans running on a remote worker as well as on the local server.
+
+- SSH execution mode: reNgine-ng uses SSH and runs the revoke script in the container.
+- Pull-agent mode: reNgine-ng enqueues a revoke command; the worker executes it after claim.
+
+No shared Redis and no process kill; the same revoke semantics are preserved.
 
 ---
 
@@ -127,7 +141,7 @@ Each scan execution is represented by one or more **runners** (workflow/scan/tas
 | **Sync configs**     | Push all custom workflows/scans/tasks/profiles to the worker’s `~/.secator/templates/`. |
 | **Refresh**          | Re-check SSH/container and API (wget inside container); list updates (including via WebSocket). |
 | **Disable**          | Mark worker inactive; remote container is left running. |
-| **Download bundle**  | Get a ZIP with compose, `.env`, README, etc. to deploy the worker manually on a host. |
+| **Download bundle**  | Get a tar.gz with compose, `.env`, README, etc. to deploy the worker manually on a host. |
 | **Delete**           | Stop and remove container and deployed files on the host, then remove the worker from reNgine-ng. |
 | **Stop scan / Stop subscan** | Stops a running scan or subscan; for remote workers, reNgine-ng runs the script in revoke mode in the container (same Secator revoke as local). |
 
