@@ -125,6 +125,65 @@ No shared Redis and no process kill; the same revoke semantics are preserved.
 
 ---
 
+## Pull-agent runtime debugging
+
+When a worker is in **HTTPS pull-agent mode**, the process can be healthy (claim/checkin OK) while the inner run command is stuck or returning errors on stderr only.
+
+Recent pull-agent logs now include:
+
+- claim lifecycle: empty queue heartbeat (`204`) and command claim (`200`)
+- command execution lifecycle: `run_job started`, subprocess start/heartbeat/finish, `complete ok/failed`
+- stderr visibility: stderr is logged even when return code is `0`
+- payload snapshots: one text file per received command payload
+
+### Where to read pull-agent logs
+
+From the worker host:
+
+```bash
+docker compose -f docker-compose.worker.yml logs -f secator-worker
+```
+
+Look for lines such as:
+
+- `claim received command_id=... kind=run_job`
+- `run_job started ... execution_mode=...`
+- `subprocess still running elapsed=...`
+- `run_job stderr command_id=... output=...`
+- `complete ok command_id=... ok=True`
+
+### Payload snapshot files (one file per command)
+
+By default, payload dumps are written to:
+
+- `/home/secator/scripts/pull_payloads`
+
+Each file contains:
+
+- timestamp
+- command id
+- command kind (`run_job` / `revoke`)
+- full JSON payload
+
+This is useful to replay exactly what reNgine-ng sent.
+
+### Manual replay from worker host
+
+1. Pick a payload snapshot file in `pull_payloads/`.
+2. Use the command shown in logs (`run_job invoke ... cmd=...`) or run:
+
+```bash
+/home/secator/.local/share/pipx/venvs/secator/bin/python \
+  /home/secator/scripts/run_secator_job.py \
+  /home/secator/scripts/job_<command_uuid>.json
+```
+
+If the command hangs, pull-agent emits a heartbeat every 30s:
+
+- `subprocess still running elapsed=...`
+
+---
+
 ## Runners per worker
 
 Each scan execution is represented by one or more **runners** (workflow/scan/task). When a scan runs on a worker, the runners are linked to that worker. From the worker list you can open a **worker detail** view to see the list of runners that are (or were) running on that worker.

@@ -192,6 +192,9 @@ Custom workflows, scans, tasks, and profiles must be on the worker in `~/.secato
 | `RENGINE_PULL_FAILURE_BACKOFF_MAX_DELAY` | Backoff cap for claim failures (seconds) | `300` |
 | `RENGINE_PULL_JOB_TIMEOUT` | Max run_job subprocess runtime (seconds) | `86400` |
 | `RENGINE_PULL_REVOKE_WAIT_SECONDS` | Max revoke subprocess runtime (seconds) | `90` |
+| `RENGINE_PULL_AGENT_LOG_LEVEL` | Pull-agent logger level | `INFO` |
+| `RENGINE_PULL_AGENT_LOG_FILE` | Pull-agent dedicated log file path | `/home/secator/scripts/rengine_pull_agent.log` |
+| `RENGINE_PULL_DEBUG_PAYLOADS_DIR` | Directory where one payload snapshot file is written per claimed command | `/home/secator/scripts/pull_payloads` |
 
 ---
 
@@ -214,6 +217,16 @@ Custom workflows, scans, tasks, and profiles must be on the worker in `~/.secato
 - **Scan not starting on worker**: Check reNgine-ng logs for SSH or `docker exec` errors. Use **Sync configs** so the worker has the required custom templates.
 - **`docker compose` or `docker-compose` not found**: Install Docker Compose v2 plugin or the standalone `docker-compose` binary on the remote host; reNgine-ng's deploy tries both automatically.
 - **Pull-agent keeps exiting**: check `RENGINE_WORKER_ID`, `RENGINE_WORKER_PULL_TOKEN`, and `RENGINE_PULL_API_BASE_URL`. Persistent 401/403 or repeated HTTP/JSON failures will eventually stop the pull-agent loop. The container keeps `secator` alive, but pull execution is disabled until config is fixed and process restarted.
+- **Pull-agent claims commands but “nothing happens”**:
+  - confirm claim/checkin are present in proxy logs (`/pull/claim/`, `/pull/checkin/`)
+  - read worker logs and search for:
+    - `run_job started ...`
+    - `subprocess starting ...`
+    - `subprocess still running ...` (heartbeat every 30s)
+    - `run_job stderr ...` (stderr logged even when rc=0)
+    - `complete ok ...`
+  - inspect payload snapshot files in `RENGINE_PULL_DEBUG_PAYLOADS_DIR` (default `/home/secator/scripts/pull_payloads`)
+  - replay manually with the logged `run_job invoke ... cmd=...` command to isolate Secator-side behavior
 
 ---
 
@@ -266,6 +279,19 @@ docker-compose -f docker-compose.worker.yml pull && docker-compose -f docker-com
 
 ```bash
 docker-compose -f docker-compose.worker.yml logs -f
+```
+
+- **Read pull-agent dedicated log file**
+
+```bash
+docker exec -it <worker_container_name> sh -lc 'tail -f /home/secator/scripts/rengine_pull_agent.log'
+```
+
+- **Inspect payload snapshots**
+
+```bash
+docker exec -it <worker_container_name> sh -lc 'ls -lah /home/secator/scripts/pull_payloads'
+docker exec -it <worker_container_name> sh -lc 'sed -n "1,200p" /home/secator/scripts/pull_payloads/<file>.txt'
 ```
 
 - **Stop**
