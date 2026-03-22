@@ -103,3 +103,14 @@ reNgine-ng has 5 different scan statuses for **scan history** (per target):
 > * **Failed**: The scan has been failed.
 
 In **Scan Activity** (subscans / tasks), a task can also show **Skipped** when it was not run (e.g. target type not compatible with that task). This does not affect the overall scan status above.
+
+### 📊 Major scan result tabs (detail page)
+
+From **Scan History**, open a scan to review findings. Dedicated wiki pages describe each main table, UI actions, and APIs:
+
+| Tab / area | Doc |
+|------------|-----|
+| **Subdomains** | [Subdomains (scan results)](usage-subdomains) |
+| **Endpoints** (dropdown: All + GF shortcuts when applicable) | [Endpoints (scan results)](usage-endpoints) |
+| **Vulnerabilities** (tab appears when the scan has at least one finding) | [Vulnerabilities (scan results)](usage-vulnerabilities) |
+| **IP Addresses** | [IP addresses (scan results)](usage-ip-addresses) |

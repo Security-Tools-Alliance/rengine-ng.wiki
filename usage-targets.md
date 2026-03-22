@@ -23,6 +23,9 @@ On the **Add Target** page, use the tabs to choose the type of target you are ad
 | **Hostname** | Domain or hostname (e.g. `example.com`, `api.example.com`). |
 | **IP Address** | Single IP. |
 | **CIDR** | IP range in CIDR notation (e.g. `192.168.1.0/24`). |
+
+> [!TIP]
+> **Discovered IPs after a scan** (IP tab on scan detail, counts, unlink from scan, important flag) are documented in [IP addresses (scan results)](usage-ip-addresses)—that is separate from choosing the **IP Address** tab here when *adding* a target.
 | **URL** | Full URL (e.g. `https://example.com/path`). |
 | **Organization** | Organization name (for OSINT or similar). |
 | **Username** | Username (e.g. for social or credential checks). |

@@ -66,6 +66,17 @@ Real-time scan status updates use **WebSocket** (Django Channels). To modify or 
 
 ---
 
+## IP addresses and scan membership (3.0)
+
+- **IP literals**: Normalize and validate with `reNgine.core.ip_literal` where a single canonical definition is needed.
+- **No Subdomain row for numeric hosts**: `SubdomainRepository.get_or_create_from_host` does not create a subdomain for IP literals; IP-backed assets use `IpAddress` and `EndPoint.ip_address` (see `EndpointRepository`, `startScan.services.host_assignment`).
+- **“IP linked to this scan”**: Use `reNgine.services.scan_finding_metrics` (`ip_address_ids_in_scan`, `partition_ip_address_ids_for_scan_history`, etc.). `scan_lookups.ip_exists_in_scan` delegates there—avoid parallel filter logic.
+- **Mutually exclusive `subdomain_id` / `ip_address_id` in APIs**: Use `api.helpers.subdomain_ip_xor` and `api.helpers.secator_scan_target_request` (`coerce_json_ip_address_ids`, `positive_ip_ids`, etc.).
+
+User-facing overview: [IP addresses (scan results)](usage-ip-addresses).
+
+---
+
 ## Summary: single source to respect
 
 | Concern | Module / location | Key helpers / usage |
@@ -75,5 +86,6 @@ Real-time scan status updates use **WebSocket** (Django Channels). To modify or 
 | **DataTables** | `web/api/helpers/datatables/`, `web/static/custom/datatables/` | Column maps, `FILTER_PARAM_*`, `FILTER_CONTEXT_*`, init helpers, column_definitions |
 | **Scan parameters** | `web/targetApp/services/scope_params.py` | `resolve_scan_params`, `build_effective_params_display`, `parse_scan_config_from_post` |
 | **Logging** | `ModuleLogger` + `log_line` | No direct `logger.info`/`logger.debug`; `%` formatting for user/request/DB data |
+| **IP in scan / IP APIs** | `reNgine.services.scan_finding_metrics`, `api.helpers.subdomain_ip_xor`, `secator_scan_target_request`, `reNgine.core.ip_literal` | See section [IP addresses and scan membership (3.0)](#ip-addresses-and-scan-membership-30) above |
 
 For security details (paths, logs, URLs, XSS, exceptions), see [Security centralization](dev-security-central).

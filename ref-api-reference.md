@@ -2,6 +2,8 @@
 
 Exhaustive reference of the reNgine-ng REST API for integrators and tools that rely on reNgine-ng for reconnaissance. Base URL: `<deployment_base_url>/api/`. Authentication: [API (developer reference)](ref-api) and [Using the API](usage-api). For DataTables list endpoints, pagination and filter parameter names are in [DataTables API filters](ref-datatables-api-filters).
 
+**Source of truth:** route registration in the repository file `web/api/urls.py` (plus `router.register` ViewSets). If a path is not listed below, it is not exposed under `/api/` in that revision. Legacy standalone `tools/whois`, `cms_detector`, etc. are **not** mounted in the current API router (WHOIS-style data is ingested via Secator / findings instead).
+
 ---
 
 ## 1. 🔐 Authentication and base
@@ -17,11 +19,11 @@ Exhaustive reference of the reNgine-ng REST API for integrators and tools that r
 | Method | Path | Required params | Optional params | Response |
 |--------|------|-----------------|-----------------|----------|
 | POST | `action/create/project` | query: `name` | — | `{ status, project_name }` |
-| GET | `listOrganizations/` | — | query: `project` (slug) | List of organizations |
-| GET | `listScopes/` | — | query: `project` (slug) | List of scopes |
+| GET | `listOrganizations/` | — | query: `project` (slug) | `{ "organizations": [...] }` |
 | GET | `listTargets/` | — | query: `slug` (project). DataTables: start, length, search, order, filter_* | DataTables format. See [ref-datatables-api-filters](ref-datatables-api-filters). |
 | GET | `listDatatableOrganizations/` | — | query: `slug`. DataTables params | DataTables format |
-| GET | `listScopes/` (ViewSet list) | — | query: `slug`. DataTables params | DataTables format (scopes) |
+| GET | `listScopes/` | — | query: `slug` (project). DataTables params | DataTables format (scopes list UI) |
+| GET | `queryScopes/` | — | query: optional `project` (slug) | `{ "scopes": [ { "name": "..." }, ... ] }` — scope names for dropdowns / filters |
 | GET | `queryTargetsWithoutOrganization/` | — | query: `project` (slug) | Targets not in any organization |
 | GET | `queryTargetsInOrganization/` | — | query: `organization_id` | Targets in that organization |
 
@@ -42,6 +44,7 @@ Exhaustive reference of the reNgine-ng REST API for integrators and tools that r
 | GET | `listScanHistory/` | — | query: `project` (slug). Pagination: `start`+`length` or `page`+`page_size`. Filters: filter_organization, filter_status, filter_target, filter_scan_engine | With pagination: DataTables format. Without: JSON array of scan history |
 | GET | `scanHistoryFilterChoices/` | — | query: `project` (slug) | `{ organizations, scan_status_labels, task_status_labels, targets, scan_engines }` |
 | GET | `listDatatableSubscans/` | — | query: `project`. DataTables params | DataTables format. See [ref-datatables-api-filters](ref-datatables-api-filters). |
+| GET | `listScheduledScans/` | — | query: `slug` (project). DataTables params | DataTables format (scheduled scans) |
 | POST | `listSubScans/` | body: one of `scan_history_id`, `target_id`, `domain_id`, `subdomain_id` | body: `limit` | `{ status, total_count, limit, results }` |
 | POST | `action/start/scan/` | body: target, scan/workflow selection (see view) | — | Scan started |
 | POST | `action/stop/scan/` | — | query/body: scan identifier | Scan stopped |
@@ -57,20 +60,23 @@ All list endpoints below support DataTables pagination, ordering, and search whe
 
 **DataTables list endpoints (GET, project or scan context via query params):**
 
-| Method | Path | Scope param | Response |
-|--------|------|-------------|----------|
-| GET | `listDatatableSubdomain/` | project/scan/target (view-dependent) | DataTables |
-| GET | `listSubdomains/` | — | DataTables |
-| GET | `listEndpoints/` | — | DataTables |
-| GET | `listDirectories/` | — | DataTables |
-| GET | `listVulnerability/` | — | DataTables |
-| GET | `listInterestingSubdomains/` | — | DataTables |
-| GET | `listInterestingEndpoints/` | — | DataTables |
-| GET | `listSubdomainChanges/` | — | DataTables |
-| GET | `listEndPointChanges/` | — | DataTables |
-| GET | `listIps/` | — | DataTables |
-| GET | `listActivityLogs/` | — | DataTables |
-| GET | `listScanLogs/` | — | DataTables |
+| Method | Path | Scope / query params | Response |
+|--------|------|----------------------|----------|
+| GET | `listDatatableSubdomain/` | `slug` (project), `scan_id`, `target_id` as required by page | DataTables (rich subdomain columns) |
+| GET | `listSubdomains/` | `scan_id` for scan-bound rows | DataTables |
+| GET | `listEndpoints/` | `scan_id` (and related context as used by the template) | DataTables |
+| GET | `listDirectories/` | scan context | DataTables |
+| GET | `listVulnerability/` | scan context; optional `filter_severity`, `filter_source` | DataTables |
+| GET | `listSecret/` | scan context | DataTables |
+| GET | `listExploit/` | scan context | DataTables |
+| GET | `listInterestingSubdomains/` | scan context | DataTables |
+| GET | `listInterestingEndpoints/` | scan context | DataTables |
+| GET | `listSubdomainChanges/` | `scan_id` / `target_id` / `project` per view | DataTables |
+| GET | `listEndPointChanges/` | same pattern as subdomain changes | DataTables |
+| GET | `listIps/` | optional `scan_id` | `IpAddressViewSet`: with `scan_id`, subdomains that have IPs; without, flat `IpAddress` list (alternate UI, not the scan-detail IP tab) |
+| GET | `queryIps/` | `scan_id` and/or `target_id`, optional `port` | With DataTables `start`/`length`: server-side JSON; without: `{"ips": [...]}`. **Scan detail IP tab** uses this endpoint. |
+| GET | `listActivityLogs/` | scan/project context | DataTables |
+| GET | `listScanLogs/` | scan context | DataTables |
 
 **Query endpoints (GET unless noted):**
 
@@ -78,18 +84,27 @@ All list endpoints below support DataTables pagination, ordering, and search whe
 |--------|------|-----------------|-----------------|----------|
 | GET | `queryTechnologies/` | — | scan_id or target/domain context | Technologies |
 | GET | `queryPorts/` | — | scan/target context | Ports |
-| GET | `queryIps/` | — | scan/target context | IPs |
-| GET | `queryIp/` | — | query: ip identifier | IP details |
+| GET | `queryIp/` | query: `ip_address` | `scan_id` or `target_id` (scopes lookup to that scan/target) | Single IP object (`IpSerializer`); 404 if not found |
 | GET | `queryInterestingSubdomains/` | — | — | Interesting subdomains |
 | GET | `querySubdomains/` | — | scan/target context | Subdomains |
 | GET | `queryEndpoints/` | — | scan/target context | Endpoints |
 | GET | `certificates/` | — | scan/target context | Certificates |
 | GET | `queryOsintUsers/` | — | — | OSINT users |
-| GET | `queryMetadata/` | — | — | Metadata |
+| GET | `queryMetadata/` | — | `scan_id` | Metadata |
 | GET | `queryEmails/` | — | — | Emails |
 | GET | `queryEmployees/` | — | — | Employees |
 | GET | `queryDorks/` | — | — | Dorks |
 | GET | `queryDorkTypes/` | — | — | Dork types |
+
+### Advanced DataTable search (subdomains, endpoints, vulnerabilities)
+
+Used by the **Build filter** / advanced search box on supported tables. Authenticated session or API key as for other `/api/` routes.
+
+| Method | Path | Required params | Optional params | Response |
+|--------|------|-----------------|-----------------|----------|
+| GET | `advancedSearch/fields/` | query: `context` = `subdomains` \| `endpoints` \| `vulnerabilities` | — | Field catalog, operators, joiners, syntax note |
+| POST | `advancedSearch/validate/` | body JSON: `expression`, `context` (same values) | — | Validation result (`valid`, errors/warnings) |
+| GET | `advancedSearch/values/` | query: `context`, `field` | `project`, `scan_history`, `q` (prefix), `limit` | Distinct values for UI autocomplete |
 
 ---
 
@@ -97,7 +112,7 @@ All list endpoints below support DataTables pagination, ordering, and search whe
 
 | Method | Path | Required params | Optional params | Response |
 |--------|------|-----------------|-----------------|----------|
-| POST | `add/recon_note/` | body: `title`, `project` (slug) | body: `description`, `scan_history_id`, `subdomain_id` | `{ status, error, id }` |
+| POST | `add/recon_note/` | body: `title`, `project` (slug) | body: `description`, `scan_history_id`, and **either** `subdomain_id` **or** `ip_address_id` (never both) | `{ status, error, id }` |
 | GET | `listTodoNotes/` | — | project/scan context | Todo notes |
 | GET | `listInterestingKeywords/` | — | project/scan context | Interesting keywords |
 
@@ -125,21 +140,20 @@ All list endpoints below support DataTables pagination, ordering, and search whe
 | POST | `action/vulnerability/delete/` | — | query: `id` (vulnerability_id) | Vulnerability deleted |
 | POST | `action/rows/delete/` | — | body: row ids / model info | Rows deleted |
 | POST | `toggle/subdomain/important/` | body: `subdomain_id` | — | Toggle important status |
+| POST | `toggle/ip/important/` | body: `ip_address_id` | — | Toggle important status on `IpAddress` |
+| POST | `action/scan/unlink_ips/` | body: `scan_history_id`, `ip_address_ids` | — | Remove IP–subdomain M2M links for subdomains in that scan only; ignores IDs not in scan (`warnings` possible) |
 | POST | `action/initiate/subtask/` | — | body: task/scan and target context | Subtask initiated |
 
 ---
 
-## 9. Tools (whois, CMS, CVE, WAF, LLM)
+## 9. Tools (CSRF, domain history, GF, LLM, Ollama)
+
+Routes below are the ones registered under `/api/` in `web/api/urls.py`.
 
 | Method | Path | Required params | Optional params | Response |
 |--------|------|-----------------|-----------------|----------|
 | GET | `tools/csrf_token/` | — | — | CSRF token (for session auth) |
-| GET | `tools/whois/` | — | query: domain/url | WHOIS |
-| GET | `tools/reverse/whois/` | — | query params | Reverse WHOIS |
-| GET | `tools/domain_ip_history` | — | — | Domain IP history |
-| GET | `tools/cms_detector/` | — | query: `url` | CMS detection |
-| GET | `tools/cve_details/` | — | query: `cve_id` | CVE details |
-| GET | `tools/waf_detector/` | — | — | WAF detection |
+| GET | `tools/domain_ip_history` | — | query params per view | Domain IP history |
 | GET | `tools/gf_list/` | — | — | GF patterns list |
 | GET/POST | `tools/llm_vulnerability_report/` | — | — | LLM vulnerability report |
 | GET/POST | `tools/llm_get_possible_attacks/` | — | — | LLM attack suggestions |
@@ -210,8 +224,18 @@ All list endpoints below support DataTables pagination, ordering, and search whe
 | GET | `secator/scan-params-effective-html/` | — | Effective scan params (HTML) |
 | POST | `secator/scan-params-effective-preview/` | body: scan config | Effective params preview |
 | GET | `secator/health/` | — | Secator health |
-| GET | `secator/workers/` | — | Workers list (ViewSet) |
-| POST | `secator/worker/<worker_id>/check/` | path: worker_id | Worker check-in |
+| GET | `secator/workers/` | — | Workers list (ViewSet: list/create/detail/update/delete per DRF router) |
+| POST | `secator/worker/<int:worker_id>/check/` | path: `worker_id` | Worker check-in (push/health from worker agent) |
+
+**Worker pull mode (HTTPS agent, no SSH execution)**
+
+Authenticated with **`X-Rengine-Worker-Pull-Token`** (not the user API key). CSRF-exempt POST handlers.
+
+| Method | Path | Body / behaviour | Response |
+|--------|------|------------------|----------|
+| POST | `secator/workers/<int:worker_id>/pull/claim/` | — | `204` if no work; else `{ command_id, kind, payload }` |
+| POST | `secator/workers/<int:worker_id>/pull/complete/` | JSON: `command_id` (UUID string), `ok` (bool), optional `error` | `{ ok: true }` or error status |
+| POST | `secator/workers/<int:worker_id>/pull/checkin/` | JSON optional: `api_reachable`, `last_error` | `{ ok: true }` |
 
 ---
 

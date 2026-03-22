@@ -12,6 +12,10 @@
 * [[Redis (production)|install-redis]] - Host sysctl (vm.overcommit_memory) and Redis stability in production
 * [[Secator (Scan Engine)|usage-secator]] - Secator workflows, tasks, scans and profiles
 * [[Scan parameters|usage-scan-params]] - Scan config hierarchy (org, scope, target, launch override)
+* [[Subdomains (scan results)|usage-subdomains]] - Subdomains tab, grouping, important, API
+* [[Endpoints (scan results)|usage-endpoints]] - HTTP URLs, advanced filter, GF shortcuts, API
+* [[Vulnerabilities (scan results)|usage-vulnerabilities]] - Findings table, grouping, reports, API
+* [[IP addresses (scan results)|usage-ip-addresses]] - IP tab on scan detail, counts, actions, API
 * [[Scopes (usage)|usage-scope]] - Group targets and set shared scan parameters
 * [[Secator Workers (usage)|usage-worker]] - Manage workers: list, deploy, download bundle, refresh, disable, delete
 * [[LLM & GPU Support|usage-llm-gpu]] - AI-powered analysis and GPU acceleration

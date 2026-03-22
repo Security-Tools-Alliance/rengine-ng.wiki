@@ -4,6 +4,24 @@ This page lists changes to the **rengine-ng wiki documentation** (structure, pag
 
 ---
 
+### 📝 2026-03-22 – ref-api-reference sync with `web/api/urls.py`
+
+[ref-api-reference](ref-api-reference): added `queryScopes/`, `listScheduledScans/`, `listSecret/`, `listExploit/`, advanced search (`advancedSearch/fields|validate|values`), Secator **worker pull** POST routes, clarified DataTables scope columns, `queryIp/` params (`ip_address`, optional `scan_id`/`target_id`), removed obsolete `/api/tools/whois` (etc.) entries; tools section lists only routes present in the API router.
+
+---
+
+### 📝 2026-03-22 – Subdomains, endpoints, vulnerabilities (scan results)
+
+New pages aligned with [usage-ip-addresses](usage-ip-addresses): [usage-subdomains](usage-subdomains), [usage-endpoints](usage-endpoints), [usage-vulnerabilities](usage-vulnerabilities). Sidebar (grouped with IP), [Usage](Usage), and [usage-scan-target](usage-scan-target) updated with a **Major scan result tabs** table and deep links.
+
+---
+
+### 📝 2026-03-22 – IP addresses (scan results)
+
+New user page [usage-ip-addresses](usage-ip-addresses) documenting the **IP Addresses** tab on scan detail (DataTable columns, important / unlink actions, endpoint jump, dashboard counts, Secator behaviour for IP literals), API usage (`queryIps/` vs `listIps/`, `toggle/ip/important/`, `action/scan/unlink_ips/`). Sidebar and [Usage](Usage) updated; cross-links from [usage-targets](usage-targets), [usage-scan-target](usage-scan-target). Developer section [IP addresses and scan membership (3.0)](dev-concepts-3.0#ip-addresses-and-scan-membership-30) and summary table row in [dev-concepts-3.0](dev-concepts-3.0). [ref-api-reference](ref-api-reference) clarified for `queryIps/` / `listIps/` and new action routes.
+
+---
+
 ### 📝 2026-03 – Documentation sync with feature/secator-integration (week of 2026-03-09)
 
 Documentation updated to match recent commits on `feature/secator-integration`:
