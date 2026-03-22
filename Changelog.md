@@ -4,25 +4,27 @@ This page lists changes to the **rengine-ng wiki documentation** (structure, pag
 
 ---
 
-### 📝 2026-03-22 – ref-api-reference sync with `web/api/urls.py`
+### 📝 2026-03 – Wiki documentation (Secator integration, workers, API, scan results)
+
+#### Scan history, targets metrics, scope filters, CLI profiles
+
+Aligned with commits **profiles** (`load_profiles` / `load_scans` / `load_workflows`: `--custom-only` = UI-managed custom; ship YAML + Secator = built-in), **scan** (scan history DataTable IP total/alive, unified scan engine label), **targets** (target list IP metrics, `filter_scope` on scan & subscan history, `scanHistoryFilterChoices.scopes`).
+
+Wiki updates: [ref-datatables-api-filters](ref-datatables-api-filters) (`filter_scope`, `scopes` in filter choices, source paths `filters.py` / `table_config.py`); [ref-api-reference](ref-api-reference) (`scanHistoryFilterChoices` payload); [ref-make](ref-make) (`secator-load` wording); [usage-scan-target](usage-scan-target) (history tables + IP counts); [usage-targets](usage-targets) (target list filters + IP metrics); [usage-secator](usage-secator) (built-in vs custom / CLI); [usage-ip-addresses](usage-ip-addresses) (`sync_ip_alive_from_http`).
+
+#### ref-api-reference sync with `web/api/urls.py`
 
 [ref-api-reference](ref-api-reference): added `queryScopes/`, `listScheduledScans/`, `listSecret/`, `listExploit/`, advanced search (`advancedSearch/fields|validate|values`), Secator **worker pull** POST routes, clarified DataTables scope columns, `queryIp/` params (`ip_address`, optional `scan_id`/`target_id`), removed obsolete `/api/tools/whois` (etc.) entries; tools section lists only routes present in the API router.
 
----
-
-### 📝 2026-03-22 – Subdomains, endpoints, vulnerabilities (scan results)
+#### Subdomains, endpoints, vulnerabilities (scan results)
 
 New pages aligned with [usage-ip-addresses](usage-ip-addresses): [usage-subdomains](usage-subdomains), [usage-endpoints](usage-endpoints), [usage-vulnerabilities](usage-vulnerabilities). Sidebar (grouped with IP), [Usage](Usage), and [usage-scan-target](usage-scan-target) updated with a **Major scan result tabs** table and deep links.
 
----
-
-### 📝 2026-03-22 – IP addresses (scan results)
+#### IP addresses (scan results)
 
 New user page [usage-ip-addresses](usage-ip-addresses) documenting the **IP Addresses** tab on scan detail (DataTable columns, important / unlink actions, endpoint jump, dashboard counts, Secator behaviour for IP literals), API usage (`queryIps/` vs `listIps/`, `toggle/ip/important/`, `action/scan/unlink_ips/`). Sidebar and [Usage](Usage) updated; cross-links from [usage-targets](usage-targets), [usage-scan-target](usage-scan-target). Developer section [IP addresses and scan membership (3.0)](dev-concepts-3.0#ip-addresses-and-scan-membership-30) and summary table row in [dev-concepts-3.0](dev-concepts-3.0). [ref-api-reference](ref-api-reference) clarified for `queryIps/` / `listIps/` and new action routes.
 
----
-
-### 📝 2026-03 – Documentation sync with feature/secator-integration (week of 2026-03-09)
+#### Documentation sync with `feature/secator-integration` (week of 2026-03-09)
 
 Documentation updated to match recent commits on `feature/secator-integration`:
 
@@ -34,15 +36,11 @@ Documentation updated to match recent commits on `feature/secator-integration`:
 
 **Validation:** Re-read updated pages against the listed commits; confirm Installation (scheduling), ref-make (Secator and update-check targets), and scope/scan-params wording match the current code. For future syncs, use this changelog entry as a checklist (installation, Make, scan params, scope, Secator tag routing).
 
----
-
-### 📝 Deprecated / Legacy (Secator) – Clarification pass
+#### Deprecated / Legacy (Secator) – clarification pass
 
 Documentation updated to state clearly that the **Legacy scan system** is no longer used and is kept for **consultation only**: old scan and subscan results remain visible in the UI, but **no new Legacy scans or subscans can be started**; new scans use Secator only. Changes: [usage-scan-engine](usage-scan-engine), [usage-subscan](usage-subscan) (explicit "consultation only"); [usage-external-tool](usage-external-tool) (historical note on removed "Scan Engine / uses_tools"); [usage-wordlist](usage-wordlist) (Engine → Wordlists and legacy engine wording); [usage-roles_perms](usage-roles_perms) ("Secator configuration" instead of "scan engines"); [Support](Support) (3.0 intro, Celery archived note, volume-permission note for 3.0 container names); [ref-datatables-api-filters](ref-datatables-api-filters) (filter_scan_engine: Secator vs Legacy; listScanEngines legacy-only); [usage-tool-conf](usage-tool-conf) (Scan Engine as legacy); [Usage](Usage) (SubScan → Secator, Legacy Subscan as consultation only; Legacy Scan Engine label).
 
----
-
-### 🔧 Workers – Display, deploy validation, and subscan worker choice
+#### Workers – display, deploy validation, subscan worker choice, SSH key, stop scan
 
 - **Worker column**: The worker that ran a scan (or "Local") is shown in **Scan History**, **Subscan History**, on the **Scan detail** page, and in the **Recent scan history** table on the scan engine detail page.
 - **Subscan on a worker**: When starting a subscan (from Scan detail, Subdomains, or Target summary), **Advanced config** in the subscan modal includes **Run on worker** so you can run that subscan on a chosen worker. The worker used is displayed in the subscan history.
@@ -50,31 +48,20 @@ Documentation updated to state clearly that the **Legacy scan system** is no lon
 - **Deploy path validation**: The deploy path must be an absolute path with at least two segments (e.g. `/opt/worker`) and must not contain shell metacharacters (`;`, `$`, backticks, etc.). Paths like `/` or `/var` are rejected.
 - **Deploy and restart errors**: When deploy or restart fails (e.g. docker compose error), the modal shows normalized error details so operators can see why the step failed without relying only on server logs.
 - **Tunnel mode**: When using API access via SSH reverse tunnel, the tunnel binds to `0.0.0.0` on the worker host. The documentation now recommends restrictive firewall rules on that port. See [install-worker](install-worker#security-notes).
+- **Default SSH key**: The web container generates an Ed25519 key at startup in `/home/rengine/.ssh` (volume `rengine_ssh_keys`). When adding a worker with Private key auth, leaving the key path empty uses this default. The worker form shows the public key and offers **Check connection** and **Install key** (for password-auth workers). See [install-worker](install-worker) and [usage-worker](usage-worker).
+- **Stop scan / Stop subscan on remote workers**: Stopping a scan or subscan now works for scans running on a remote Secator worker. reNgine-ng connects via SSH and runs the standalone script in revoke mode in the container, using the same Secator revoke as for local runs (no process kill). See [usage-worker](usage-worker#stopping-a-scan-on-a-worker).
 
----
-
-### 📝 Documentation 3.x – Secator and scan parameters
+#### Documentation 3.x – Secator and scan parameters
 
 Documentation updated for Secator: [Usage Secator](usage-secator), [Usage Secator Subscan](usage-secator-subscan). Legacy Scan Engine is archived (lightweight page for 2.x users and historical scans). External tools (Arsenal) section marked as removed in v3.0.0. **Scan parameters**: new page [Usage Scan parameters](usage-scan-params) documents the scan config hierarchy (organization → scope → target → launch override), where to configure options (threads, rate limit, proxy, profiles, etc.), and the shared schema; [Usage Secator](usage-secator), [Usage targets](usage-targets), [Usage organization](usage-organization), and [Usage scan target](usage-scan-target) updated with links to it.
 
-### 🔑 Workers – Default SSH key and volume
-
-- **Default SSH key**: The web container generates an Ed25519 key at startup in `/home/rengine/.ssh` (volume `rengine_ssh_keys`). When adding a worker with Private key auth, leaving the key path empty uses this default. The worker form shows the public key and offers **Check connection** and **Install key** (for password-auth workers). See [install-worker](install-worker) and [usage-worker](usage-worker).
-
-### 🔑 Workers – Stop scan / Stop subscan on remote Secator workers
-
-- **Stop scan / Stop subscan on remote workers**: Stopping a scan or subscan now works for scans running on a remote Secator worker. reNgine-ng connects via SSH and runs the standalone script in revoke mode in the container, using the same Secator revoke as for local runs (no process kill). See [usage-worker](usage-worker#stopping-a-scan-on-a-worker).
-
----
-
-### 📝 2026-03 – Worker and scan parameters documentation
+#### Worker / scan parameters, OAuth, sidebar and screenshots
 
 - Clarified worker selection process and scope restrictions in [usage-scan-params](usage-scan-params), [usage-scope](usage-scope), and [usage-worker](usage-worker).
 - Updated [usage-oauth](usage-oauth) and [usage-scan-params](usage-scan-params) for clarity and functionality.
-
-### 📝 2026-02 / 2026-03 – Sidebar and scan parameters documentation
-
 - Sidebar and documentation updated for scan parameters and worker management; new screenshots for org, scope, target, workers, and scan params.
+
+---
 
 ### 📝 2026-02 – Backup-Restore, PgBouncer, Workers
 

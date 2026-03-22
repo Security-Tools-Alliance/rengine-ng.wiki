@@ -4,6 +4,8 @@ A **Target** is any scannable entity you want to run recon on: a hostname, an IP
 
 To manage targets, go to the top menu **Targets** → **Targets**, then click **Add Targets**.
 
+On the **Targets** list (DataTable), you can filter by **organization**, **scope**, and **scan presence** (targets with or without scan history). Rows include **IP metrics** for the target: counts of distinct discovered **IP addresses** linked to that target’s scans and how many are marked **alive**, so you can compare surface at a glance without opening each scan.
+
 ![](static/usage/targets.png)
 
 You can add targets in several ways:

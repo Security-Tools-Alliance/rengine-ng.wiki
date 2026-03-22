@@ -104,6 +104,10 @@ reNgine-ng has 5 different scan statuses for **scan history** (per target):
 
 In **Scan Activity** (subscans / tasks), a task can also show **Skipped** when it was not run (e.g. target type not compatible with that task). This does not affect the overall scan status above.
 
+### 📜 Scan history and subscan history (list pages)
+
+On **Scan History** and **Subscan History**, the DataTable supports the same style of **multi-select filters** as before, plus **Filter by Scope**: restrict rows to scans whose target is attached to one of the selected scopes. Filter dropdown values are loaded from `scanHistoryFilterChoices` (including **scopes**). Each scan row’s summary also shows **IP address counts** (total distinct IPs and **alive** count for that scan), aligned with the scan detail **IP Addresses** tab. The **Scan type** column uses a single consistent label for Secator workflows/scans (and legacy engines where applicable).
+
 ### 📊 Major scan result tabs (detail page)
 
 From **Scan History**, open a scan to review findings. Dedicated wiki pages describe each main table, UI actions, and APIs:

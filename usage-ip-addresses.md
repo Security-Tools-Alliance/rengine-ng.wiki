@@ -44,6 +44,17 @@ Rows marked **important** are highlighted (same idea as important subdomains).
 
 Scan history and project views can show **IP counts** (total / alive style metrics) derived from the same rules as the scan IP list, so numbers stay consistent with the **IP Addresses** tab for a given scan.
 
+### Backfilling `alive` from HTTP evidence (operators)
+
+If you need to align **`IpAddress.alive`** with HTTP probing results after the fact, the web container can run:
+
+```bash
+poetry run python3 manage.py sync_ip_alive_from_http
+poetry run python3 manage.py sync_ip_alive_from_http --scan-history <scan_history_id>
+```
+
+The command sets **`alive=True`** when subdomain or endpoint data shows HTTP evidence for an IP linked to the scan; it does **not** force `alive=False`. Omit `--scan-history` to process every `ScanHistory` row (can be heavy on large databases).
+
 ---
 
 ## Secator and IP-only hosts

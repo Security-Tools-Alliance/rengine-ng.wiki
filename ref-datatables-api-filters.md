@@ -2,7 +2,7 @@
 
 **Technical reference** for developers and integrators: optional query parameters accepted by server-side DataTables list endpoints. The frontend sends them via `ajax.data` using `buildDatatableFilterPayload(selectIdsToParamNames)`, where `selectIdsToParamNames` comes from the view context (e.g. `FILTER_CONTEXT_*` in `api.helpers.datatables`).
 
-**Source of truth:** Python constants in `web/api/helpers/datatables.py` (`FILTER_PARAM_*`, `FILTER_CONTEXT_*`).
+**Source of truth:** `FILTER_PARAM_*` and `FILTER_CONTEXT_*` in `web/api/helpers/datatables/filters.py`; table wiring in `web/api/helpers/datatables/table_config.py`.
 
 ---
 
@@ -11,10 +11,12 @@
 | Endpoint (API / ViewSet) | Query parameter | Type | Semantics | UI select id |
 |--------------------------|-----------------|------|-----------|--------------|
 | listScanHistory | filter_organization | list | Restricts to these organization names. | filterByOrganization |
+| listScanHistory | filter_scope | list | Restricts to scans whose target belongs to one of these **scope** names (target–scope M2M). | filterByScope |
 | listScanHistory | filter_status | list | Scan status labels (e.g. Running, Completed). Resolved via get_scan_status_codes_for_labels. | filterByScanStatus |
 | listScanHistory | filter_target | list | Restricts to these target values. | filterByTarget |
 | listScanHistory | filter_scan_engine | list | Restricts to these scan/engine labels. **Secator:** workflow or scan name. **Legacy:** engine label (consultation only). | filterByScanType |
 | listDatatableSubscans | filter_organization | list | Same as listScanHistory. | filterByOrganization |
+| listDatatableSubscans | filter_scope | list | Same semantics as listScanHistory `filter_scope`. | filterByScope |
 | listDatatableSubscans | filter_status | list | Task status labels (e.g. In Progress, Successful). Resolved via get_task_status_codes_for_labels. | filterByScanStatus |
 | listDatatableSubscans | filter_target | list | Same as listScanHistory. | filterByTarget |
 | listDatatableSubscans | filter_scan_engine | list | Same as listScanHistory (Secator workflow/scan name or Legacy engine name). | filterByScanType |
@@ -43,17 +45,18 @@ Used by other endpoints or reserved for future use:
 - filter_http_status, filter_page_title, filter_subdomain: subdomain/endpoint tables.
 - filter_severity, filter_source: vulnerability tables.
 
-See `FILTER_PARAM_*` and `FILTER_CONTEXT_*` in `web/api/helpers/datatables.py` for the full list and mapping from UI select IDs to query parameter names.
+See `FILTER_PARAM_*` and `FILTER_CONTEXT_*` in `web/api/helpers/datatables/filters.py` for the full list and mapping from UI select IDs to query parameter names.
 
 ---
 
 ## ScanHistoryFilterChoices (filter dropdown data)
 
-`GET /api/scanHistoryFilterChoices/?project=<slug>` returns a single payload for populating all four scan-history / subscan-history filter selects:
+`GET /api/scanHistoryFilterChoices/?project=<slug>` returns a single payload for populating the scan-history / subscan-history filter selects:
 
 | Key | Type | Use |
 |-----|------|-----|
 | `organizations` | list of strings | filterByOrganization (org names) |
+| `scopes` | list of strings | filterByScope (scope names for targets that have scan history in the project) |
 | `scan_status_labels` | list of strings | filterByScanStatus on scan-history page |
 | `task_status_labels` | list of strings | filterByScanStatus on subscan-history page |
 | `targets` | list of strings | filterByTarget |

@@ -65,9 +65,16 @@ Custom workflows (YAML) can be added via **Scan Engine** → **Workflows** for a
 
 ![](static/usage/secator_scan_engine_scans.png)
 
+## 🔄 Built-in vs custom definitions (CLI load)
+
+- **Built-in** profiles, workflows, and scans are loaded from the **Secator** package and from **ship-time YAML** under `web/config/` (e.g. `config/profiles/`) when you run `make secator-load` or `load_secator_all` / `load_profiles`, `load_workflows`, `load_scans`.
+- **Custom** profiles, workflows, and scans are **created and edited in the web UI** (Scan Engine). The management commands’ `--custom-only` option does **not** import custom rows from an extra on-disk tree; it documents that custom entities are UI-only while the command still completes (built-in load follows the other flags).
+
+For operator-facing Make targets, see [Make and commands](ref-make) (Secator section).
+
 ## ⚙️ Performance profiles
 
-Profiles are defined in Secator (`secator/configs/profiles/`) and grouped in four categories. Choose the ones that match your environment when configuring a scan.
+Profiles shipped with Secator (`secator/configs/profiles/`) and reNgine-ng `config/profiles` are grouped in four categories when presented in the UI. Choose the ones that match your environment when configuring a scan.
 
 **General** — mode of operation
 

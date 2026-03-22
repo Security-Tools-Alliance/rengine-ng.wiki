@@ -6,6 +6,8 @@ A **Scope** groups targets within an **organization** and lets you define shared
 
 Go to **Targets** (top menu) → **Scopes**. From there you can list scopes, add a new one, or open a scope to edit it or view its detail.
 
+On **Scan History** and **Subscan History**, the **Filter by Scope** control restricts rows to scans whose target is linked to the selected scope(s); see [DataTables API filters](ref-datatables-api-filters) (`filter_scope`).
+
 ![](static/usage/scope_list.png)
 
 ## Add a scope

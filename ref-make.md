@@ -73,7 +73,7 @@ Both use a **direct** PostgreSQL connection (not via PgBouncer) to avoid transac
 |--------|-------------|
 | `make secator-init` | Initialize Secator: generate API key (if missing) and load all components (tasks, profiles, workflows, scans). |
 | `make secator-key` | Generate or show Secator API key only. Use `poetry run python3 manage.py generate_secator_api_key --recreate --show-key` in the web container to regenerate. |
-| `make secator-load` | Load Secator components (tasks, profiles, workflows, scans) via `load_secator_all`. Run after adding custom workflows or profiles (e.g. in `web/config/profiles/`) or when the Secator package is updated. |
+| `make secator-load` | Load Secator components (tasks, profiles, workflows, scans) via `load_secator_all`. **Built-in** definitions come from the Secator package and from ship-time YAML under `web/config/` (profiles, workflows, scans). **Custom** profiles, workflows, and scans are created in the **Scan Engine** UI, not by a separate filesystem “custom” import—CLI `--custom-only` flags on individual load commands are a no-op (they only print that custom entities are UI-managed). Run after editing ship YAML or upgrading the Secator package. |
 | `make secator-check` | Check Secator configuration and status (validates API key and setup). |
 | `make secator-health` | Test the Secator findings API health. Uses `SECATOR_ADDONS_API_KEY` from `.env`. Override the URL with `SECATOR_HEALTH_URL=https://your-rengine.example.com/api/secator/health/`. |
 

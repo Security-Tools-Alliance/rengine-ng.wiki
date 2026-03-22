@@ -42,7 +42,7 @@ Exhaustive reference of the reNgine-ng REST API for integrators and tools that r
 | Method | Path | Required params | Optional params | Response |
 |--------|------|-----------------|-----------------|----------|
 | GET | `listScanHistory/` | — | query: `project` (slug). Pagination: `start`+`length` or `page`+`page_size`. Filters: filter_organization, filter_status, filter_target, filter_scan_engine | With pagination: DataTables format. Without: JSON array of scan history |
-| GET | `scanHistoryFilterChoices/` | — | query: `project` (slug) | `{ organizations, scan_status_labels, task_status_labels, targets, scan_engines }` |
+| GET | `scanHistoryFilterChoices/` | — | query: `project` (slug) | `{ organizations, scopes, scan_status_labels, task_status_labels, targets, scan_engines }` |
 | GET | `listDatatableSubscans/` | — | query: `project`. DataTables params | DataTables format. See [ref-datatables-api-filters](ref-datatables-api-filters). |
 | GET | `listScheduledScans/` | — | query: `slug` (project). DataTables params | DataTables format (scheduled scans) |
 | POST | `listSubScans/` | body: one of `scan_history_id`, `target_id`, `domain_id`, `subdomain_id` | body: `limit` | `{ status, total_count, limit, results }` |
