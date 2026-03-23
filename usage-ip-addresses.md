@@ -15,9 +15,9 @@ Counts and lists use **distinct** IPs linked to the scan through either path (su
 
 ## Scan detail: IP Addresses tab
 
-Open a scan from **Scan History**, then use the **IP Addresses** tab.
+Open a scan from **Scan History**, then use the **IP Addresses** tab. The same tab content is reused on **Target summary** (aggregated IPs for the target), so behaviour and columns stay consistent.
 
-The table is a **server-side DataTable** (search, sort, pagination). Typical columns:
+The table is a **server-side DataTable** (search, sort, pagination). Where enabled, use **Build filter** / advanced search with the **`ips`** context (same mechanism as subdomains, endpoints, and vulnerabilities). Typical columns:
 
 | Column | Meaning |
 |--------|---------|
@@ -33,8 +33,9 @@ Rows marked **important** are highlighted (same idea as important subdomains).
 
 ### Actions
 
-- **Toggle important**: Marks an IP as noteworthy for triage; persisted on the `IpAddress` row.
+- **Toggle important**: Marks an IP as noteworthy for triage; persisted on the `IpAddress` row. Toolbar options may include filtering to **important** rows only and bulk download where the UI exposes them.
 - **Unlink from this scan**: Removes the link between the selected IP(s) and **subdomains that belong to this scan** only. The global `IpAddress` row may remain if it is still used elsewhere. IDs that are not part of this scan are ignored, with a warning in the API response when applicable.
+- **Unlink from target** (target summary): Removes the selected IP(s) from the **target** across its scans (stronger than scan-only unlink). Confirm dialogs spell out scope and impact for destructive actions.
 - **Show IP details**: Modal or panel with metadata (geo, protocol, reverse DNS, extra fields from tools, etc., when present).
 - **Jump to Endpoints**: Switches to the **Endpoints** tab and filters by the IP address string so you can review HTTP services on that host.
 
@@ -69,6 +70,9 @@ For **literal IP hosts**, reNgine-ng does **not** create a fake **Subdomain** ro
 - **IP details**: `GET /api/queryIp/` (see [API reference](ref-api-reference)).
 - **Toggle important**: `POST /api/toggle/ip/important/` with JSON body `ip_address_id`.
 - **Unlink from scan**: `POST /api/action/scan/unlink_ips/` with `scan_history_id` and `ip_address_ids` (array or JSON-encoded list of positive integers).
+- **Unlink from target**: `POST /api/action/target/unlink_ips/` with `target_id` and `ip_address_ids` (same ID list conventions).
+- **Advanced search** (fields / validate / values): `context=ips` — see [API reference](ref-api-reference#advanced-datatable-search-subdomains-endpoints-vulnerabilities-ips).
+- **CIDR / batch ping tools** (Add Target flow, not the scan IP tab): `GET`/`POST /api/tools/cidr_discovery/`, `POST` + polling `GET /api/tools/ping_hosts_v2/` — see [API reference](ref-api-reference#9-tools-csrf-domain-history-gf-llm-ollama).
 
 The registered route `GET /api/listIps/` uses a different view (`IpAddressViewSet`) for alternate listing; the **scan detail UI** uses **`queryIps/`** for the IP tab.
 

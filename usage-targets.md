@@ -56,6 +56,9 @@ This feature allows you to discover domains and hostnames from IP addresses or C
 
 Enter an IP address or CIDR range (e.g., `192.168.1.1` or `192.168.1.0/24`) in the IP Address field. The **DNS Discovery** button will automatically enable when you enter a valid IP format.
 
+> [!TIP]
+> **Integrators:** the page uses `GET` or `POST /api/tools/cidr_discovery/` (optional `dns_servers`, `use_system_fallback`, `scan_id`) and, for alive checks, `POST /api/tools/ping_hosts_v2/` followed by polling `GET /api/tools/ping_hosts_v2/?task_id=...`. See [API reference](ref-api-reference#9-tools-csrf-domain-history-gf-llm-ollama).
+
 ![](static/usage/add_IP_add.png)
 
 Click **DNS Discovery** to start the reverse DNS resolution process. This will:

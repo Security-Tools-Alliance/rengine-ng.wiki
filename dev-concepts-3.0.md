@@ -41,6 +41,7 @@ See [DataTables (backend and frontend)](dev-datatables) for the full checklist.
 
 - Workflows, scans, and tasks are loaded via `get_configs_by_type("workflow" | "scan" | "task")` (inside the web container).
 - **Integration**: Service layer in `web/reNgine/secator/`; do not duplicate Secator orchestration in views.
+- **Finding provenance**: When persisting Secator payloads, repositories use shared helpers to **extract and merge tool/source strings** (e.g. `extract_secator_tool_source`, subdomain source merge) so findings stay traceable—do not fork ad-hoc source parsing per model.
 - **Reference**: Rule `rengine-ng-secator.mdc` and skill `rengine-ng-context` for commands and documentation links.
 
 ---

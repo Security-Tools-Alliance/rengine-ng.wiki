@@ -96,13 +96,13 @@ All list endpoints below support DataTables pagination, ordering, and search whe
 | GET | `queryDorks/` | — | — | Dorks |
 | GET | `queryDorkTypes/` | — | — | Dork types |
 
-### Advanced DataTable search (subdomains, endpoints, vulnerabilities)
+### Advanced DataTable search (subdomains, endpoints, vulnerabilities, IPs)
 
 Used by the **Build filter** / advanced search box on supported tables. Authenticated session or API key as for other `/api/` routes.
 
 | Method | Path | Required params | Optional params | Response |
 |--------|------|-----------------|-----------------|----------|
-| GET | `advancedSearch/fields/` | query: `context` = `subdomains` \| `endpoints` \| `vulnerabilities` | — | Field catalog, operators, joiners, syntax note |
+| GET | `advancedSearch/fields/` | query: `context` = `subdomains` \| `endpoints` \| `vulnerabilities` \| `ips` | — | Field catalog, operators, joiners, syntax note |
 | POST | `advancedSearch/validate/` | body JSON: `expression`, `context` (same values) | — | Validation result (`valid`, errors/warnings) |
 | GET | `advancedSearch/values/` | query: `context`, `field` | `project`, `scan_history`, `q` (prefix), `limit` | Distinct values for UI autocomplete |
 
@@ -142,6 +142,7 @@ Used by the **Build filter** / advanced search box on supported tables. Authenti
 | POST | `toggle/subdomain/important/` | body: `subdomain_id` | — | Toggle important status |
 | POST | `toggle/ip/important/` | body: `ip_address_id` | — | Toggle important status on `IpAddress` |
 | POST | `action/scan/unlink_ips/` | body: `scan_history_id`, `ip_address_ids` | — | Remove IP–subdomain M2M links for subdomains in that scan only; ignores IDs not in scan (`warnings` possible) |
+| POST | `action/target/unlink_ips/` | body: `target_id`, `ip_address_ids` | — | Unlink selected IPs from the target across its scans (broader than scan-only unlink); ignores IDs not linked to target (`warnings` possible) |
 | POST | `action/initiate/subtask/` | — | body: task/scan and target context | Subtask initiated |
 
 ---
@@ -161,6 +162,12 @@ Routes below are the ones registered under `/api/` in `web/api/urls.py`.
 | GET | `tools/available_ollama_models/` | — | — | Available Ollama models |
 | GET | `tool/ollama/` | — | — | Ollama manager |
 | GET | `tool/ollama/<path:model_name>/` | path: model_name | — | Ollama model detail |
+| GET | `tools/cidr_discovery/` | query: `ip_address` (unless `probe=current_dns`) | `probe=current_dns` (returns system resolvers only), `scan_id`, `dns_servers`, `use_system_fallback` | Discovery payload (`ip_address` list, hostnames, domains, `ping_required`, `range_warning`, DNS metadata, etc.); `400` on validation errors |
+| POST | `tools/cidr_discovery/` | body: `ip_address` | `scan_id`, `dns_servers`, `use_system_fallback` | Same as GET |
+| POST | `tools/ping_hosts_v2/` | body: `ip_list` (JSON array of IP strings) | `scan_id` (optional; ties progress to IP scan UI) | `{ status, task_id }`; run is asynchronous |
+| GET | `tools/ping_hosts_v2/` | query: `task_id` | — | `{ status, task_status, result, message }` — poll until `task_status` is `completed` or `failed`; `404` if unknown/expired |
+
+Used by **Add Target** → IP/CIDR DNS discovery and alive checks (Secator **fping**). API key or session auth as for other `/api/` routes.
 
 ---
 

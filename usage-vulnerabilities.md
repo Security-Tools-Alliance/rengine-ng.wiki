@@ -20,7 +20,8 @@ The table is a **server-side DataTable** with global search, ordering on key col
 ### Actions
 
 - Per-row **actions** (delete, open references, copy reproducer / curl when present—exact buttons depend on source and permissions).
-- **Delete** removes the selected finding via API (`action/vulnerability/delete/` with vulnerability id).
+- **Open / closed** (triage): Toggle **open** vs **closed** on a finding (`open_status`). The UI builds the correct project URL and uses **POST** to `/<project_slug>/vulnerability/toggle/<vulnerability_id>` (session authentication with CSRF, same pattern as other scan pages—not the JSON API key router).
+- **Delete** removes the selected finding via API (`action/vulnerability/delete/` with vulnerability id). Bulk flows use the same endpoints where the toolbar provides them.
 
 ### Reporting and bug bounty
 

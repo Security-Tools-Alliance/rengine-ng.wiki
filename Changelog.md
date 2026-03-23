@@ -4,6 +4,18 @@ This page lists changes to the **rengine-ng wiki documentation** (structure, pag
 
 ---
 
+### 📝 2026-03-23 – Sync with rengine-ng commits (IP tables, discovery APIs, Secator source, vulnerabilities UI)
+
+Aligned with the latest five commits on the integration branch (short hashes `984ffeb`, `0c02580`, `1eead30`, `c3d4cd9`, `9477662`):
+
+- **[ref-api-reference](ref-api-reference)**: Documented `GET`/`POST` `tools/cidr_discovery/` and `GET`/`POST` `tools/ping_hosts_v2/` (Secator fping + PTR for the Add Target IP/CIDR flow); `POST` `action/target/unlink_ips/`; advanced search `context=ips` alongside subdomains, endpoints, vulnerabilities.
+- **[usage-ip-addresses](usage-ip-addresses)**: Target-level IP unlink vs scan-only unlink; **Build filter** / advanced search for the IP DataTable; shared tab between scan detail and target summary.
+- **[usage-vulnerabilities](usage-vulnerabilities)**: Open/closed status toggle and cleaner action wiring (session-authenticated toggle URL).
+- **[usage-targets](usage-targets)**: Note linking DNS discovery / alive check to the tool API routes above.
+- **[dev-concepts-3.0](dev-concepts-3.0)**: Secator **source** extraction merged consistently in repositories when ingesting findings.
+
+---
+
 ### 📝 2026-03 – Wiki documentation (Secator integration, workers, API, scan results)
 
 #### Scan history, targets metrics, scope filters, CLI profiles
